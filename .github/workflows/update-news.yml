@@ -1,0 +1,60 @@
+# हर 15 मिनट में ख़बरें लाकर डैशबोर्ड को GitHub Pages पर प्रकाशित करता है।
+name: समाचार अपडेट
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ख़बरें लाएँ
+        env:
+          PREV_URL: ${{ steps.pages.outputs.base_url }}/data/news.json
+        run: python scripts/fetch_news.py
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      # GitHub 60 दिन तक कोई गतिविधि न होने पर निर्धारित (scheduled) workflow बंद कर देता है।
+      # यह चरण हर ~25 दिन में एक खाली commit करके डैशबोर्ड को अनिश्चितकाल तक चालू रखता है।
+      - name: सक्रियता बनाए रखें
+        run: |
+          last=$(git log -1 --format=%ct)
+          now=$(date +%s)
+          if [ $((now - last)) -gt 2160000 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "keepalive: scheduled updates चालू रखें [skip ci]"
+            git push
+          fi

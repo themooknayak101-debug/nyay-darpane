@@ -1,0 +1,10 @@
+{
+  "name": "न्याय दर्पण — सामाजिक न्याय समाचार",
+  "short_name": "न्याय दर्पण",
+  "lang": "hi",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#16307a",
+  "theme_color": "#16307a",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}
