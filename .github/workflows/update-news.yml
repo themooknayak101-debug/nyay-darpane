@@ -21,9 +21,6 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -43,9 +40,6 @@ jobs:
         with:
           path: .
 
-      - id: deploy
-        uses: actions/deploy-pages@v4
-
       # GitHub 60 दिन तक कोई गतिविधि न होने पर निर्धारित (scheduled) workflow बंद कर देता है।
       # यह चरण हर ~25 दिन में एक खाली commit करके डैशबोर्ड को अनिश्चितकाल तक चालू रखता है।
       - name: सक्रियता बनाए रखें
@@ -58,3 +52,17 @@ jobs:
             git commit --allow-empty -m "keepalive: scheduled updates चालू रखें [skip ci]"
             git push
           fi
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: आर्टिफैक्ट के लिए प्रतीक्षा
+        run: sleep 20
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
