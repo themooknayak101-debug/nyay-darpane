@@ -51,6 +51,11 @@ CASES = [
     ("शहीद चंद्रशेखर आजाद को श्रद्धांजलि", "", "bahujan"),
     ("Chandrashekhar Azad will be CM face: Owaisi", "k:bhimarmy", ""),
     ("ट्रक की चपेट में आया बाइक सवार: अंबेडकर चौक के पास हादसा", "", "dalit bahujan"),
+    ("गौतम-बुद्ध सेतु पर भारी वाहनों की आवाजाही बंद", "", "bahujan"),
+    ("New cruise explores Periyar’s forested banks", "", "bahujan"),
+    ("धनबाद के बिरसा मुंडा पार्क में उमड़ी भीड़", "", "bahujan"),
+    ("फुलेरा में आग लगी: ज्योतिबा फूले सर्किल के पास", "", "bahujan"),
+    ("Homage paid to MGR, Periyar on death anniversary", "k:periyar", ""),
 ]
 
 
