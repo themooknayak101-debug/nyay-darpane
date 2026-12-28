@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """वर्गीकरण की जाँच। कीवर्ड बदलने के बाद चलाएँ:  python scripts/test_classify.py"""
 import sys
-from fetch_news import classify
+from datetime import datetime, timezone
+
+from fetch_news import acceptable, classify
 
 # (शीर्षक, ज़रूर हों, बिल्कुल न हों) — ट्रैकर "k:" से शुरू
 CASES = [
@@ -68,7 +70,20 @@ CASES = [
     ("Protest at Ambedkar University over Dalit student's suspension", "dalit k:ambedkar", ""),
     ("सामाजिक न्याय एवं अधिकारिता मंत्रालय का नशामुक्ति अभियान", "", "caste"),
     ("DMK will fight to uphold social justice", "caste", ""),
+    ("चिराग पासवान आज अंबेडकर मेडिकल कॉलेज पहुंचेंगे", "", "bahujan dalit"),
     ("Buddhist Quote Of The Day, December 27, 2026", "", "bahujan"),
+]
+
+
+DEC27 = datetime(2026, 12, 27, tzinfo=timezone.utc).timestamp()
+JUN9 = datetime(2026, 6, 9, tzinfo=timezone.utc).timestamp()
+# (शीर्षक, डोमेन, समय, रखनी चाहिए?) — पुरानी ख़बर पर नई तारीख़ की पहचान
+DATED = [
+    ("प्रधानमंत्री मोदी ने बिरसा मुंडा की पुण्यतिथि पर उन्हें श्रद्धांजलि अर्पित की", "business-standard.com", DEC27, False),
+    ("प्रधानमंत्री मोदी ने बिरसा मुंडा की पुण्यतिथि पर उन्हें श्रद्धांजलि अर्पित की", "business-standard.com", JUN9, True),
+    ("पेरियार की पुण्यतिथि पर मुख्यमंत्री ने श्रद्धांजलि दी", "thehindu.com", DEC27, True),
+    ("गीतकार शैलेन्द्र की पुण्यतिथि मनाई गई: संत रविदास जनसेवा संगठन का आयोजन", "bhaskar.com", DEC27, True),
+    ("Arunachal+pradesh+tribal+contractor+welfare", "x.in", DEC27, False),
 ]
 
 
@@ -83,7 +98,13 @@ def score(show=False):
             bad += 1
             if show:
                 print("✗", title, "| छूटा:", miss or "-", "| गलत:", extra or "-", "| मिला:", got)
-    return [len(CASES) - bad, len(CASES)]
+    for title, dom, ts, keep in DATED:
+        if acceptable(title, dom, classify(title)[1], ts) != keep:
+            bad += 1
+            if show:
+                print("✗ तारीख़:", title)
+    total = len(CASES) + len(DATED)
+    return [total - bad, total]
 
 
 def main():

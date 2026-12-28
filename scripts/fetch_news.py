@@ -292,6 +292,22 @@ DAYS = {}
 for _md, _y, _t, _k in CFG.get("days", []):
     DAYS.setdefault(_k, []).append(tuple(int(x) for x in _md.split("-")))
 EVENT = compile_words(["जयंती", "पुण्यतिथि", "श्रद्धांजलि", "पुष्पांजलि", "नमन", "संविधान दिवस", "गौरव दिवस", "भारत रत्न", "jayanti", "anniversary", "tribute*", "constitution day"])
+PASSED = compile_words(CFG.get("stale", []))
+# "<नायक> की पुण्यतिथि" — तारीख़ कैलेंडर की पुण्यतिथि से मिलनी चाहिए
+DEATH = {}
+for _md, _y, _t, _k in CFG.get("days", []):
+    if "पुण्यतिथि" in _t or "शहादत" in _t:
+        _w = next((t["hi"] for t in CFG["trackers"] if t["id"] == _k), None)
+        if _w:
+            DEATH[_k] = (tuple(int(x) for x in _md.split("-")), re.compile(alt(_w) + SEP + "(?:जी" + SEP + ")?की" + SEP + "पुण्यतिथि"))
+UPCOMING = compile_words(["तैयारी", "मनाई जाएगी", "मनेगी", "आगामी"])
+
+
+def near_day(ts, m, day, span=15):
+    d = datetime.fromtimestamp(ts or NOW, timezone.utc)
+    return any(abs((datetime(y, m, day, tzinfo=timezone.utc) - d).days) <= span for y in (d.year - 1, d.year, d.year + 1))
+
+
 QUALITY = {"checked": 0, "off_topic": 0, "stale": 0, "bad_title": 0, "duplicate": 0}
 
 
@@ -300,16 +316,17 @@ def acceptable(title, dom, ks, ts):
     if len(title) < 12 or title.count("+") >= 3 or " " not in title:
         QUALITY["bad_title"] += 1
         return False
-    if dom == "pib.gov.in" and ks and EVENT.search(norm(title)):
-        d = datetime.fromtimestamp(ts or NOW, timezone.utc)
-        near = False
-        for k in ks:
-            for m, day in DAYS.get(k, []):
-                for y in (d.year - 1, d.year, d.year + 1):
-                    near = near or abs((datetime(y, m, day, tzinfo=timezone.utc) - d).days) <= 15
-        if not near and any(k in DAYS for k in ks):
-            QUALITY["stale"] += 1
-            return False
+    t = norm(title)
+    old = bool(PASSED and PASSED.search(t))
+    if not UPCOMING.search(t):
+        for (m, day), rx in DEATH.values():
+            old = old or bool(rx.search(t)) and not near_day(ts, m, day)
+        if dom == "pib.gov.in" and EVENT.search(t):
+            dated = [x for k in ks for x in DAYS.get(k, [])]
+            old = old or bool(dated) and not any(near_day(ts, *x) for x in dated)
+    if old:
+        QUALITY["stale"] += 1
+        return False
     return True
 
 
@@ -523,7 +540,7 @@ def main():
     gen = datetime.now(timezone.utc).isoformat(timespec="seconds")
     write_json("news.json", {"generated": gen, "count": len(items), "items": items})
     status.sort(key=lambda s: (s["ok"], s["name"]))
-    write_json("status.json", {"generated": gen, "sources": status, "quality": {**QUALITY, "tests": self_test()}})
+    write_json("status.json", {"generated": gen, "sources": status, "quality": {**dict(QUALITY), "tests": self_test()}})
     ok = sum(s["ok"] and not s.get("wait") for s in status)
     print(f"स्रोत सफल: {ok}/{len(status)} · नई प्राप्त: {len(fresh)} · कुल संग्रहित: {len(items)}")
     if ok == 0:
