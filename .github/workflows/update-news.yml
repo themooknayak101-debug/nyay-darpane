@@ -3,7 +3,7 @@ name: समाचार अपडेट
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"  # घंटे की शुरुआत की भीड़ से बचने के लिए
+    - cron: "3-58/5 * * * *"  # GitHub कई बारी छोड़ देता है; बार-बार पूछने से असली अपडेट ~15 मिनट के पास रहता है
   workflow_dispatch:
   push:
     branches: [main]
@@ -21,22 +21,39 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      go: ${{ steps.fresh.outputs.go }}
     steps:
       - uses: actions/checkout@v4
 
       - id: pages
         uses: actions/configure-pages@v5
 
+      # निर्धारित बारी में डेटा 12 मिनट से नया हो तो कुछ नहीं करते (स्रोतों पर बेवजह बोझ नहीं)
+      - id: fresh
+        env:
+          URL: ${{ steps.pages.outputs.base_url }}/data/status.json
+        run: |
+          go=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            gen=$(curl -fsS -m 20 "$URL?t=$(date +%s)" | python3 -c "import json,sys,datetime as d;print(int(d.datetime.fromisoformat(json.load(sys.stdin)['generated']).timestamp()))" || echo 0)
+            [ $(( $(date +%s) - gen )) -lt 720 ] && go=false
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-python@v5
+        if: steps.fresh.outputs.go == 'true'
         with:
           python-version: "3.12"
 
       - name: ख़बरें लाएँ
+        if: steps.fresh.outputs.go == 'true'
         env:
           PREV_URL: ${{ steps.pages.outputs.base_url }}/data/news.json
         run: python scripts/fetch_news.py
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.fresh.outputs.go == 'true'
         with:
           path: .
 
@@ -55,6 +72,7 @@ jobs:
 
   deploy:
     needs: update
+    if: needs.update.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:

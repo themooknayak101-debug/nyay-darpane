@@ -98,9 +98,23 @@ MATCHERS = [(t["id"], compile_words(t["hi"] + t["en"])) for t in TOPICS if not t
 TRACK_TOPIC = next((t["id"] for t in TOPICS if t.get("trackers")), None)
 
 
+def alt(words):
+    return "(?:" + "|".join(pattern(w) for w in words) + ")"
+
+
+# नायक का नाम + जगह का शब्द (अंबेडकर चौक, बुद्ध सेतु) = जगह की ख़बर, नायक की नहीं
+NAMES = [w for t in CFG.get("trackers", []) if t["g"] in ("महापुरुष व विचारक", "महिला नायिकाएँ") for w in t["hi"] + t["en"]]
+PLACE = re.compile(alt(NAMES) + SEP + "(?:(?:जी|महाराज|इंटर|डिग्री|राजकीय|मेमोरियल|memorial|international|inter|degree)" + SEP + ")?" + alt(CFG["places"])) if CFG.get("places") else None
+CONTEXT = compile_words(CFG.get("context", []))
+
+
 def prep(text):
     t = norm(text)
-    return MASK.sub(" | ", t) if MASK else t
+    if MASK:
+        t = MASK.sub(" | ", t)
+    if PLACE and not (CONTEXT and CONTEXT.search(t)):
+        t = PLACE.sub(" | ", t)
+    return t
 
 
 def classify(text):
@@ -114,10 +128,10 @@ def classify(text):
 
 
 def classify_desc(text):
-    """सार से वर्गीकरण — गलती से बचने के लिए एक ही विषय के कम से कम दो अलग शब्द ज़रूरी।"""
+    """सार से वर्गीकरण — गलती से बचने के लिए एक ही विषय के कम से कम तीन अलग शब्द ज़रूरी।"""
     t = prep(text)
-    hit = {i for i, rx in MATCHERS if rx and len({m.group(0) for m in rx.finditer(t)}) >= 2}
-    ks = [i for i, rx in TRACKERS if len(rx.findall(t)) >= 2]
+    hit = {i for i, rx in MATCHERS if rx and len({m.group(0) for m in rx.finditer(t)}) >= 3}
+    ks = [i for i, rx in TRACKERS if len(rx.findall(t)) >= 3]
     if ks and TRACK_TOPIC:
         hit.add(TRACK_TOPIC)
     return [t["id"] for t in TOPICS if t["id"] in hit], ks
@@ -274,6 +288,31 @@ def bing_url(q, lang):
     )
 
 
+DAYS = {}
+for _md, _y, _t, _k in CFG.get("days", []):
+    DAYS.setdefault(_k, []).append(tuple(int(x) for x in _md.split("-")))
+EVENT = compile_words(["जयंती", "पुण्यतिथि", "श्रद्धांजलि", "पुष्पांजलि", "नमन", "संविधान दिवस", "गौरव दिवस", "भारत रत्न", "jayanti", "anniversary", "tribute*", "constitution day"])
+QUALITY = {"checked": 0, "off_topic": 0, "stale": 0, "bad_title": 0, "duplicate": 0}
+
+
+def acceptable(title, dom, ks, ts):
+    """टूटे शीर्षक और पुराने सरकारी बयान (जिनकी तिथि महीनों पहले बीत चुकी) रोकता है।"""
+    if len(title) < 12 or title.count("+") >= 3 or " " not in title:
+        QUALITY["bad_title"] += 1
+        return False
+    if dom == "pib.gov.in" and ks and EVENT.search(norm(title)):
+        d = datetime.fromtimestamp(ts or NOW, timezone.utc)
+        near = False
+        for k in ks:
+            for m, day in DAYS.get(k, []):
+                for y in (d.year - 1, d.year, d.year + 1):
+                    near = near or abs((datetime(y, m, day, tzinfo=timezone.utc) - d).days) <= 15
+        if not near and any(k in DAYS for k in ks):
+            QUALITY["stale"] += 1
+            return False
+    return True
+
+
 def make_item(title, url, src, dom, ts, topics, ks, img="", typ="article", via=""):
     ts = int(min(ts or NOW, NOW))
     it = {
@@ -301,19 +340,27 @@ def search_items(raw, engine):
         if not dom or not url.startswith(("http://", "https://")):
             continue
         topics, ks = classify(title)
-        if topics:
+        QUALITY["checked"] += 1
+        if not topics:
+            QUALITY["off_topic"] += 1
+        elif acceptable(title, dom, ks, d["date"]):
             items.append(make_item(title, url, SOURCES[dom], dom, d["date"], topics, ks))
     return items
 
 
-def run_searches(last):
+def run_searches(last, repair=()):
     """सबसे पुरानी खोजें पहले, धीमी गति से। इंजन लगातार दो बार रोके तो इस बार उसे छोड़ देते हैं।"""
     todo = sorted(search_list(), key=lambda s: last.get(s["name"], 0))
+    # जिस प्रकाशक की सीधी फ़ीड बंद है, उसकी ख़बरें साइट-खोज से; हर बार ऐसी दो, सबसे पुरानी पहले
+    fix = sorted(({"name": "साइट-खोज: " + f["name"], "q": "site:" + f["domain"] + " (Dalit OR caste OR tribal OR Ambedkar OR reservation OR दलित OR आदिवासी OR आरक्षण)",
+                   "lang": "en", "when": "3d"} for f in repair if f.get("type") != "video"), key=lambda s: last.get(s["name"], 0))
+    limit = SEARCHES + len(fix[:2])
+    todo = fix[:2] + todo + fix[2:]
     fails = {"gn": 0, "bing": 0}
     items, status = [], []
     for n, s in enumerate(todo):
         row = {"name": s["name"], "ok": True, "count": 0, "last": last.get(s["name"], 0)}
-        if n >= SEARCHES:
+        if n >= limit:
             row["wait"] = True
             status.append(row)
             continue
@@ -358,9 +405,13 @@ def job_feed(feed):
         if not topics:
             topics, ks = classify_desc(clean(d["desc"])[:600])
             via = "desc"
+        QUALITY["checked"] += 1
         if not topics:
+            QUALITY["off_topic"] += 1
             continue
         dom = feed.get("domain") or host_of(d["link"])
+        if not acceptable(d["title"], dom, ks, d["date"]):
+            continue
         items.append(make_item(d["title"], d["link"], feed["name"], dom, d["date"], topics, ks, d["img"], typ, via))
     return items
 
@@ -371,8 +422,12 @@ def load_previous(name):
     if url:
         try:
             return json.loads(fetch(url.rsplit("/", 1)[0] + "/" + name, timeout=30, tries=3))
+        except urllib.error.HTTPError as e:
+            if e.code != 404 and name == "news.json":
+                sys.exit(f"पिछला डेटा अभी नहीं मिला ({e.code}); 7 दिन का इतिहास बचाने के लिए यह अपडेट छोड़ा गया")
         except Exception as e:  # noqa: BLE001
-            print(f"पिछली {name} URL से नहीं मिली: {e}")
+            if name == "news.json":
+                sys.exit(f"पिछला डेटा अभी नहीं मिला ({e}); 7 दिन का इतिहास बचाने के लिए यह अपडेट छोड़ा गया")
     try:
         with open(os.path.join(DATA, name), encoding="utf-8") as f:
             return json.load(f)
@@ -408,6 +463,33 @@ def merge(prev, fresh):
     return items[:MAX_ITEMS]
 
 
+def collapse(items):
+    """एक ही स्रोत की लगभग एक जैसे शीर्षक वाली ख़बरें (संशोधित/दोबारा प्रकाशित) — सबसे नई रखता है।"""
+    out, seen = [], {}
+    for it in items:  # नई से पुरानी
+        w = frozenset(x for x in norm_title(it["title"]).split() if len(x) > 2)
+        dup = False
+        for o, ots in seen.get(it["dom"], []):
+            if ots - it["ts"] < 172800 and len(w) >= 4 and len(w & o) / len(w | o) >= 0.8:
+                dup = True
+                break
+        if dup:
+            QUALITY["duplicate"] += 1
+            continue
+        seen.setdefault(it["dom"], []).append((w, it["ts"]))
+        out.append(it)
+    return out
+
+
+def self_test():
+    try:
+        import test_classify
+        return test_classify.score()
+    except Exception as e:  # noqa: BLE001
+        print(f"जाँच नहीं चल सकी: {e}")
+        return None
+
+
 def write_json(name, obj):
     os.makedirs(DATA, exist_ok=True)
     tmp = os.path.join(DATA, name + ".tmp")
@@ -421,26 +503,27 @@ def main():
     last = {r["name"]: r.get("last", 0) for r in load_previous("status.json").get("sources", [])}
     print(f"पिछला डेटा: {len(prev)} ख़बरें")
     fresh, status = [], []
+    broken = []
     with cf.ThreadPoolExecutor(max_workers=8) as ex:
-        futs = {ex.submit(job_feed, f): f["name"] for f in CFG.get("feeds", [])}
-        found = ex.submit(run_searches, last)
+        futs = {ex.submit(job_feed, f): f for f in CFG.get("feeds", [])}
         for fut in cf.as_completed(futs):
-            name = futs[fut]
+            f = futs[fut]
             try:
                 got = fut.result()
                 fresh.extend(got)
-                status.append({"name": name, "ok": True, "count": len(got), "last": int(NOW)})
+                status.append({"name": f["name"], "ok": True, "count": len(got), "last": int(NOW)})
             except Exception as e:  # noqa: BLE001
-                status.append({"name": name, "ok": False, "count": 0, "last": last.get(name, 0), "error": short_error(e)})
-        got, rows = found.result()
-        fresh += got
-        status += rows
+                broken.append(f)
+                status.append({"name": f["name"], "ok": False, "count": 0, "last": last.get(f["name"], 0), "error": short_error(e)})
+    got, rows = run_searches(last, broken)
+    fresh += got
+    status += rows
 
-    items = merge(prev, fresh)
+    items = collapse([i for i in merge(prev, fresh) if acceptable(i["title"], i["dom"], i.get("k", []), i["ts"])])
     gen = datetime.now(timezone.utc).isoformat(timespec="seconds")
     write_json("news.json", {"generated": gen, "count": len(items), "items": items})
     status.sort(key=lambda s: (s["ok"], s["name"]))
-    write_json("status.json", {"generated": gen, "sources": status})
+    write_json("status.json", {"generated": gen, "sources": status, "quality": {**QUALITY, "tests": self_test()}})
     ok = sum(s["ok"] and not s.get("wait") for s in status)
     print(f"स्रोत सफल: {ok}/{len(status)} · नई प्राप्त: {len(fresh)} · कुल संग्रहित: {len(items)}")
     if ok == 0:

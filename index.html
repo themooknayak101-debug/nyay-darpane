@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>न्याय दर्पण — सामाजिक न्याय समाचार डैशबोर्ड</title>
 <meta name="description" content="दलित, आदिवासी, ओबीसी, अल्पसंख्यक, ट्रांसजेंडर, महिलाएँ, जाति जनगणना, आरक्षण और बहुजन विचार (आंबेडकर, पेरियार, फुले, बुद्ध, ओशो) पर भारत के विश्वसनीय मीडिया से लाइव समाचार — समय-सीमा के अनुसार व्यवस्थित।">
-<meta name="theme-color" content="#16307a">
+<meta name="theme-color" content="#14307f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/rozha-one-devanagari-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mukta-devanagari-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <!--
   ===== कॉन्फ़िगरेशन (यही एकमात्र जगह है जहाँ विषय, कीवर्ड और स्रोत बदलें) =====
@@ -19,6 +18,8 @@
             q_hi/q_en = Google News खोज वाक्य
             अंग्रेज़ी/हिंदी दोनों शब्द पूरे शब्द के रूप में मिलते हैं (हिंदी के विभक्ति-रूप जैसे दलितों/आदिवासियों अपने-आप); * = उपसर्ग मिलान
   - trackers: बहुजन नायक/आंदोलन कीवर्ड (g = समूह); इनसे "बहुजन नायक व विचार" विषय बनता है
+  - places/context: नायक के नाम के ठीक बाद जगह का शब्द हो (अंबेडकर चौक, बुद्ध सेतु) तो नाम नहीं गिना जाता,
+            जब तक शीर्षक में context का शब्द न हो (अंबेडकर पार्क में प्रतिमा खंडित)
   - mask: भ्रामक वाक्यांश जिन्हें मिलान से पहले हटाया जाता है (जैसे "अंबेडकर नगर" ज़िला, "रेल आरक्षण")
   - days: ["माह-दिन", वर्ष, विवरण, tracker id]
   - sources: विश्वसनीय मीडिया डोमेन → हिंदी नाम (Google News के केवल इन्हीं स्रोतों की ख़बरें दिखेंगी)
@@ -27,6 +28,7 @@
 <script id="nd-config" type="application/json">
 {
   "refreshMinutes": 5,
+  "repo": "themooknayak101-debug/nyay-darpane",
   "topics": [
     {"id": "dalit", "name": "दलित", "color": "#2457d6",
      "hi":["दलित", "अनुसूचित जाति", "अंबेडकर", "आंबेडकर", "छुआछूत", "अस्पृश्यता", "मैला ढोने", "एससी एसटी", "महादलित", "आम्बेडकर", "अम्बेडकर", "अनुसूचित जातियों", "एससी एक्ट", "एससी आयोग", "sc-st एक्ट", "sc-st", "दलित उत्पीड़न", "सीवर में मौत", "मनुस्मृति"],
@@ -80,36 +82,36 @@
      "q_en":"\"caste discrimination\" OR \"social justice\" OR \"honour killing\" OR casteism"}
   ],
   "trackers": [
-    {"id": "ambedkar", "name": "डॉ. आंबेडकर", "g": "महापुरुष व विचारक", "hi": ["अंबेडकर", "आंबेडकर", "अम्बेडकर", "आम्बेडकर", "अंबेडकरवाद*", "आंबेडकरवाद*", "बाबा साहेब", "बाबा साहब", "बाबासाहेब", "बाबासाहब"], "en": ["ambedkar", "ambedkar's", "ambedkarite*", "ambedkarism", "babasaheb", "baba saheb"]},
-    {"id": "periyar", "name": "पेरियार", "g": "महापुरुष व विचारक", "hi": ["पेरियार", "ई वी रामासामी", "पेरियारवाद*"], "en": ["periyar", "periyarist*", "e.v. ramasamy", "ev ramasamy"]},
+    {"id": "ambedkar", "yr": "1891–1956", "name": "डॉ. आंबेडकर", "g": "महापुरुष व विचारक", "hi": ["अंबेडकर", "आंबेडकर", "अम्बेडकर", "आम्बेडकर", "अंबेडकरवाद*", "आंबेडकरवाद*", "बाबा साहेब", "बाबा साहब", "बाबासाहेब", "बाबासाहब"], "en": ["ambedkar", "ambedkar's", "ambedkarite*", "ambedkarism", "babasaheb", "baba saheb"]},
+    {"id": "periyar", "yr": "1879–1973", "name": "पेरियार", "g": "महापुरुष व विचारक", "hi": ["पेरियार", "ई वी रामासामी", "पेरियारवाद*"], "en": ["periyar", "periyarist*", "e.v. ramasamy", "ev ramasamy"]},
     {"id": "buddha", "name": "गौतम बुद्ध", "g": "महापुरुष व विचारक", "hi": ["बुद्ध", "गौतम बुद्ध", "महात्मा बुद्ध", "भगवान बुद्ध"], "en": ["gautam buddha", "gautama buddha", "buddha", "lord buddha"]},
-    {"id": "osho", "name": "ओशो", "g": "महापुरुष व विचारक", "hi": ["ओशो", "आचार्य रजनीश", "भगवान रजनीश"], "en": ["osho", "acharya rajneesh", "bhagwan rajneesh", "rajneeshpuram", "rajneeshee*"]},
-    {"id": "jphule", "name": "ज्योतिबा फुले", "g": "महापुरुष व विचारक", "hi": ["ज्योतिबा फुले", "ज्योतिराव फुले", "जोतिराव फुले", "जोतिबा फुले", "ज्योतिबा", "महात्मा फुले", "फुले आंबेडकर", "फुले अंबेडकर"], "en": ["jyotiba phule", "jyotirao phule", "jotirao phule", "jotiba phule", "mahatma phule", "phule-ambedkar*"]},
-    {"id": "shahu", "name": "शाहूजी महाराज", "g": "महापुरुष व विचारक", "hi": ["शाहू महाराज", "शाहूजी महाराज", "छत्रपति शाहू", "शाहू जी महाराज"], "en": ["shahu maharaj", "shahuji maharaj", "chhatrapati shahu", "rajarshi shahu"]},
-    {"id": "kanshiram", "name": "कांशीराम", "g": "महापुरुष व विचारक", "hi": ["कांशीराम", "कांशी राम"], "en": ["kanshi ram", "kanshiram"]},
+    {"id": "osho", "yr": "1931–1990", "name": "ओशो", "g": "महापुरुष व विचारक", "hi": ["ओशो", "आचार्य रजनीश", "भगवान रजनीश"], "en": ["osho", "acharya rajneesh", "bhagwan rajneesh", "rajneeshpuram", "rajneeshee*"]},
+    {"id": "jphule", "yr": "1827–1890", "name": "ज्योतिबा फुले", "g": "महापुरुष व विचारक", "hi": ["ज्योतिबा फुले", "ज्योतिराव फुले", "जोतिराव फुले", "जोतिबा फुले", "ज्योतिबा", "महात्मा फुले", "फुले आंबेडकर", "फुले अंबेडकर"], "en": ["jyotiba phule", "jyotirao phule", "jotirao phule", "jotiba phule", "mahatma phule", "phule-ambedkar*"]},
+    {"id": "shahu", "yr": "1874–1922", "name": "शाहूजी महाराज", "g": "महापुरुष व विचारक", "hi": ["शाहू महाराज", "शाहूजी महाराज", "छत्रपति शाहू", "शाहू जी महाराज"], "en": ["shahu maharaj", "shahuji maharaj", "chhatrapati shahu", "rajarshi shahu"]},
+    {"id": "kanshiram", "yr": "1934–2006", "name": "कांशीराम", "g": "महापुरुष व विचारक", "hi": ["कांशीराम", "कांशी राम"], "en": ["kanshi ram", "kanshiram"]},
     {"id": "ravidas", "name": "संत रविदास", "g": "महापुरुष व विचारक", "hi": ["रविदास", "रैदास", "रविदासिया"], "en": ["ravidas", "ravidass", "raidas", "ravidassia*"]},
     {"id": "kabir", "name": "संत कबीर", "g": "महापुरुष व विचारक", "hi": ["संत कबीर", "कबीरदास", "कबीर दास", "कबीर जयंती", "कबीरपंथ*", "कबीर पंथ", "कबीर के दोहे"], "en": ["sant kabir", "kabir das", "kabirdas", "kabir jayanti", "kabirpanth*"]},
-    {"id": "birsa", "name": "बिरसा मुंडा", "g": "महापुरुष व विचारक", "hi": ["बिरसा मुंडा", "भगवान बिरसा", "धरती आबा"], "en": ["birsa munda", "dharti aaba"]},
+    {"id": "birsa", "yr": "1875–1900", "name": "बिरसा मुंडा", "g": "महापुरुष व विचारक", "hi": ["बिरसा मुंडा", "भगवान बिरसा", "धरती आबा"], "en": ["birsa munda", "dharti aaba"]},
     {"id": "narayanaguru", "name": "नारायण गुरु", "g": "महापुरुष व विचारक", "hi": ["नारायण गुरु"], "en": ["narayana guru", "sree narayana guru"]},
-    {"id": "ayyankali", "name": "अय्यंकाली", "g": "महापुरुष व विचारक", "hi": ["अय्यंकाली", "अय्यनकाली"], "en": ["ayyankali"]},
+    {"id": "ayyankali", "yr": "1863–1941", "name": "अय्यंकाली", "g": "महापुरुष व विचारक", "hi": ["अय्यंकाली", "अय्यनकाली"], "en": ["ayyankali"]},
     {"id": "ghasidas", "name": "गुरु घासीदास", "g": "महापुरुष व विचारक", "hi": ["घासीदास", "सतनामी समाज", "सतनाम पंथ"], "en": ["guru ghasidas", "satnami*"]},
-    {"id": "gadge", "name": "संत गाडगे", "g": "महापुरुष व विचारक", "hi": ["गाडगे", "संत गाडगे"], "en": ["gadge baba", "gadge maharaj", "sant gadge"]},
-    {"id": "karpoori", "name": "कर्पूरी ठाकुर", "g": "महापुरुष व विचारक", "hi": ["कर्पूरी ठाकुर", "जननायक कर्पूरी"], "en": ["karpoori thakur", "karpuri thakur"]},
+    {"id": "gadge", "yr": "1876–1956", "name": "संत गाडगे", "g": "महापुरुष व विचारक", "hi": ["गाडगे", "संत गाडगे"], "en": ["gadge baba", "gadge maharaj", "sant gadge"]},
+    {"id": "karpoori", "yr": "1924–1988", "name": "कर्पूरी ठाकुर", "g": "महापुरुष व विचारक", "hi": ["कर्पूरी ठाकुर", "जननायक कर्पूरी"], "en": ["karpoori thakur", "karpuri thakur"]},
     {"id": "mandal", "name": "बी.पी. मंडल व मंडल आयोग", "g": "महापुरुष व विचारक", "hi": ["बीपी मंडल", "बी पी मंडल", "मंडल आयोग", "मंडल कमीशन"], "en": ["bp mandal", "b.p. mandal", "mandal commission"]},
-    {"id": "lalai", "name": "ललई सिंह यादव", "g": "महापुरुष व विचारक", "hi": ["ललई सिंह", "पेरियार ललई"], "en": ["lalai singh"]},
-    {"id": "jagdeo", "name": "जगदेव प्रसाद", "g": "महापुरुष व विचारक", "hi": ["जगदेव प्रसाद", "शहीद जगदेव"], "en": ["jagdev prasad", "jagdeo prasad"]},
-    {"id": "jaipal", "name": "जयपाल सिंह मुंडा", "g": "महापुरुष व विचारक", "hi": ["जयपाल सिंह मुंडा"], "en": ["jaipal singh munda"]},
-    {"id": "sathe", "name": "अण्णाभाऊ साठे", "g": "महापुरुष व विचारक", "hi": ["अण्णाभाऊ साठे", "अन्नाभाऊ साठे", "अन्ना भाऊ साठे"], "en": ["annabhau sathe", "anna bhau sathe"]},
+    {"id": "lalai", "yr": "1911–1993", "name": "ललई सिंह यादव", "g": "महापुरुष व विचारक", "hi": ["ललई सिंह", "पेरियार ललई"], "en": ["lalai singh"]},
+    {"id": "jagdeo", "yr": "1922–1974", "name": "जगदेव प्रसाद", "g": "महापुरुष व विचारक", "hi": ["जगदेव प्रसाद", "शहीद जगदेव"], "en": ["jagdev prasad", "jagdeo prasad"]},
+    {"id": "jaipal", "yr": "1903–1970", "name": "जयपाल सिंह मुंडा", "g": "महापुरुष व विचारक", "hi": ["जयपाल सिंह मुंडा"], "en": ["jaipal singh munda"]},
+    {"id": "sathe", "yr": "1920–1969", "name": "अण्णाभाऊ साठे", "g": "महापुरुष व विचारक", "hi": ["अण्णाभाऊ साठे", "अन्नाभाऊ साठे", "अन्ना भाऊ साठे"], "en": ["annabhau sathe", "anna bhau sathe"]},
     {"id": "basava", "name": "बसवन्ना व कनकदास", "g": "महापुरुष व विचारक", "hi": ["बसवन्ना", "बसवेश्वर", "कनकदास"], "en": ["basavanna", "basaveshwara", "kanakadasa"]},
     {"id": "bijli", "name": "बिजली पासी", "g": "महापुरुष व विचारक", "hi": ["बिजली पासी"], "en": ["bijli pasi"]},
-    {"id": "jagjivan", "name": "बाबू जगजीवन राम", "g": "महापुरुष व विचारक", "hi": ["जगजीवन राम"], "en": ["jagjivan ram"]},
-    {"id": "vemula", "name": "रोहित वेमुला", "g": "महापुरुष व विचारक", "hi": ["रोहित वेमुला", "रोहित एक्ट"], "en": ["rohith vemula", "rohit vemula", "rohith act"]},
-    {"id": "savitri", "name": "सावित्रीबाई फुले", "g": "महिला नायिकाएँ", "hi": ["सावित्रीबाई फुले", "सावित्री बाई फुले", "सावित्रीबाई"], "en": ["savitribai phule", "savitri bai phule", "savitribai"]},
+    {"id": "jagjivan", "yr": "1908–1986", "name": "बाबू जगजीवन राम", "g": "महापुरुष व विचारक", "hi": ["जगजीवन राम"], "en": ["jagjivan ram"]},
+    {"id": "vemula", "yr": "1989–2016", "name": "रोहित वेमुला", "g": "महापुरुष व विचारक", "hi": ["रोहित वेमुला", "रोहित एक्ट"], "en": ["rohith vemula", "rohit vemula", "rohith act"]},
+    {"id": "savitri", "yr": "1831–1897", "name": "सावित्रीबाई फुले", "g": "महिला नायिकाएँ", "hi": ["सावित्रीबाई फुले", "सावित्री बाई फुले", "सावित्रीबाई"], "en": ["savitribai phule", "savitri bai phule", "savitribai"]},
     {"id": "fatima", "name": "फ़ातिमा शेख़", "g": "महिला नायिकाएँ", "hi": ["फातिमा शेख"], "en": ["fatima sheikh"]},
-    {"id": "ramabai", "name": "रमाबाई आंबेडकर", "g": "महिला नायिकाएँ", "hi": ["रमाबाई अंबेडकर", "रमाबाई आंबेडकर", "माता रमाबाई", "रमाबाई जयंती"], "en": ["ramabai ambedkar", "mata ramabai"]},
+    {"id": "ramabai", "yr": "1898–1935", "name": "रमाबाई आंबेडकर", "g": "महिला नायिकाएँ", "hi": ["रमाबाई अंबेडकर", "रमाबाई आंबेडकर", "माता रमाबाई", "रमाबाई जयंती"], "en": ["ramabai ambedkar", "mata ramabai"]},
     {"id": "jhalkari", "name": "झलकारी बाई", "g": "महिला नायिकाएँ", "hi": ["झलकारी बाई", "झलकारीबाई"], "en": ["jhalkari bai", "jhalkaribai"]},
     {"id": "udadevi", "name": "ऊदा देवी", "g": "महिला नायिकाएँ", "hi": ["ऊदा देवी", "उदा देवी पासी"], "en": ["uda devi", "udadevi pasi"]},
-    {"id": "phoolan", "name": "फूलन देवी", "g": "महिला नायिकाएँ", "hi": ["फूलन देवी"], "en": ["phoolan devi"]},
+    {"id": "phoolan", "yr": "1963–2001", "name": "फूलन देवी", "g": "महिला नायिकाएँ", "hi": ["फूलन देवी"], "en": ["phoolan devi"]},
     {"id": "mayawati", "name": "मायावती", "g": "महिला नायिकाएँ", "hi": ["मायावती"], "en": ["mayawati"]},
     {"id": "bahujan", "name": "बहुजन", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["बहुजन", "बहुजनवाद*"], "en": ["bahujan", "bahujans"]},
     {"id": "buddhism", "name": "बौद्ध धम्म", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["बौद्ध", "नवबौद्ध", "नवयान", "धम्म", "धम्मचक्र", "दीक्षाभूमि", "बोधगया", "महाबोधि", "बुद्ध पूर्णिमा", "बुद्ध विहार"], "en": ["buddhist*", "buddhism", "navayana", "neo-buddhist*", "deekshabhoomi", "diksha bhoomi", "bodh gaya", "bodhgaya", "mahabodhi", "dhamma", "dhammachakra", "buddha purnima"]},
@@ -207,7 +209,12 @@
     {"name": "मकतूब मीडिया", "url": "https://maktoobmedia.com/feed/", "domain": "maktoobmedia.com"},
     {"name": "अमर उजाला", "url": "https://www.amarujala.com/rss/india-news.xml", "domain": "amarujala.com"}
   ],
+  "places": ["पार्क", "चौक", "चौराहा", "चौराहे", "तिराहा", "तिराहे", "सर्किल", "कॉलोनी", "नगर", "मार्ग", "रोड", "पथ", "सेतु", "पुल", "एयरपोर्ट", "हवाई अड्डा", "स्टेडियम", "मेट्रो", "स्टेशन", "अस्पताल", "विश्वविद्यालय", "यूनिवर्सिटी", "कॉलेज", "महाविद्यालय", "विद्यालय", "स्कूल", "हाउस", "थाना", "बस्ती", "मोहल्ला", "वार्ड", "टर्मिनल", "जेल", "चिड़ियाघर", "उद्यान", "वाटिका", "गेट", "भवन",
+    "park", "chowk", "circle", "colony", "nagar", "marg", "road", "bridge", "setu", "airport", "stadium", "metro", "station", "hospital", "university", "college", "school", "jail", "zoo", "ward", "flyover", "river", "dam", "lake", "reserve", "terminal", "house"],
+  "context": ["प्रतिमा", "मूर्ति", "जयंती", "पुण्यतिथि", "परिनिर्वाण*", "महापरिनिर्वाण*", "अपमान", "खंडित", "क्षतिग्रस्त", "विवाद", "प्रदर्शन", "प्रदर्शनकारी", "धरना", "श्रद्धांजलि", "माल्यार्पण", "नमन", "विचार", "विचारधारा", "आंदोलन", "कब्जा", "दलित", "बहुजन", "संविधान",
+    "statue*", "protest*", "jayanti", "anniversary", "tribute*", "desecrat*", "insult*", "vandal*", "dalit*", "bahujan", "constitution"],
   "mask": [
+    "सामाजिक न्याय एवं अधिकारिता", "सामाजिक न्याय और अधिकारिता", "सामाजिक न्याय व अधिकारिता", "social justice and empowerment", "social justice & empowerment", "buddhist quote of the day", "buddha quote of the day",
     "गौतम बुद्ध सेतु", "महात्मा बुद्ध सेतु", "बुद्ध सेतु", "gautam buddha setu", "buddha setu", "बुद्धा पार्क", "buddha park",
     "periyar's forest*", "periyar's bank*", "periyar's forested", "periyar lake", "periyar valley", "periyar cruise", "periyar dam", "periyar reserve",
     "बिरसा मुंडा पार्क", "birsa munda park", "बिरसा मुंडा चौक", "ज्योतिबा फुले सर्किल", "ज्योतिबा फूले सर्किल", "ज्योतिबा फुले चौक", "सावित्रीबाई फुले चौक",
@@ -259,28 +266,212 @@
 </script>
 
 <style>
-/* VOICE: शांत, गंभीर समाचार-डेस्क — तथ्य पहले, सजावट कम
-   IDEA: अख़बार का "वायर डेस्क" — ऊपर नीली मास्टहेड पट्टी, चलती सुर्ख़ियाँ, समय-खंडों में बँटा फ़ीड
-   PICTURE: पिछले घंटों की ख़बरों का विषय-वार स्टैक्ड चार्ट + विषय-वितरण
-   COLOUR/TYPE: आंबेडकरी नीला प्रमुख, सफ़ेद काग़ज़, गेंदा-पीला संकेत; Tiro Devanagari शीर्षक + Mukta पाठ
-   LAYOUT: फ़ीड बाएँ, विश्लेषण-पट्टी दाएँ; 900px से नीचे एक कॉलम */
+@font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(fonts/mukta-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(fonts/mukta-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Mukta;font-weight:600;font-display:swap;src:url(fonts/mukta-devanagari-600-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Mukta;font-weight:600;font-display:swap;src:url(fonts/mukta-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Rozha One";font-display:swap;src:url(fonts/rozha-one-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:"Rozha One";font-display:swap;src:url(fonts/rozha-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
+/* नीला = आंबेडकरी झंडा, गेंदा = माल्यार्पण का फूल, सफ़ेद काग़ज़ व महीन रेखाएँ = अख़बार। एकमात्र सजावट 24 तीलियों का चक्र है और वह असली आँकड़ा है। */
 :root{color-scheme:light dark;
- --bg:light-dark(#f3f5fa,#0b1120);--paper:light-dark(#ffffff,#121a2c);--ink:light-dark(#121826,#e7ebf5);
- --muted:light-dark(#5a6378,#9aa5bd);--line:light-dark(#e1e6ef,#233049);--soft:light-dark(#eef2fb,#182239);
- --blue:light-dark(#16307a,#16307a);--blue2:light-dark(#2448b8,#7d97ff);--acc:#f0b429;--ok:#1f8a5b;--bad:#c2410c;
- --r:14px;--shadow:0 1px 2px rgb(16 24 40/.06),0 6px 20px -8px rgb(16 24 40/.12)}
+ --bg:light-dark(#fff,#0a1230);--tint:light-dark(#eef2fc,#131d44);--ink:light-dark(#0d1838,#eaeefb);--muted:light-dark(#566080,#a3aed0);
+ --line:light-dark(#d5dcee,#28345f);--rule:light-dark(#0d1838,#5a6aa3);--blue:#14307f;--link:light-dark(#1d43b8,#9db2ff);--mari:#f5b21a;--ok:light-dark(#17744b,#5fd39b);--bad:light-dark(#b3380c,#ff9a73);
+ --disp:"Rozha One","Tiro Devanagari Hindi",Georgia,serif;--barh:60px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:150px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Tiro Devanagari Hindi",Mukta,serif;font-weight:400;line-height:1.2;margin:0}
-a{color:inherit}
-button,select,input{font:inherit;color:inherit}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
-.wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,14px)}
-svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:calc(var(--barh) + 14px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+h1,h2{font-family:var(--disp);line-height:1.2}
+a{color:inherit}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:max(2.6vw,16px)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sub{color:var(--muted);font-size:15px;margin:2px 0 0;max-width:68ch}
+h2{font-size:27px}
+/* मास्टहेड */
+.mast{background:var(--blue);color:#fff}
+.mast .top{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.brand h1{font-size:clamp(32px,3.6vw,46px);line-height:1.15}
+.brand h1 a{text-decoration:none}
+.brand time{color:#cdd7f7;font-size:16px}
+.mtools{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.live{display:flex;align-items:center;gap:8px;font-size:15px;color:#dfe6fc;margin-right:8px;font-variant-numeric:tabular-nums}
+.dot{width:9px;height:9px;border-radius:50%;background:#4be08f}.dot.wait{background:var(--mari)}.dot.err{background:#ff7d6b}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#fff}
+.ib:hover{background:#ffffff22}.ib[aria-pressed=true]{background:var(--mari);color:#1c1400}
+.spin svg{animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+/* मुख्य ख़बर + चक्र */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px 56px;align-items:center;padding-block:14px 40px}
+.lead h2{font-size:clamp(28px,3.5vw,50px);line-height:1.26;max-width:22ch}
+.lead h2.long{font-size:clamp(25px,2.7vw,38px);max-width:30ch}
+.lead h2 a{text-decoration:none}.lead h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.lead .by{margin:14px 0 0;color:#cdd7f7}.lead .by b{color:#fff;font-weight:600}
+.lead .how{margin:18px 0 0;padding:0;list-style:none;max-width:70ch}
+.lead .how li{padding:9px 0;border-top:1px solid #ffffff33;display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;font-size:16px;line-height:1.45}
+.lead .how b{font-weight:600;color:var(--mari)}.lead .how a{text-decoration:none}.lead .how a:hover{text-decoration:underline}
+.dial{position:relative;width:100%;max-width:400px;margin-inline:auto}
+.dial svg{display:block;width:100%;height:auto;overflow:visible}
+.dial .sp{cursor:pointer}.dial .sp .v{fill:#fff;transition:fill .12s}.dial .sp:hover .v,.dial .sp:focus-visible .v,.dial .sp.on .v{fill:var(--mari)}.dial .sp:focus-visible{outline:none}
+.dial .sp.now .v{fill:var(--mari)}
+.dial .g{fill:#ffffff24}.dial text{fill:#cdd7f7;font:400 13.5px Mukta}
+.dial .c1{fill:#fff;font:400 40px "Rozha One"}.dial .c2{fill:#fff;font:600 13px Mukta}
+.dial figcaption{text-align:center;color:#cdd7f7;font-size:14.5px;margin-top:4px}
+/* नेविगेशन */
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:8px 24px;min-height:var(--barh)}
+.tabs{display:flex;gap:4px;align-self:stretch}
+.tabs button{border:0;background:none;padding:0 14px;font-weight:600;font-size:17.5px;color:var(--muted);position:relative;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.tabs button svg{display:none}
+.tabs button:first-child{margin-left:-14px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:-2px;height:5px;background:var(--mari)}
+.tabs small{font-size:14px;font-weight:400;font-variant-numeric:tabular-nums}
+.search{flex:1 1 200px;max-width:460px;margin-left:auto;display:flex;align-items:center;gap:9px;background:var(--tint);border-radius:999px;padding:0 16px;height:44px}
+.search input{border:0;background:none;outline:0;flex:1;font-size:16px;height:44px}.search:focus-within{outline:3px solid var(--mari)}
+.search kbd{font:14px Mukta;color:var(--muted)}
+/* फ़िल्टर */
+.filters{padding:20px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip small{color:var(--muted);font-size:14.5px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--rule)}
+.chip[aria-pressed=true]{background:var(--c,var(--blue));border-color:transparent;color:#fff}.chip[aria-pressed=true] small{color:#fffd}.chip[aria-pressed=true] i{background:#fff}
+.seg{display:inline-flex;gap:2px}
+.seg button{border:0;background:none;min-height:40px;padding:0 11px;border-radius:8px;color:var(--muted);white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--tint);color:var(--ink);font-weight:600}
+select.sel{min-height:40px;border:0;border-radius:8px;background:var(--tint);padding:0 10px;max-width:230px}
+.fbtn{display:none}
+/* फ़ीड */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:52px;margin:22px 0 60px;align-items:start}
+.fbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:18px;color:var(--muted)}
+.fbar b{color:var(--ink);font-weight:600}.fbar .grow{flex:1}
+.fx{display:inline-flex;align-items:center;gap:7px;min-height:34px;border:0;border-radius:999px;background:var(--tint);padding:0 13px;color:var(--ink);font-size:15px}
+.fx::after{content:"×";font-size:18px;line-height:1;color:var(--muted)}.fx:hover::after{color:var(--bad)}
+.fbar label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;min-height:34px}.fbar input{width:18px;height:18px;accent-color:#1d43b8}
+.big{margin-bottom:34px}
+.big ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
+.big li{padding:14px 20px 4px 0}.big li+li{padding-left:20px;border-left:1px solid var(--line)}
+.big .n{color:var(--link);font-weight:600;font-size:15px}
+.big h3{font-weight:600;font-size:17.5px;line-height:1.42;margin:3px 0 6px}.big h3 a{text-decoration:none}.big h3 a:hover{text-decoration:underline}
+.big details{font-size:14.5px;color:var(--muted)}.big summary{cursor:pointer;min-height:30px}.big details a{display:block;padding:6px 0;color:var(--ink);border-top:1px solid var(--line);text-decoration:none}.big details a:hover{text-decoration:underline}
+.grp{margin-bottom:38px}
+.grp-h{display:flex;align-items:baseline;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.grp-h small{color:var(--muted);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));column-gap:36px}
+.card{position:relative;display:flex;flex-direction:column;gap:7px;padding:18px 0 8px;border-bottom:1px solid var(--line)}
+.card h3 .thumb{float:right;position:relative;width:104px;height:78px;margin:4px 0 6px 14px;background:var(--tint);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .play{position:absolute;inset:auto auto 6px 6px;background:#000c;color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center}.play svg{width:15px;height:15px}
+.meta{display:flex;align-items:center;gap:2px 9px;flex-wrap:wrap;font-size:14.5px;color:var(--muted)}
+.meta img{width:16px;height:16px}.meta .src{font-weight:600;color:var(--ink)}
+.new{color:var(--bad);font-weight:600}
+.multi{color:var(--link);font-weight:600}
+.card h3{font-weight:600;font-size:19px;line-height:1.42}.li h3{font-weight:600;font-size:17.5px;line-height:1.42}
+.card h3 a,.li h3 a{text-decoration:none}.card h3 a:hover,.li h3 a:hover{text-decoration:underline;text-decoration-color:var(--mari);text-decoration-thickness:3px;text-underline-offset:4px}
+.card h3 a::after{content:"";position:absolute;inset:0}
+.tags{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;color:var(--muted);position:relative;z-index:1;width:fit-content}
+.tag{display:inline-flex;align-items:center;gap:6px;cursor:help}.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.acts{display:flex;gap:0;margin:auto 0 0 -10px;position:relative;z-index:1;width:fit-content}
+.acts button,.acts a{display:inline-grid;place-items:center;width:40px;height:40px;border:0;background:none;border-radius:50%;color:var(--muted)}
+.acts button:hover,.acts a:hover{background:var(--tint);color:var(--ink)}.acts svg{width:18px;height:18px}
+.acts .on{color:#b57900}.acts .on svg{fill:var(--mari)}
+.li{display:grid;grid-template-columns:5.4em minmax(0,1fr) auto;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.li>time{font-variant-numeric:tabular-nums;color:var(--muted);padding-top:2px}.li .meta{margin-top:3px}.li .acts{margin:0}
+.rd h3 a,li.rd>a{color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:36px}
+.bcol h3{font-family:var(--disp);font-size:23px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:4px solid var(--c);padding-bottom:5px}
+.bcol h3 small{font:400 14.5px Mukta;color:var(--muted)}
+.bcol ol{list-style:none;margin:0;padding:0}.bcol li{padding:10px 0;border-bottom:1px solid var(--line);line-height:1.42}
+.bcol li a{text-decoration:none;font-weight:600}.bcol li a:hover{text-decoration:underline}.bcol li small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bcol .more{border:0;background:none;color:var(--link);font-weight:600;min-height:44px;padding:0}
+.card,.li,.bcol{content-visibility:auto}.card{contain-intrinsic-size:auto 230px}.li{contain-intrinsic-size:auto 92px}.bcol{contain-intrinsic-size:auto 520px}
+mark{background:#f5b21a66;color:inherit}
+.empty{padding:50px 0;max-width:52ch}.empty h3{font-family:var(--disp);font-size:27px}.empty p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;font-weight:600}.btn:hover{border-color:var(--rule)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{background:#1d43b8}
+.moreRow{margin:8px 0 20px}
+.skel{height:200px;margin:18px 0;background:var(--tint);animation:sk 1.2s ease-in-out infinite alternate}@keyframes sk{to{opacity:.45}}
+aside{display:flex;flex-direction:column;gap:38px}
+aside h2,.an h2{font-size:23px}
+.days,.srcs{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--rule)}
+.days li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.days time{font-weight:600}.days .now{color:var(--bad)}.days small{display:block;color:var(--muted);font-size:14.5px}
+.days button{border:0;background:none;padding:0;text-align:left}.days button:hover{text-decoration:underline}
+.words{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:10px;line-height:1.5}
+.word{border:0;background:none;padding:2px 0;font-size:calc(16px + var(--w)*10px);font-weight:600;color:color-mix(in srgb,var(--link) calc(45% + var(--w)*55%),var(--muted))}.word:hover{text-decoration:underline}
+.srcs li button{display:flex;width:100%;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--line);background:none;min-height:44px;text-align:left;padding:0}.srcs li button:hover{text-decoration:underline}
+.srcs img{width:16px;height:16px}.srcs .n{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.kws{display:flex;flex-wrap:wrap;gap:8px}
+.kw{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--tint)}
+.kw small{color:var(--muted);font-variant-numeric:tabular-nums}.kw:hover{box-shadow:inset 0 0 0 1px var(--rule)}
+.kw.z{background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.kw[aria-pressed=true]{background:var(--blue);color:#fff}.kw[aria-pressed=true] small{color:#fffd}
+.kwx{border:0;background:none;color:var(--muted);width:36px;height:40px;margin-left:-8px;border-radius:50%}.kwx:hover{color:var(--bad)}
+aside .kws{margin-top:12px}aside .lnk{border:0;background:none;color:var(--link);font-weight:600;padding:0;min-height:44px}.lnk:hover{text-decoration:underline}
+/* बहुजन विचार */
+.pg{padding:30px 0 60px}
+.pg-h{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.pg-h h2{font-size:clamp(30px,3.6vw,44px)}
+.addkw{display:flex;gap:8px}.addkw input{height:44px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 18px;width:230px;max-width:56vw;font-size:16px}
+.tg{margin-bottom:44px}.tg>h3{font-weight:600;font-size:18px;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));column-gap:36px}
+.tile{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:18px 0 14px}
+.tile .nm{font:400 26px/1.25 var(--disp)}.tile:hover .nm{text-decoration:underline;text-decoration-color:var(--mari);text-decoration-thickness:4px;text-underline-offset:6px}
+.tile .st{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;color:var(--muted);font-size:15px}
+.tile .st b{font-weight:600;color:var(--ink)}
+.tile svg{width:92px;height:30px;overflow:visible}.tile rect{fill:var(--link)}.tile rect.z{fill:var(--line)}
+.tile .lt{font-size:15.5px;line-height:1.42;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.quiet{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;color:var(--muted)}
+/* विश्लेषण */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--rule);margin-bottom:40px}
+.kpi{padding:16px 20px}.kpi+.kpi{border-left:1px solid var(--line)}.kpi:first-child{padding-left:0}
+.kpi b{display:block;font:400 clamp(28px,3.4vw,44px)/1.25 var(--disp)}.kpi span{color:var(--muted)}.kpi .delta{font:600 16px Mukta;color:var(--ink);margin-left:8px;white-space:nowrap}
+.an{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:46px 56px}
+.fig{position:relative;height:290px;margin-top:12px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px;color:var(--muted);margin-top:8px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;background:var(--c)}
+.bars{display:flex;flex-direction:column;margin-top:10px}
+.bar{display:grid;grid-template-columns:10em minmax(0,1fr) 3em;gap:12px;align-items:center;background:none;border:0;min-height:36px;padding:0;text-align:left;font-size:15.5px}.bar:hover span:first-child{text-decoration:underline}
+.bar .t{height:12px;background:var(--tint)}.bar .t i{display:block;height:100%;background:var(--c);border-radius:0 4px 4px 0}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.scr{overflow-x:auto}.heat{border-collapse:separate;border-spacing:2px;width:100%;margin-top:10px;font-size:14.5px;font-variant-numeric:tabular-nums}
+.heat th{font-weight:400;color:var(--muted);text-align:center;padding:4px;white-space:nowrap}.heat th:first-child{text-align:left;color:var(--ink);padding-right:12px}
+.heat td{text-align:center;height:36px;min-width:46px;background:color-mix(in srgb,light-dark(#1d43b8,#7f9bff) calc(var(--v)*100%),var(--tint))}.heat td.d{color:light-dark(#fff,#0a1230)}
+.q{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--rule)}.q li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}.q b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.health summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}.health ul{list-style:none;padding:0;margin:0;max-height:340px;overflow:auto;font-size:15px}
+.health details li{display:flex;gap:12px;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);color:var(--muted)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tip{position:fixed;z-index:50;pointer-events:none;background:#0d1838;color:#fff;font-size:14.5px;line-height:1.45;padding:9px 12px;border-radius:6px;opacity:0;max-width:250px;border:1px solid #ffffff33}.tip.on{opacity:1}
+footer{background:var(--tint);color:var(--muted);font-size:15px;padding:28px 0 44px}footer p{margin:0 0 8px;max-width:88ch}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:#0d1838;color:#fff;border:1px solid #ffffff33;padding:10px 12px 10px 20px;min-height:52px;border-radius:999px;display:flex;gap:14px;align-items:center;z-index:60;transition:transform .2s,opacity .2s;max-width:calc(100vw - 24px)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}.toast button{border:0;background:var(--mari);color:#1c1400;font-weight:600;border-radius:999px;min-height:36px;padding:0 16px;white-space:nowrap}
+.up{position:fixed;right:20px;bottom:22px;z-index:25;width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;display:none}.up.on{display:block}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}.an{grid-template-columns:minmax(0,1fr)}.big ol{grid-template-columns:repeat(2,minmax(0,1fr))}.big li:nth-child(odd){padding-left:0;border-left:0}.hero{grid-template-columns:minmax(0,1fr) 320px;gap:20px 32px}}
+@media(max-width:760px){
+ :root{--barh:58px}body{font-size:16px;padding-bottom:66px}
+ .mast .top{padding-block:10px 6px}.brand{gap:0 12px}.brand h1{font-size:33px}.brand time{font-size:14.5px}.live{font-size:14px;order:2;width:100%;margin:0}.mtools{width:100%;justify-content:flex-end;gap:0;position:relative}.live{width:auto;flex:1;order:0}.ib{width:42px}
+ .hero{grid-template-columns:minmax(0,1fr);padding-block:6px 26px}.lead .how li{grid-template-columns:minmax(0,1fr);gap:0}.dial{max-width:320px}
+ .nav .wrap{padding-inline:12px;gap:8px}.search{max-width:none;margin:0}.search kbd{display:none}
+ .tabs{position:fixed;inset:auto 0 0 0;z-index:40;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);gap:0}
+ .tabs button,.tabs button:first-child{flex:1;flex-direction:column;justify-content:center;gap:0;font-size:13.5px;min-height:62px;padding:0;margin:0;font-weight:600}.tabs button svg{display:block;width:22px;height:22px}.tabs small{position:absolute;top:5px;left:calc(50% + 13px);font-size:12.5px}
+ .tabs button[aria-selected=true]::after{top:-1px;bottom:auto;left:22%;right:22%;height:4px}
+ .fbtn{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--tint);flex:none}.fbtn[aria-expanded=true]{background:var(--mari);color:#1c1400}
+ .filters .row{display:none}.filters.open .row{display:flex}.filters{padding-top:14px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.seg{flex-wrap:wrap}
+ .big ol{grid-template-columns:minmax(0,1fr)}.big li,.big li+li{padding:12px 0;border-left:0;border-bottom:1px solid var(--line)}
+ .li{grid-template-columns:minmax(0,1fr);gap:4px}.li>time{display:none}.li .acts{margin-left:-10px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px 14px}.kpi:nth-child(odd){padding-left:0;border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}
+ .bar{grid-template-columns:8.4em minmax(0,1fr) 2.4em}.tile .nm{font-size:24px}.up{bottom:78px;right:14px}.toast{bottom:78px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.nav,.mtools,.filters,.acts,aside,.up,.toast,.dial{display:none!important}.mast{background:none;color:#000}.card,.li{content-visibility:visible;break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -298,284 +489,90 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+ <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+ <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></symbol>
+ <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M18.4 5.6l-5 5M10.6 13.4l-5 5"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V5M17 16v-8"/></symbol>
 </svg>
-
-<style>
-.mast{background:var(--blue);color:#fff;padding:18px 0 14px}
-.mast .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
-.brand h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:.2px}
-.brand h1 span{color:var(--acc)}
-.brand p{margin:4px 0 0;color:#c9d4f5;font-size:15px;max-width:62ch}
-.mtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.live{display:flex;align-items:center;gap:8px;font-size:14px;color:#dbe3fb;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.16);border-radius:999px;padding:6px 12px;white-space:nowrap}
-.dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgb(61 220 132/.7);animation:pulse 2s infinite}
-.dot.wait{background:var(--acc)}.dot.err{background:#ff6b6b;animation:none}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgb(61 220 132/0)}100%{box-shadow:0 0 0 0 rgb(61 220 132/0)}}
-.ib{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid rgb(255 255 255/.22);background:rgb(255 255 255/.06);color:#fff;cursor:pointer;white-space:nowrap}
-.ib:hover{background:rgb(255 255 255/.14)}.ib[aria-pressed=true]{background:var(--acc);color:#1a1300;border-color:var(--acc)}
-.spin svg{animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
-.ticker{background:#0f2160;color:#fff;border-top:1px solid rgb(255 255 255/.1);overflow:hidden;font-size:15px}
-.ticker .wrap{display:flex;align-items:center;gap:12px;height:42px}
-.tk-label{flex:none;background:var(--acc);color:#1a1300;font-weight:700;padding:2px 10px;border-radius:6px;font-size:14px}
-.tk-track{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-.tk-run{display:inline-flex;gap:36px;white-space:nowrap;animation:tick var(--dur,90s) linear infinite;padding-left:100%}
-.ticker:hover .tk-run{animation-play-state:paused}
-.tk-run a{text-decoration:none;color:#e6ecff}.tk-run a:hover{text-decoration:underline}
-.tk-run b{color:var(--acc);font-weight:600;margin-right:6px}
-@keyframes tick{to{transform:translateX(-100%)}}
-@media (prefers-reduced-motion:reduce){.tk-track{overflow-x:auto}.tk-run{padding-left:0}}
-</style>
 <header class="mast">
- <div class="wrap">
-  <div class="brand">
-   <h1>न्याय <span>दर्पण</span></h1>
-   <p>दलित, आदिवासी, ओबीसी, अल्पसंख्यक, ट्रांसजेंडर, महिलाएँ, जाति जनगणना, आरक्षण और बहुजन नायकों के विचार — भारत के विश्वसनीय मीडिया से लगातार अपडेट होती ख़बरें</p>
-  </div>
+ <div class="wrap top">
+  <div class="brand"><h1><a href="./">न्याय दर्पण</a></h1><time id="today"></time></div>
   <div class="mtools">
-   <div class="live" role="status" aria-live="polite"><span class="dot wait" id="dot"></span><span id="liveTxt">ख़बरें लाई जा रही हैं…</span></div>
-   <button class="ib" id="bRefresh" title="अभी ताज़ा करें (R)"><svg class="i"><use href="#i-refresh"/></svg><span>ताज़ा करें</span></button>
-   <button class="ib" id="bSpeak" aria-pressed="false" title="चुनी हुई सुर्ख़ियाँ सुनें"><svg class="i"><use href="#i-sound"/></svg><span>सुनें</span></button>
-   <button class="ib" id="bNotify" aria-pressed="false" title="नई ख़बर आने पर सूचना पाएँ"><svg class="i"><use href="#i-bell"/></svg><span>सूचनाएँ</span></button>
-   <button class="ib" id="bTheme" title="रंग-रूप बदलें"><svg class="i"><use href="#i-moon"/></svg><span class="sr">थीम</span></button>
+   <div class="live" role="status"><span class="dot wait" id="dot"></span><span id="liveTxt">ख़बरें लाई जा रही हैं…</span></div>
+   <button class="ib" id="bRefresh" title="ताज़ा करें (R)" aria-label="ताज़ा करें"><svg class="i"><use href="#i-refresh"/></svg></button>
+   <button class="ib" id="bSpeak" aria-pressed="false" title="सुर्ख़ियाँ सुनें" aria-label="सुर्ख़ियाँ सुनें"><svg class="i"><use href="#i-sound"/></svg></button>
+   <button class="ib" id="bNotify" aria-pressed="false" title="नई ख़बर की सूचना" aria-label="नई ख़बर की सूचना"><svg class="i"><use href="#i-bell"/></svg></button>
+   <button class="ib" id="bTheme" title="गहरा या हल्का रंग" aria-label="गहरा या हल्का रंग"><svg class="i"><use href="#i-moon"/></svg></button>
   </div>
+ </div>
+ <div class="wrap hero" id="hero">
+  <div class="lead" id="lead"></div>
+  <figure class="dial" style="margin-block:0"><svg id="dial" viewBox="-200 -200 400 400" role="group" aria-label="पिछले 24 घंटे, हर तीली एक घंटे की ख़बरें"></svg><figcaption>हर तीली एक घंटा है। दबाकर उस घंटे की ख़बरें देखें।</figcaption></figure>
  </div>
 </header>
-<div class="ticker" aria-label="ताज़ा सुर्ख़ियाँ"><div class="wrap"><span class="tk-label">ताज़ा</span><div class="tk-track"><div class="tk-run" id="tkRun"></div></div></div></div>
-
-<style>
-@media(max-width:1000px),(max-height:760px){.ctl{position:static!important}aside{top:14px!important}html{scroll-padding-top:10px}}
-.ctl{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.ctl .wrap{display:flex;flex-direction:column;gap:10px;padding-block:12px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.seg{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
-.seg button{border:0;background:none;min-height:38px;padding:0 12px;border-radius:9px;cursor:pointer;white-space:nowrap;color:var(--muted);font-weight:500}
-.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
-.lbl{font-size:14px;color:var(--muted);margin-right:2px}
-.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px}
-.search input{border:0;background:none;outline:0;flex:1;font-size:16px;min-height:42px}
-.search kbd{font:12px/1 Mukta;border:1px solid var(--line);border-radius:5px;padding:3px 6px;color:var(--muted)}
-select.sel{min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:0 10px;font-size:15px;max-width:220px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-@media(min-width:1000px){.chips{flex-wrap:wrap;overflow:visible}.chip{min-height:34px;padding:0 11px}}
-.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;white-space:nowrap;font-weight:500}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.chip small{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.chip[aria-pressed=true] i{background:#fff}.chip[aria-pressed=true] small{color:#ffffffd0}
-.chip.all{--c:var(--blue)}
-.chip.sv{--c:#a86206}
-</style>
-<nav class="ctl" aria-label="फ़िल्टर">
+<nav class="nav" id="nav" aria-label="मुख्य">
  <div class="wrap">
-  <div class="row">
-   <span class="lbl">समय-सीमा</span>
-   <div class="seg" id="winSeg">
-    <button data-w="1">पिछला 1 घंटा</button><button data-w="6">6 घंटे</button><button data-w="12">12 घंटे</button><button data-w="24">24 घंटे</button><button data-w="72">3 दिन</button><button data-w="168">7 दिन</button>
-   </div>
-   <label class="search"><svg class="i"><use href="#i-search"/></svg><span class="sr">खोजें</span><input id="q" type="search" placeholder="खोजें… जैसे: Periyar, &quot;जाति जनगणना&quot;, बसपा -अखिलेश" title="सभी शब्द मिलने चाहिए · &quot;पूरा वाक्यांश&quot; · -शब्द = हटाएँ · | = या · हिंदी/अंग्रेज़ी दोनों में खोज" autocomplete="off"><kbd>/</kbd></label>
+  <div class="tabs" role="tablist">
+   <button role="tab" data-tab="news" id="t-news" aria-controls="p-news"><svg class="i"><use href="#i-news"/></svg>ख़बरें</button>
+   <button role="tab" data-tab="ideas" id="t-ideas" aria-controls="p-ideas"><svg class="i"><use href="#i-wheel"/></svg>बहुजन विचार</button>
+   <button role="tab" data-tab="stats" id="t-stats" aria-controls="p-stats"><svg class="i"><use href="#i-chart"/></svg>विश्लेषण</button>
+   <button role="tab" data-tab="saved" id="t-saved" aria-controls="p-news"><svg class="i"><use href="#i-star"/></svg>सहेजी <small id="savedN"></small></button>
   </div>
-  <div class="row">
-   <div class="chips" id="topicChips" role="group" aria-label="विषय"></div>
-  </div>
-  <div class="row">
-   <span class="lbl">भाषा</span>
-   <div class="seg" id="langSeg"><button data-l="all">सभी</button><button data-l="hi">हिंदी</button><button data-l="en">अंग्रेज़ी</button></div>
-   <label><span class="sr">स्रोत</span><select class="sel" id="srcSel"></select></label>
-   <span class="lbl">दृश्य</span>
-   <div class="seg" id="viewSeg"><button data-v="cards">कार्ड</button><button data-v="list">सूची</button><button data-v="board">विषय-पट</button></div>
-   <button class="chip sv" id="savedBtn" aria-pressed="false"><svg class="i" style="width:16px;height:16px"><use href="#i-star"/></svg>सहेजे गए <small id="savedN">0</small></button>
-  </div>
+  <label class="search"><svg class="i"><use href="#i-search"/></svg><span class="sr">खोजें</span><input id="q" type="search" placeholder="हिंदी या अंग्रेज़ी में खोजें" title="सभी शब्द मिलने चाहिए। &quot;पूरा वाक्यांश&quot;, -शब्द हटाने के लिए, | या के लिए" autocomplete="off"><kbd>/</kbd></label>
+  <button class="fbtn" id="fbtn" aria-expanded="false" aria-controls="filters" aria-label="समय, भाषा और स्रोत के फ़िल्टर"><svg class="i"><use href="#i-filter"/></svg></button>
  </div>
 </nav>
-
-<style>
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 14px}
-.kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
-.kpi b{display:block;font:600 clamp(26px,3.4vw,36px)/1.1 Mukta;font-variant-numeric:tabular-nums}
-.kpi span{color:var(--muted);font-size:14px}
-.kpi.hl{background:var(--blue);color:#fff;border-color:var(--blue)}.kpi.hl span{color:#c9d4f5}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px}
-.panel h2{font-size:21px;margin-bottom:2px}
-.panel .sub{color:var(--muted);font-size:14px;margin:0 0 10px}
-.viz{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}
-.fig{position:relative;height:230px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.tip{position:fixed;z-index:50;pointer-events:none;background:#0f172a;color:#fff;font-size:13px;line-height:1.45;padding:8px 10px;border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0/.25);opacity:0;transition:opacity .12s;max-width:240px}
-.tip.on{opacity:1}
-.bars{display:flex;flex-direction:column;gap:7px}
-.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;cursor:pointer;background:none;border:0;padding:2px 0;text-align:left}
-.bar .t{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.bar .t i{display:block;height:100%;border-radius:6px;background:var(--c);transition:width .4s}
-.bar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
-.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted);margin-top:6px}
-.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:9px;height:9px;border-radius:2px;background:var(--c)}
-@media(max-width:900px){.viz{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
+<div class="tip" id="tip"></div>
 <main class="wrap">
- <section aria-label="सारांश">
-  <div class="kpis">
-   <div class="kpi hl"><b id="kTotal">—</b><span id="kTotalL">चुनी समय-सीमा में ख़बरें</span></div>
-   <div class="kpi"><b id="kHour">—</b><span>पिछले 1 घंटे में</span></div>
-   <div class="kpi"><b id="kSrc">—</b><span>विश्वसनीय स्रोत</span></div>
-   <div class="kpi"><b id="kTop" style="font-size:clamp(20px,2.6vw,28px)">—</b><span id="kTopL">सबसे चर्चित विषय</span></div>
-  </div>
-  <div class="viz">
-   <div class="panel" id="timeline">
-    <h2>समय के साथ ख़बरों का प्रवाह</h2>
-    <p class="sub" id="chartSub">विषय-वार, चुनी हुई समय-सीमा में</p>
-    <div class="fig" id="fig"><svg id="chart" role="img" aria-label="समय के अनुसार ख़बरों की संख्या"></svg></div>
-    <div class="legend" id="legend"></div>
-   </div>
-   <div class="panel" id="dist">
-    <h2>विषय-वार हिस्सेदारी</h2>
-    <p class="sub">किसी विषय पर क्लिक करके फ़िल्टर करें</p>
-    <div class="bars" id="topicBars"></div>
+ <div id="p-news" role="tabpanel" aria-labelledby="t-news">
+  <div class="filters" id="filters">
+   <div class="chips" id="topicChips" role="group" aria-label="विषय"></div>
+   <div class="row">
+    <div class="seg" id="winSeg" role="group" aria-label="समय-सीमा"><button data-w="1">1 घंटा</button><button data-w="6">6 घंटे</button><button data-w="12">12 घंटे</button><button data-w="24">24 घंटे</button><button data-w="72">3 दिन</button><button data-w="168">7 दिन</button></div>
+    <div class="seg" id="langSeg" role="group" aria-label="भाषा"><button data-l="all">दोनों भाषाएँ</button><button data-l="hi">हिंदी</button><button data-l="en">अंग्रेज़ी</button></div>
+    <div class="seg" id="viewSeg" role="group" aria-label="दृश्य"><button data-v="cards">कार्ड</button><button data-v="list">सूची</button><button data-v="board">विषय-पट</button></div>
+    <label><span class="sr">स्रोत</span><select class="sel" id="srcSel"></select></label>
    </div>
   </div>
- </section>
- <div class="tip" id="tip"></div>
-
-<style>
-.trk{margin-top:12px}.trk-h{padding-bottom:10px}.trk-h .sub{margin:0}
-#timeline{display:flex;flex-direction:column}#timeline .fig{flex:1 1 230px;min-height:230px}
-.trk-h{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;justify-content:space-between}
-.trk-g{display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:8px 14px;padding:10px 0;border-top:1px solid var(--line)}
-.trk-g>b{font-weight:600;font-size:14.5px;padding-top:5px}
-.kws{display:flex;flex-wrap:wrap;gap:6px}
-.kw{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-size:14.5px}
-.kw small{color:var(--muted);font-variant-numeric:tabular-nums}
-.kw.z{background:none;color:var(--muted)}
-.kw:hover{border-color:var(--blue2)}
-.kw[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.kw[aria-pressed=true] small{color:#dbe3fb}
-.kwx{border:0;background:none;cursor:pointer;color:var(--muted);min-width:30px;min-height:34px;margin-left:-6px;border-radius:8px}.kwx:hover{color:var(--bad)}
-.addkw{display:flex;gap:6px}.addkw input{min-height:38px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;width:210px;max-width:52vw;font-size:16px}
-.addkw .btn{min-height:38px;padding:0 13px}
-@media(max-width:700px){.trk-g{grid-template-columns:minmax(0,1fr);gap:6px}.kws{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.kw{flex:none;min-height:40px}.kws .sub{min-width:100%}}
-.delta{font-size:13.5px;margin-left:6px;white-space:nowrap}
-.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;font-size:15px;color:var(--muted)}
-.fbar .grow{flex:1}.fbar b{color:var(--ink)}
-.fx{display:inline-flex;align-items:center;gap:6px;min-height:32px;border-radius:999px;border:1px solid var(--line);background:var(--paper);padding:0 11px;cursor:pointer;font-size:14px;color:var(--ink)}
-.fx:hover{border-color:var(--bad)}.fx::after{content:"×";font-size:17px;line-height:1;color:var(--muted)}
-.fbar label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
-.fbar input{width:17px;height:17px;accent-color:#2448b8}
-.big{margin-bottom:20px}.big ol{list-style:none;margin:0;padding:0}
-.big li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
-.big .n{font:600 24px/1.1 Mukta;color:var(--blue2);text-align:center;font-variant-numeric:tabular-nums}.big .n small{display:block;font:500 12px Mukta;color:var(--muted)}
-.big h3{font-family:Mukta,sans-serif;font-weight:600;font-size:16.5px;line-height:1.4}.big h3 a{text-decoration:none}.big h3 a:hover{text-decoration:underline}
-.big details{font-size:13.5px;color:var(--muted)}.big summary{cursor:pointer}.big details a{display:block;padding:3px 0;color:var(--ink)}
-.multi{font-size:12px;border:1px solid var(--line);border-radius:5px;padding:0 6px;color:var(--ink)}
-mark{background:#f0b42966;color:inherit;border-radius:3px;padding:0 1px}
-.rd h3 a,li.rd>a{color:var(--muted);font-weight:500}
-.card,.li,.bcol{content-visibility:auto}.card{contain-intrinsic-size:auto 220px}.li{contain-intrinsic-size:auto 84px}.bcol{contain-intrinsic-size:auto 480px}
-.days{list-style:none;margin:0;padding:0}.days li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
-.days time{font-weight:600}.days small{display:block;color:var(--muted);font-size:13px}.days .now{color:var(--blue2)}
-.days button{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit}.days button:hover{text-decoration:underline}
-.up{position:fixed;right:16px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0/.3);opacity:0;visibility:hidden;transition:opacity .2s}.up.on{opacity:1;visibility:visible}
-</style>
- <section class="panel trk" id="trk" aria-label="बहुजन कीवर्ड">
-  <div class="trk-h"><div><h2>बहुजन नायक, आंदोलन व विचार</h2><p class="sub">पिछले 7 दिन की गिनती। नाम दबाएँ — हिंदी और अंग्रेज़ी दोनों की ख़बरें नीचे दिखेंगी; एक से ज़्यादा भी चुन सकते हैं।</p></div>
-   <form class="addkw" id="addKw"><label class="sr" for="kwIn">अपना कीवर्ड</label><input id="kwIn" maxlength="40" placeholder="अपना कीवर्ड जोड़ें" autocomplete="off"><button class="btn pri">जोड़ें</button></form></div>
+  <div class="layout">
+   <div>
+    <div class="fbar" id="fbar"></div>
+    <section class="big" id="big" hidden aria-label="कई स्रोतों की ख़बरें"></section>
+    <section id="feed" aria-label="ख़बरें"><div class="cards"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>
+   </div>
+   <aside aria-label="और देखें">
+    <section><h2>बहुजन विचार</h2><p class="sub">पिछले 7 दिन में सबसे ज़्यादा चर्चा</p><div class="kws" id="kwTop"></div><button class="lnk" data-go="ideas">सभी नायक और आंदोलन देखें</button></section>
+    <section><h2>इतिहास में यह दिन</h2><ul class="days" id="days"></ul></section>
+    <section><h2>चर्चित शब्द</h2><div class="words" id="words"></div></section>
+    <section><h2>सबसे सक्रिय स्रोत</h2><ul class="srcs" id="srcList"></ul></section>
+    <section><h2>साझा करें</h2><p class="sub">जो ख़बरें अभी चुनी हैं, वही जाएँगी।</p>
+     <div class="tools"><button class="btn" id="bShare"><svg class="i"><use href="#i-share"/></svg>व्हाट्सऐप सारांश</button><button class="btn" id="bDigest"><svg class="i"><use href="#i-copy"/></svg>शीर्ष 10 कॉपी करें</button><button class="btn" id="bLink"><svg class="i"><use href="#i-link"/></svg>दृश्य का लिंक</button><button class="btn" id="bCsv"><svg class="i"><use href="#i-down"/></svg>CSV डाउनलोड करें</button></div></section>
+   </aside>
+  </div>
+ </div>
+ <div id="p-ideas" class="pg" role="tabpanel" aria-labelledby="t-ideas" hidden>
+  <div class="pg-h"><div><h2>बहुजन नायक, आंदोलन और विचार</h2><p class="sub">पिछले 7 दिन की ख़बरें, हिंदी और अंग्रेज़ी दोनों से। नाम दबाकर उसकी सारी ख़बरें पढ़ें।</p></div>
+   <form class="addkw" id="addKw"><label class="sr" for="kwIn">अपना कीवर्ड</label><input id="kwIn" maxlength="40" placeholder="अपना कीवर्ड" autocomplete="off"><button class="btn pri">जोड़ें</button></form></div>
   <div id="trkBody"></div>
- </section>
-
-<style>
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;margin:18px 0 40px;align-items:start}
-@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}}
-.grp{margin-bottom:26px}
-.grp-h{display:flex;align-items:baseline;gap:10px;margin:4px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
-.grp-h h2{font-size:24px}.grp-h small{color:var(--muted);font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgb(16 24 40/.28)}
-.thumb{position:relative;aspect-ratio:16/9;background:var(--soft);overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb .play{position:absolute;inset:auto auto 10px 10px;background:#000c;color:#fff;border-radius:999px;padding:5px 10px 5px 8px;display:flex;gap:4px;align-items:center;font-size:13px}
-.thumb .play svg{width:14px;height:14px}
-.cb{padding:12px 14px 10px;display:flex;flex-direction:column;gap:8px;flex:1}
-.meta{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);flex-wrap:wrap}
-.meta img{width:16px;height:16px;border-radius:4px}
-.meta .src{font-weight:600;color:var(--ink)}
-.meta time{white-space:nowrap}
-.new{background:var(--acc);color:#1a1300;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:5px}
-.card h3,.li h3{font-family:Mukta,sans-serif;font-weight:600;font-size:17px;line-height:1.4}
-.card h3 a,.li h3 a{text-decoration:none}.card h3 a:hover,.li h3 a:hover{color:var(--blue2);text-decoration:underline}
-.card h3 a::after{content:"";position:absolute;inset:0;z-index:0}
-.tags{display:flex;flex-wrap:wrap;gap:5px}
-.tag{font-size:12.5px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);color:color-mix(in srgb,var(--c) 85%,var(--ink));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);white-space:nowrap}
-.acts{display:flex;gap:2px;margin-top:auto;position:relative;z-index:1;border-top:1px solid var(--line);padding-top:6px}
-.acts button,.acts a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;min-width:40px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-size:13px;text-decoration:none}
-.acts button:hover,.acts a:hover{background:var(--soft);color:var(--ink)}
-.acts svg{width:17px;height:17px}
-.acts .on{color:#a86206}.acts .on svg{fill:#f0b429;stroke:#a86206}
-.acts .grow{flex:1}
-.lst{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:12px;align-items:start;padding:11px 14px;border-bottom:1px solid var(--line)}
-.li:last-child{border-bottom:0}
-.li time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;white-space:nowrap;padding-top:2px}
-.li h3{font-size:16px}
-.li .meta{margin-top:3px}
-.li .acts{border:0;padding:0;margin:0}
-@media(max-width:600px){.li{grid-template-columns:minmax(0,1fr)}.li .acts{justify-content:flex-start}}
-.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.bcol{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:var(--r);padding:12px 14px}
-.bcol h3{font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.bcol h3 small{font:500 13px Mukta;color:var(--muted)}
-.bcol ol{list-style:none;margin:8px 0 0;padding:0}
-.bcol li{padding:7px 0;border-top:1px dashed var(--line);font-size:15px;line-height:1.4}
-.bcol li a{text-decoration:none;font-weight:500}.bcol li a:hover{text-decoration:underline}
-.bcol li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
-.bcol .more{margin-top:8px;border:0;background:none;color:var(--blue2);cursor:pointer;padding:6px 0;font-weight:600}
-.empty{background:var(--paper);border:1px dashed var(--line);border-radius:var(--r);padding:34px 20px;text-align:center;color:var(--muted)}
-.empty h3{font-family:Mukta;font-weight:600;color:var(--ink);font-size:19px;margin-bottom:6px}
-.btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600}
-.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
-.moreRow{text-align:center;margin:8px 0 20px}
-.skel{height:190px;border-radius:var(--r);background:linear-gradient(90deg,var(--soft),var(--paper),var(--soft));background-size:200% 100%;animation:sh 1.3s infinite}
-@keyframes sh{to{background-position:-200% 0}}
-</style>
- <div class="layout">
-  <div>
-  <div class="fbar" id="fbar"></div>
-  <section class="panel big" id="big" hidden aria-label="बड़ी ख़बरें"></section>
-  <section id="feed" aria-label="ख़बरें"><div class="cards"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>
+ </div>
+ <div id="p-stats" class="pg" role="tabpanel" aria-labelledby="t-stats" hidden>
+  <div class="pg-h"><div><h2>विश्लेषण</h2><p class="sub" id="anSub"></p></div></div>
+  <div class="kpis">
+   <div class="kpi"><b id="kTotal">0</b><span id="kTotalL">ख़बरें</span></div><div class="kpi"><b id="kHour">0</b><span>पिछले 1 घंटे में</span></div>
+   <div class="kpi"><b id="kSrc">0</b><span>स्रोत</span></div><div class="kpi"><b id="kTop"></b><span id="kTopL">सबसे चर्चित विषय</span></div>
   </div>
-
-<style>
-aside{display:flex;flex-direction:column;gap:14px}
-@media(max-width:1000px){aside{position:static}}
-.words{display:flex;flex-wrap:wrap;gap:6px}
-.word{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:3px 9px;cursor:pointer;font-size:calc(13px + var(--w)*6px)}
-.word:hover{border-color:var(--blue2);color:var(--blue2)}
-.srcs{list-style:none;margin:0;padding:0}
-.srcs li button{display:flex;width:100%;align-items:center;gap:8px;border:0;background:none;padding:7px 2px;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;font-size:15px}
-.srcs li button:hover{color:var(--blue2)}
-.srcs img{width:16px;height:16px;border-radius:4px}
-.srcs .n{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
-.health{font-size:14px;color:var(--muted)}
-.health summary{cursor:pointer;color:var(--ink);font-weight:600;padding:4px 0}
-.health ul{list-style:none;padding:0;margin:6px 0 0;max-height:260px;overflow:auto}
-.health li{display:flex;gap:8px;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
-.ok{color:var(--ok)}.bad{color:var(--bad)}
-.tools{display:flex;flex-wrap:wrap;gap:8px}
-</style>
-  <aside aria-label="विश्लेषण">
-   <div class="panel"><h2>इतिहास में यह दिन</h2><p class="sub">आज और आने वाली बहुजन तिथियाँ</p><ul class="days" id="days"></ul></div>
-   <div class="panel"><h2>चर्चित शब्द</h2><p class="sub">चुनी हुई ख़बरों के शीर्षकों से — क्लिक करके खोजें</p><div class="words" id="words"></div></div>
-   <div class="panel"><h2>सबसे सक्रिय स्रोत</h2><p class="sub">क्लिक करके केवल उस स्रोत की ख़बरें देखें</p><ul class="srcs" id="srcList"></ul></div>
-   <div class="panel"><h2>उपकरण</h2><p class="sub">इस दृश्य को साझा करें या डाउनलोड करें</p>
-    <div class="tools"><button class="btn" id="bLink"><svg class="i"><use href="#i-link"/></svg>दृश्य का लिंक</button><button class="btn" id="bDigest"><svg class="i"><use href="#i-copy"/></svg>शीर्ष 10 कॉपी</button><button class="btn" id="bShare"><svg class="i"><use href="#i-share"/></svg>व्हाट्सऐप सारांश</button><button class="btn" id="bCsv"><svg class="i"><use href="#i-down"/></svg>CSV डाउनलोड</button><button class="btn" id="bReset">फ़िल्टर हटाएँ</button></div></div>
-   <div class="panel health" id="health"><h2>डेटा की स्थिति</h2><p class="sub" id="hSub">—</p><div id="hBody"></div></div>
-  </aside>
+  <div class="an">
+   <section id="timeline"><h2>समय के साथ ख़बरें</h2><p class="sub" id="chartSub"></p><div class="fig" id="fig"><svg id="chart" role="img" aria-label="समय के अनुसार ख़बरों की संख्या"></svg></div><div class="legend" id="legend"></div></section>
+   <section><h2>किस विषय पर कितनी</h2><p class="sub">एक ख़बर कई विषयों में हो सकती है।</p><div class="bars" id="topicBars"></div></section>
+   <section><h2>सात दिन का नक़्शा</h2><p class="sub">गहरा रंग यानी ज़्यादा ख़बरें। दिन भारतीय समय से।</p><div class="scr" id="heat"></div></section>
+   <section class="health" id="health"><h2>डेटा की गुणवत्ता</h2><p class="sub" id="hSub"></p><div id="hBody"></div></section>
+  </div>
  </div>
 </main>
-
-<style>
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:22px 0 40px}
-footer p{margin:0 0 6px;max-width:90ch}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--blue);color:#fff;padding:10px 12px 10px 18px;border-radius:12px;box-shadow:0 12px 30px rgb(0 0 0/.3);display:flex;gap:12px;align-items:center;z-index:60;transition:transform .25s;max-width:calc(100vw - 24px)}
-.toast:not(.on){visibility:hidden}.toast.on{transform:translate(-50%,0)}
-.toast button{border:0;background:var(--acc);color:#1a1300;font-weight:700;border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer}
-</style>
 <footer><div class="wrap">
- <p><b>न्याय दर्पण</b> केवल शीर्षक, स्रोत और मूल लेख का लिंक दिखाता है; पूरी ख़बर पढ़ने के लिए शीर्षक पर क्लिक करें — आप सीधे प्रकाशक की वेबसाइट पर जाएँगे। ख़बरें Google News व Bing News खोज और प्रकाशकों के अपने RSS फ़ीड से स्वचालित रूप से ली जाती हैं, और केवल सूचीबद्ध विश्वसनीय मीडिया संस्थानों की ख़बरें दिखाई जाती हैं।</p>
- <p>विषय शीर्षक के शब्दों से तय होते हैं (विषय-टैग पर माउस रखकर मिला हुआ शब्द देखें), इसलिए कभी-कभी कोई ख़बर गलत विषय में दिख सकती है या छूट सकती है। कुंजी: <kbd>/</kbd> खोज, <kbd>R</kbd> ताज़ा करें।</p>
+ <p>न्याय दर्पण केवल शीर्षक, स्रोत और मूल लेख का लिंक दिखाता है। पूरी ख़बर प्रकाशक की वेबसाइट पर खुलती है। ख़बरें प्रकाशकों की अपनी फ़ीड और Google News व Bing News खोज से अपने-आप आती हैं, केवल सूचीबद्ध स्रोतों से।</p>
+ <p>विषय शीर्षक के शब्दों से तय होते हैं, इसलिए कभी कोई ख़बर छूट सकती है या गलत विषय में दिख सकती है। ऐसी ख़बर पर झंडे वाला बटन दबाएँ। कुंजी: / से खोज, R से ताज़ा।</p>
 </div></footer>
 <button class="up" id="up" aria-label="ऊपर जाएँ">↑</button>
 <div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="toastBtn">देखें</button></div>
@@ -610,7 +607,10 @@ const MASK = wordsRe([...(CFG.mask || [])].sort((a, b) => b.length - a.length), 
 const TRK = (CFG.trackers || []).map(t => ({...t, re: wordsRe([...t.hi, ...t.en])})), KMAP = Object.fromEntries(TRK.map(t => [t.id, t]));
 const MATCH = TOPICS.filter(t => !t.trackers).map(t => ({id: t.id, re: wordsRe([...t.hi, ...t.en])}));
 const TT = (TOPICS.find(t => t.trackers) || {}).id;
-const prep = s => { const t = norm(s); return MASK ? t.replace(MASK, ' | ') : t; };
+const alt = ws => '(?:' + ws.map(pattern).join('|') + ')';
+const NAMES = TRK.filter(t => t.g === 'महापुरुष व विचारक' || t.g === 'महिला नायिकाएँ').flatMap(t => [...t.hi, ...t.en]);
+const PLACE = CFG.places ? new RegExp(alt(NAMES) + SEP + '(?:(?:जी|महाराज|इंटर|डिग्री|राजकीय|मेमोरियल|memorial|international|inter|degree)' + SEP + ')?' + alt(CFG.places), 'g') : null, CONTEXT = wordsRe(CFG.context || []);
+const prep = s => { let t = norm(s); if (MASK) t = t.replace(MASK, ' | '); if (PLACE && !(CONTEXT && CONTEXT.test(t))) t = t.replace(PLACE, ' | '); return t; };
 function classify(text) {
   const t = prep(text), k = TRK.filter(x => x.re.test(t)).map(x => x.id), hit = new Set(MATCH.filter(m => m.re && m.re.test(t)).map(m => m.id));
   if (k.length && TT) hit.add(TT);
@@ -643,12 +643,14 @@ const shared = [...hashP.keys()].length > 0, pref = (h, k, d) => hashP.get(h) ||
 const S = {
   items: new Map(), win: +pref('w', 'win', 24), topics: new Set(pref('t', 'topics', '').split(',').filter(x => TMAP[x])), kws: new Set((hashP.get('k') || '').split(',').filter(x => KMAP[x])), mine: new Set(),
   lang: pref('l', 'lang', 'all'), src: hashP.get('s') || 'all', q: hashP.get('q') || '', view: pref('v', 'view', 'cards'),
+  tab: ['ideas', 'stats'].includes(hashP.get('tab')) ? hashP.get('tab') : 'news', hr: 0, multiOnly: false,
   savedOnly: false, hideRead: LS.get('hideRead', false), shown: 60, boardMore: new Set(), jsonAt: 0, liveAt: 0, nextAt: 0, status: null, loading: false, fresh: new Set(), liveOk: null, liveWait: 0
 };
 if (![1,6,12,24,72,168].includes(S.win)) S.win = 24;
 if (!['all','hi','en'].includes(S.lang)) S.lang = 'all';
 if (!['cards','list','board'].includes(S.view)) S.view = 'cards';
 const READ = new Set(LS.get('read', []));
+const HID = new Set(LS.get('hid', []));
 let MINE = LS.get('mykw', []).filter(x => typeof x === 'string' && x.trim());
 const SAVED = new Map(Object.entries(LS.get('saved', {})));
 for (const it of SAVED.values()) { const old = it.topics; prepare(it); if (!it.topics.length) it.topics = (old || []).filter(x => TMAP[x]); }
@@ -766,6 +768,7 @@ function base(ignore, shift, win) {
   const now = Date.now() / 1000, span = (win || S.win) * 3600, to = now - (shift || 0) * span, from = to - span;
   const pool = S.savedOnly ? [...SAVED.values()] : [...S.items.values()];
   return pool.filter(it => (S.savedOnly || (it.ts >= from && (!shift || it.ts < to)))
+    && !HID.has(it.id) && (S.savedOnly || !S.hr || win || shift || (it.ts >= S.hr && it.ts < S.hr + 3600))
     && (ignore === 'topic' || !S.topics.size || it.topics.some(x => S.topics.has(x)))
     && (ignore === 'kw' || !(S.kws.size + S.mine.size) || kwHit(it))
     && (ignore === 'lang' || S.lang === 'all' || it.lang === S.lang)
@@ -802,35 +805,33 @@ function hl(title) { // खोजे गए शब्द को रेखां�
   const re = new RegExp(ws.map(w => [...w].map(c => reEsc(c === '\u0902' ? '\u0002' : c)).join('\\u093c?').replaceAll('\u0002', '[\\u0901\\u0902]')).join('|'), 'gi'), t = title.normalize('NFD').normalize('NFC');
   let o = '', i = 0; for (const m of t.matchAll(re)) { if (!m[0]) continue; o += esc(t.slice(i, m.index)) + '<mark>' + esc(m[0]) + '</mark>'; i = m.index + m[0].length; } return o + esc(t.slice(i));
 }
-const multi = it => { const n = CL.of.get(it.id); return n ? `<span class="multi" title="यही ख़बर ${nf.format(n)} स्रोतों में">${nf.format(n)} स्रोत</span>` : ''; };
+const multi = it => { const n = CL.of.get(it.id); return n ? `<span class="multi" title="यही ख़बर ${nf.format(n)} स्रोतों ने छापी">${nf.format(n)} स्रोतों में</span>` : ''; };
 const rd = it => READ.has(it.id) ? ' rd' : '';
 function isNew(it) { return S.fresh.has(it.id) || it.ts * 1000 > prevVisit; }
-function actsHtml(it, wide) {
-  const sv = SAVED.has(it.id), share = encodeURIComponent(it.title + ' — ' + it.src + '\n' + it.url);
-  return `<div class="acts">
-   <button data-act="save" data-id="${esc(it.id)}" class="${sv ? 'on' : ''}" aria-pressed="${sv}" title="${sv ? 'सहेजे से हटाएँ' : 'सहेजें'}"><svg class="i"><use href="#i-star"/></svg>${wide ? '' : '<span>' + (sv ? 'सहेजा' : 'सहेजें') + '</span>'}</button>
-   <a href="https://wa.me/?text=${share}" target="_blank" rel="noopener" title="व्हाट्सऐप पर भेजें"><svg class="i"><use href="#i-share"/></svg></a>
-   <button data-act="copy" data-id="${esc(it.id)}" title="लिंक कॉपी करें"><svg class="i"><use href="#i-copy"/></svg></button>
-   <button data-act="say" data-id="${esc(it.id)}" title="शीर्षक सुनें"><svg class="i"><use href="#i-sound"/></svg></button>
-   ${wide ? '' : '<span class="grow"></span>'}<a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener" title="मूल स्रोत खोलें"><svg class="i"><use href="#i-ext"/></svg></a></div>`;
+function actsHtml(it) {
+  const sv = SAVED.has(it.id), id = esc(it.id), share = encodeURIComponent(it.title + '\n' + it.src + '\n' + it.url);
+  const b = (act, icon, t, x) => `<button data-act="${act}" data-id="${id}" title="${t}" aria-label="${t}"${x || ''}><svg class="i"><use href="#i-${icon}"/></svg></button>`;
+  return `<div class="acts">${b('save', 'star', sv ? 'सहेजे से हटाएँ' : 'सहेजें', ` class="${sv ? 'on' : ''}" aria-pressed="${sv}"`)}<a href="https://wa.me/?text=${share}" target="_blank" rel="noopener" title="व्हाट्सऐप पर भेजें" aria-label="व्हाट्सऐप पर भेजें"><svg class="i"><use href="#i-share"/></svg></a>${b('copy', 'copy', 'लिंक कॉपी करें')}${b('say', 'sound', 'शीर्षक सुनें')}${b('wrong', 'flag', 'गलत विषय में है, हटाएँ')}</div>`;
 }
 function metaHtml(it) {
-  return `<div class="meta"><img src="${fav(it.dom)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="src">${esc(it.src)}</span>·<time data-ts="${it.ts}" datetime="${new Date(it.ts * 1000).toISOString()}" title="${esc(fmtD.format(it.ts * 1000))}">${ago(it.ts * 1000)}</time>${it.lang === 'en' ? '· अंग्रेज़ी' : ''}${multi(it)}${isNew(it) ? '<span class="new">नया</span>' : ''}</div>`;
+  return `<div class="meta"><img src="${fav(it.dom)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="src">${esc(it.src)}</span><time data-ts="${it.ts}" datetime="${new Date(it.ts * 1000).toISOString()}" title="${esc(fmtD.format(it.ts * 1000))}">${ago(it.ts * 1000)}</time>${multi(it)}${isNew(it) ? '<span class="new">नया</span>' : ''}</div>`;
 }
 function cardHtml(it) {
-  const img = it.img && /^https:\/\//.test(it.img) ? `<div class="thumb"><img src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${it.type === 'video' ? '<span class="play"><svg class="i"><use href="#i-play"/></svg>वीडियो</span>' : ''}</div>` : '';
-  return `<article class="card${rd(it)}" data-n="${esc(it.id)}">${img}<div class="cb">${metaHtml(it)}<h3><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${hl(it.title)}</a></h3><div class="tags">${tagsHtml(it)}</div>${actsHtml(it)}</div></article>`;
+  const img = it.img && /^https:\/\//.test(it.img) ? `<span class="thumb"><img src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${it.type === 'video' ? '<span class="play"><svg class="i"><use href="#i-play"/></svg></span>' : ''}</span>` : '';
+  return `<article class="card${rd(it)}" data-n="${esc(it.id)}">${metaHtml(it)}<h3>${img}<a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${hl(it.title)}</a></h3><div class="tags">${tagsHtml(it)}</div>${actsHtml(it)}</article>`;
 }
 function liHtml(it) {
-  return `<article class="li${rd(it)}" data-n="${esc(it.id)}"><time>${esc(fmtT.format(it.ts * 1000))}</time><div><h3><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${it.type === 'video' ? '▶ ' : ''}${hl(it.title)}</a></h3>${metaHtml(it)}<div class="tags" style="margin-top:5px">${tagsHtml(it)}</div></div>${actsHtml(it, true)}</article>`;
+  return `<article class="li${rd(it)}" data-n="${esc(it.id)}"><time>${esc(fmtT.format(it.ts * 1000))}</time><div><h3><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${it.type === 'video' ? '▶ ' : ''}${hl(it.title)}</a></h3>${metaHtml(it)}<div class="tags" style="margin-top:5px">${tagsHtml(it)}</div></div>${actsHtml(it)}</article>`;
 }
 let CUR = [];
 function renderFeed() {
-  CUR = base(); clusters(CUR); renderBig(); renderBar();
-  const list = S.hideRead && !S.savedOnly ? CUR.filter(it => !READ.has(it.id)) : CUR, feed = $('#feed');
+  CUR = base(); clusters(CUR); renderLead(); renderBig(); renderBar();
+  let list = CUR; if (S.multiOnly && !S.savedOnly) list = list.filter(it => CL.of.has(it.id));
+  const beforeRead = list.length; if (S.hideRead && !S.savedOnly) list = list.filter(it => !READ.has(it.id));
+  const feed = $('#feed');
   if (!list.length) {
-    const none = !S.items.size, rdAll = CUR.length > 0;
-    feed.innerHTML = S.savedOnly ? `<div class="empty"><h3>अभी कुछ सहेजा नहीं गया</h3><p>किसी भी ख़बर पर तारा (सहेजें) दबाएँ — वह यहाँ हमेशा उपलब्ध रहेगी, इसी ब्राउज़र में।</p></div>`
+    const none = !S.items.size, rdAll = beforeRead > 0;
+    feed.innerHTML = S.savedOnly ? `<div class="empty"><h3>अभी कुछ सहेजा नहीं गया</h3><p>किसी भी ख़बर पर तारा दबाएँ। वह इसी ब्राउज़र में यहाँ बनी रहेगी।</p></div>`
       : none ? (S.loading ? '<div class="cards"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>' : `<div class="empty"><h3>अभी कोई ख़बर नहीं मिली</h3><p>स्रोतों से जुड़ने में समस्या हुई। इंटरनेट जाँचें और दोबारा कोशिश करें।</p><button class="btn pri" data-act="retry">फिर से कोशिश करें</button></div>`)
       : rdAll ? '<div class="empty"><h3>सब पढ़ लिया</h3><p>इस दृश्य की सारी ख़बरें आप खोल चुके हैं। देखने के लिए ऊपर “पढ़ी हुई छिपाएँ” हटाएँ।</p></div>'
       : `<div class="empty"><h3>इस फ़िल्टर में कोई ख़बर नहीं</h3><p>समय-सीमा बढ़ाएँ या कुछ फ़िल्टर हटाएँ।</p><button class="btn pri" data-act="widen">समय-सीमा 7 दिन करें</button> <button class="btn" data-act="reset">सभी फ़िल्टर हटाएँ</button></div>`;
@@ -840,7 +841,7 @@ function renderFeed() {
     const ids = S.topics.size ? TOPICS.filter(t => S.topics.has(t.id)) : TOPICS;
     feed.innerHTML = '<div class="board">' + ids.map(t => {
       const arr = list.filter(it => it.topics.includes(t.id)), lim = S.boardMore.has(t.id) ? 30 : 7;
-      return `<section class="bcol" style="--c:${t.color}" id="b-${t.id}"><h3>${esc(t.name)}<small>${nf.format(arr.length)} ख़बरें</small></h3><ol>${arr.slice(0, lim).map(it => `<li class="${rd(it)}" data-n="${esc(it.id)}"><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${hl(it.title)}</a><small>${esc(it.src)} · ${ago(it.ts * 1000)}${isNew(it) ? ' · <b style="color:#a86206">नया</b>' : ''}</small></li>`).join('') || '<li><small>इस समय-सीमा में कोई ख़बर नहीं</small></li>'}</ol>${arr.length > lim ? `<button class="more" data-act="bmore" data-id="${t.id}">और ${nf.format(Math.min(arr.length, 30) - lim)} देखें</button>` : ''}</section>`;
+      return `<section class="bcol" style="--c:${t.color}" id="b-${t.id}"><h3>${esc(t.name)}<small>${kh(arr.length)}</small></h3><ol>${arr.slice(0, lim).map(it => `<li class="${rd(it)}" data-n="${esc(it.id)}"><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${hl(it.title)}</a><small>${esc(it.src)}, ${ago(it.ts * 1000)}${isNew(it) ? ' <b class="new">नया</b>' : ''}</small></li>`).join('') || '<li><small>इस समय-सीमा में कोई ख़बर नहीं</small></li>'}</ol>${arr.length > lim ? `<button class="more" data-act="bmore" data-id="${t.id}">और ${nf.format(Math.min(arr.length, 30) - lim)} देखें</button>` : ''}</section>`;
     }).join('') + '</div>';
     return;
   }
@@ -849,34 +850,72 @@ function renderFeed() {
     const g = shown.filter(it => { const h = (now - it.ts) / 3600; return h >= a && h < b; });
     if (!g.length) continue;
     const total = list.filter(it => { const h = (now - it.ts) / 3600; return h >= a && h < b; }).length;
-    html += `<section class="grp"><div class="grp-h"><h2>${label}</h2><small>${nf.format(total)} ख़बरें</small></div>` + (S.view === 'list' ? `<div class="lst">${g.map(liHtml).join('')}</div>` : `<div class="cards">${g.map(cardHtml).join('')}</div>`) + '</section>';
+    html += `<section class="grp"><div class="grp-h"><h2>${label}</h2><small>${kh(total)}</small></div>` + (S.view === 'list' ? `<div class="lst">${g.map(liHtml).join('')}</div>` : `<div class="cards">${g.map(cardHtml).join('')}</div>`) + '</section>';
   }
   if (list.length > S.shown) html += `<div class="moreRow"><button class="btn pri" data-act="more">और ख़बरें दिखाएँ (${nf.format(list.length - S.shown)} बाकी)</button></div>`;
   feed.innerHTML = html;
 }
+function renderLead() {
+  const g = S.savedOnly ? null : CL.list[0], it = g ? g.items[0] : CUR.find(x => x.img) || CUR[0], el = $('#lead');
+  S.lead = g || null;
+  if (!it) { el.innerHTML = `<h2>${S.items.size ? 'इस चुनाव में कोई ख़बर नहीं' : 'ख़बरें लाई जा रही हैं'}</h2><p class="by">${S.items.size ? 'समय-सीमा बढ़ाएँ या फ़िल्टर हटाएँ।' : ''}</p>`; return; }
+  const seen = new Set([it.src]), others = g ? g.items.filter(x => !seen.has(x.src) && seen.add(x.src)).slice(0, 3) : [];
+  el.innerHTML = `<div data-n="${esc(it.id)}"><h2 class="${it.title.length > 75 ? 'long' : ''}"><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${esc(it.title)}</a></h2></div>
+   <p class="by"><b>${esc(it.src)}</b>, <time data-ts="${it.ts}">${ago(it.ts * 1000)}</time>${g ? `। यह ख़बर ${nf.format(g.srcs)} स्रोतों ने छापी है।` : ''}</p>
+   ${others.length ? '<ul class="how">' + others.map(x => `<li data-n="${esc(x.id)}"><b>${esc(x.src)}</b><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('') + '</ul>' : ''}`;
+}
+const hourFmt = new Intl.DateTimeFormat('en-GB', {hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Kolkata'});
+const hourName = h => { const p = h < 4 ? 'रात' : h < 12 ? 'सुबह' : h < 16 ? 'दोपहर' : h < 19 ? 'शाम' : 'रात'; return p + ' ' + nf.format(h % 12 || 12); };
+/* चक्र: 24 तीलियाँ = पिछले 24 घंटे, घड़ी की तरह (ऊपर आधी रात); तीली की लंबाई = उस घंटे की ख़बरें */
+function renderDial() {
+  const half = 1800, top = Math.floor((Date.now() / 1000 + half) / 3600) * 3600 - half, L = S.savedOnly ? [] : base('', 0, 25), n = Array(24).fill(0); // IST घंटे :30 UTC पर शुरू होते हैं
+  for (const it of L) { const k = Math.floor((top + 3600 - it.ts) / 3600 - 1e-9); if (k >= 0 && k < 24) n[k]++; }
+  const mx = Math.max(1, ...n), tot = n.reduce((a, b) => a + b, 0), r0 = 56, R1 = 158;
+  let h = '<circle r="166" fill="none" stroke="#fff" stroke-width="3"/><circle r="50" fill="none" stroke="#fff" stroke-width="3"/>';
+  for (let k = 0; k < 24; k++) {
+    const at = top - k * 3600, hh = +hourFmt.format(at * 1000), len = n[k] ? Math.max(5, (R1 - r0) * n[k] / mx) : 0;
+    h += `<g class="sp${k === 0 ? ' now' : ''}${S.hr === at ? ' on' : ''}" transform="rotate(${hh * 15})" data-hr="${at}" data-c="${n[k]}" data-hh="${hh}" tabindex="0" role="button" aria-label="${hourName(hh)} बजे से, ${n[k]} ख़बरें"><path d="M${-r0 * .13} ${-r0}L${-R1 * .13} ${-R1}H${R1 * .13}L${r0 * .13} ${-r0}z" fill="transparent"/><rect class="g" x="-1.5" y="${-R1}" width="3" height="${R1 - r0}"/>${len ? `<path class="v" d="M-3.5 ${-r0}L-6 ${(-r0 - len + 4).toFixed(1)}Q-6 ${(-r0 - len).toFixed(1)} 0 ${(-r0 - len).toFixed(1)}Q6 ${(-r0 - len).toFixed(1)} 6 ${(-r0 - len + 4).toFixed(1)}L3.5 ${-r0}z"/>` : ''}</g>`;
+  }
+  h += '<text y="-177" text-anchor="middle">रात 12</text><text y="190" text-anchor="middle">दोपहर 12</text><text x="174" y="-2">सुबह</text><text x="174" y="16">6</text><text x="-174" y="-2" text-anchor="end">शाम</text><text x="-174" y="16" text-anchor="end">6</text>';
+  h += `<text class="c1" id="dN" y="9" text-anchor="middle">${nf.format(tot)}</text><text class="c2" id="dT" y="28" text-anchor="middle">24 घंटे में</text>`;
+  const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.hr : null;
+  $('#dial').innerHTML = h; $('#dial')._t = tot; if (f) { const x = $(`#dial [data-hr="${f}"]`); if (x) x.focus(); }
+}
+{ const D = $('#dial'), show = e => { const g = e.target.closest('.sp'); $('#dN').textContent = nf.format(g ? +g.dataset.c : D._t); $('#dT').textContent = g ? hourName(+g.dataset.hh) + ' बजे' : '24 घंटे में'; };
+  for (const ev of ['pointermove', 'focusin']) D.addEventListener(ev, show); for (const ev of ['pointerleave', 'focusout']) D.addEventListener(ev, () => { if ($('#dN')) show({target: D}); });
+  D.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.sp'); if (g) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', {bubbles: true})); } } }); }
 function renderBig() {
-  const el = $('#big'), top = S.savedOnly ? [] : CL.list.slice(0, 5); el.hidden = !top.length; if (!top.length) return;
+  const el = $('#big'), top = S.savedOnly || S.view === 'board' ? [] : CL.list.slice(1, 5); el.hidden = !top.length; if (!top.length) return;
   const open = new Set([...el.querySelectorAll('details[open]')].map(d => d.dataset.g));
-  el.innerHTML = '<h2>सबसे ज़्यादा छपी ख़बरें</h2><p class="sub">एक ही ख़बर, अलग-अलग स्रोतों में — शीर्षकों की समानता से जोड़ी गई</p><ol>' + top.map(g => { const it = g.items[0], id = g.seed.id;
-    return `<li data-n="${esc(it.id)}"><div class="n">${nf.format(g.srcs)}<small>स्रोत</small></div><div><h3><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${hl(it.title)}</a></h3><details data-g="${esc(id)}"${open.has(id) ? ' open' : ''}><summary>सभी ${nf.format(g.items.length)} शीर्षक देखें</summary>${g.items.map(x => `<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener"><b>${esc(x.src)}</b> — ${esc(x.title)}</a>`).join('')}</details></div></li>`; }).join('') + '</ol>';
+  el.innerHTML = '<h2>कई स्रोतों की ख़बरें</h2><ol>' + top.map(g => { const it = g.items[0], id = g.seed.id;
+    return `<li data-n="${esc(it.id)}"><span class="n">${nf.format(g.srcs)} स्रोतों में</span><h3><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${hl(it.title)}</a></h3><details data-g="${esc(id)}"${open.has(id) ? ' open' : ''}><summary>किसने क्या लिखा</summary>${g.items.map(x => `<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener"><b>${esc(x.src)}</b> ${esc(x.title)}</a>`).join('')}</details></li>`; }).join('') + '</ol>';
 }
 function renderBar() {
   const f = []; const add = (k, v, n) => f.push(`<button class="fx" data-fx="${k}" data-fv="${esc(v)}" title="यह फ़िल्टर हटाएँ">${esc(n)}</button>`);
   for (const t of S.topics) add('t', t, TMAP[t].name); for (const k of S.kws) add('k', k, KMAP[k].name); for (const w of S.mine) add('m', w, w);
-  if (S.lang !== 'all') add('l', '', S.lang === 'hi' ? 'हिंदी' : 'अंग्रेज़ी'); if (S.src !== 'all') add('s', '', S.src); if (S.q.trim()) add('q', '', 'खोज: ' + S.q.trim());
-  $('#fbar').innerHTML = `<span><b>${nf.format(CUR.length)}</b> ख़बरें · ${S.savedOnly ? 'सहेजी हुई' : winName()}</span>${f.join('')}${f.length > 1 ? '<button class="btn" style="min-height:32px;padding:0 11px;font-size:14px" data-act="reset">सब हटाएँ</button>' : ''}<span class="grow"></span><label><input type="checkbox" id="hr"${S.hideRead ? ' checked' : ''}>पढ़ी हुई छिपाएँ</label>`;
+  if (S.hr) add('h', '', hourName(+hourFmt.format(S.hr * 1000)) + ' बजे'); if (S.lang !== 'all') add('l', '', S.lang === 'hi' ? 'हिंदी' : 'अंग्रेज़ी'); if (S.src !== 'all') add('s', '', S.src); if (S.q.trim()) add('q', '', 'खोज: ' + S.q.trim());
+  $('#fbar').innerHTML = `<span><b>${nf.format(CUR.length)}</b> ${S.savedOnly ? 'सहेजी हुई ख़बरें' : 'ख़बरें, ' + (S.hr ? 'चुने हुए घंटे में' : winName() + ' में')}</span>${f.join('')}${f.length > 1 ? '<button class="fx" data-act="reset">सब हटाएँ</button>' : ''}<span class="grow"></span>${S.savedOnly ? '' : `<label><input type="checkbox" id="mo"${S.multiOnly ? ' checked' : ''}>केवल कई स्रोतों वाली</label><label><input type="checkbox" id="hr"${S.hideRead ? ' checked' : ''}>पढ़ी हुई छिपाएँ</label>`}`;
 }
 function renderTrk() {
-  const pool = base('kw', 0, 168), c = {}; for (const it of pool) for (const k of it.k) c[k] = (c[k] || 0) + 1;
-  const btn = (attr, id, name, n, on) => `<button class="kw${n ? '' : ' z'}" ${attr}="${esc(id)}" aria-pressed="${on}">${esc(name)} <small>${nf.format(n)}</small></button>`;
-  const gs = [...new Set(TRK.map(t => t.g))];
-  $('#trkBody').innerHTML = gs.map(g => `<div class="trk-g"><b>${esc(g)}</b><div class="kws">${TRK.filter(t => t.g === g).sort((a, b) => (c[b.id] || 0) - (c[a.id] || 0)).map(t => btn('data-k', t.id, t.name, c[t.id] || 0, S.kws.has(t.id))).join('')}</div></div>`).join('')
-    + `<div class="trk-g"><b>मेरे कीवर्ड</b><div class="kws">${MINE.map(w => btn('data-m', w, w, pool.filter(it => mineHit(w, it)).length, S.mine.has(w)) + `<button class="kwx" data-mx="${esc(w)}" aria-label="${esc(w)} हटाएँ" title="हटाएँ">×</button>`).join('') || '<span class="sub" style="margin:5px 0 0">अभी कोई नहीं। ऊपर जोड़ें — जैसे अपने ज़िले या संगठन का नाम। ये इसी ब्राउज़र में रहते हैं और सूचनाएँ चालू हों तो इन पर अलग सूचना मिलती है।</span>'}</div></div>`;
+  const now = Date.now() / 1000, pool = [...S.items.values()].filter(it => it.ts >= now - 7 * 86400 && !HID.has(it.id)).sort((a, b) => b.ts - a.ts), d = {};
+  for (const it of pool) for (const k of it.k) { const x = d[k] || (d[k] = {n: 0, b: Array(7).fill(0), it}); x.n++; x.b[6 - Math.min(6, Math.floor((now - it.ts) / 86400))]++; }
+  const btn = (attr, id, name, n, on) => `<button class="kw${n ? '' : ' z'}" ${attr}="${esc(id)}" aria-pressed="${on}">${esc(name)} <small>${nf.format(n)}</small></button>`, cnt = t => (d[t.id] || {n: 0}).n;
+  const spark = b => { const m = Math.max(...b); return `<svg viewBox="0 0 92 30" aria-hidden="true">${b.map((v, i) => { const h = v ? Math.max(4, v / m * 30) : 2; return `<rect class="${v ? '' : 'z'}" x="${i * 13.5}" y="${30 - h}" width="10" height="${h}"/>`; }).join('')}</svg>`; };
+  $('#kwTop').innerHTML = TRK.filter(cnt).sort((a, b) => cnt(b) - cnt(a)).slice(0, 9).map(t => btn('data-k', t.id, t.name, cnt(t), S.kws.has(t.id))).join('') || '<span class="sub">अभी कोई ख़बर नहीं</span>';
+  $('#trkBody').innerHTML = `<section class="tg"><h3>मेरे कीवर्ड</h3><div class="quiet">${MINE.map(w => btn('data-m', w, w, pool.filter(it => mineHit(w, it)).length, S.mine.has(w)) + `<button class="kwx" data-mx="${esc(w)}" aria-label="${esc(w)} हटाएँ" title="हटाएँ">×</button>`).join('') || 'अपने ज़िले, संगठन या किसी नेता का नाम ऊपर जोड़ें। सूचनाएँ चालू हों तो इन पर अलग सूचना मिलेगी।'}</div></section>`
+    + [...new Set(TRK.map(t => t.g))].map(g => { const all = TRK.filter(t => t.g === g).sort((a, b) => cnt(b) - cnt(a)), on = all.filter(cnt), off = all.filter(t => !cnt(t));
+      return `<section class="tg"><h3>${esc(g)}</h3><div class="tiles">${on.map(t => `<button class="tile" data-k="${esc(t.id)}"><span class="nm">${esc(t.name)}</span><span class="st"><span>${t.yr ? esc(t.yr) + '<br>' : ''}<b>${nf.format(d[t.id].n)}</b> ${d[t.id].n === 1 ? 'ख़बर' : 'ख़बरें'}</span>${spark(d[t.id].b)}</span><span class="lt">${esc(d[t.id].it.title)}</span></button>`).join('')}</div>${off.length ? `<div class="quiet">इस हफ़्ते कोई ख़बर नहीं: ${off.map(t => esc(t.name)).join(', ')}</div>` : ''}</section>`; }).join('');
+}
+function renderHeat() {
+  const f = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Kolkata'}), lab = new Intl.DateTimeFormat('hi-IN', {day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata'}), days = Array.from({length: 7}, (_, i) => Date.now() - (6 - i) * 864e5), keys = days.map(x => f.format(x)), c = {};
+  for (const it of S.items.values()) { if (HID.has(it.id)) continue; const k = keys.indexOf(it._d || (it._d = f.format(it.ts * 1000))); if (k >= 0) for (const t of it.topics) (c[t] || (c[t] = Array(7).fill(0)))[k]++; }
+  const mx = Math.max(1, ...Object.values(c).flat());
+  $('#heat').innerHTML = `<table class="heat"><thead><tr><th scope="col">विषय</th>${days.map((x, i) => `<th scope="col">${i === 6 ? 'आज' : esc(lab.format(x))}</th>`).join('')}</tr></thead><tbody>${TOPICS.map(t => `<tr><th scope="row">${esc(t.name)}</th>${(c[t.id] || Array(7).fill(0)).map(v => `<td class="${v / mx > .55 ? 'd' : ''}" style="--v:${(v / mx).toFixed(2)}">${nf.format(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 function renderDays() {
   const p = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Kolkata'}).format(Date.now()).split('-').map(Number), t0 = Date.UTC(p[0], p[1] - 1, p[2]), f = new Intl.DateTimeFormat('hi-IN', {day: 'numeric', month: 'short', timeZone: 'UTC'});
   const L = (CFG.days || []).map(([md, y, t, k]) => { const [m, d] = md.split('-').map(Number); let at = Date.UTC(p[0], m - 1, d); if (at < t0) at = Date.UTC(p[0] + 1, m - 1, d); return {at, y, t, k, n: Math.round((at - t0) / 864e5)}; }).sort((a, b) => a.at - b.at);
-  $('#days').innerHTML = L.filter((x, i) => x.n === 0 || i < 5).map(x => `<li><time class="${x.n ? '' : 'now'}">${x.n ? esc(f.format(x.at)) : 'आज'}</time><div><button data-kday="${esc(x.k)}">${esc(x.t)}</button><small>${x.y} · ${x.n === 0 ? 'आज' : x.n === 1 ? 'कल' : nf.format(x.n) + ' दिन बाद'}</small></div></li>`).join('');
+  $('#days').innerHTML = L.filter((x, i) => x.n === 0 || i < 5).map(x => `<li><time class="${x.n ? '' : 'now'}">${x.n ? esc(f.format(x.at)) : 'आज'}</time><div><button data-kday="${esc(x.k)}">${esc(x.t)}</button><small>${x.y}, ${x.n === 0 ? 'आज' : x.n === 1 ? 'कल' : nf.format(x.n) + ' दिन बाद'}</small></div></li>`).join('');
 }
 function renderChips() {
   const pool = base('topic'), cnt = {}; for (const it of pool) for (const t of it.topics) cnt[t] = (cnt[t] || 0) + 1;
@@ -888,8 +927,9 @@ function renderChips() {
   for (const b of document.querySelectorAll('#winSeg button')) b.setAttribute('aria-pressed', +b.dataset.w === S.win);
   for (const b of document.querySelectorAll('#langSeg button')) b.setAttribute('aria-pressed', b.dataset.l === S.lang);
   for (const b of document.querySelectorAll('#viewSeg button')) b.setAttribute('aria-pressed', b.dataset.v === S.view);
-  $('#savedBtn').setAttribute('aria-pressed', S.savedOnly); $('#savedN').textContent = nf.format(SAVED.size);
+  $('#savedN').textContent = SAVED.size ? nf.format(SAVED.size) : '';
 }
+const kh = n => nf.format(n) + (n === 1 ? ' ख़बर' : ' ख़बरें');
 const winName = () => ({1: 'पिछले 1 घंटे', 6: 'पिछले 6 घंटे', 12: 'पिछले 12 घंटे', 24: 'पिछले 24 घंटे', 72: 'पिछले 3 दिन', 168: 'पिछले 7 दिन'})[S.win];
 function renderStats() {
   const L = S.savedOnly ? base() : CUR, now = Date.now() / 1000;
@@ -898,21 +938,18 @@ function renderStats() {
     let min = Infinity; for (const it of S.items.values()) if (it.ts < min) min = it.ts;
     const pv = min <= now - 2 * S.win * 3600 + 3600 ? base('', 1).length : 0;
     if (pv >= 10) { const d = Math.round((L.length - pv) / pv * 100); $('#kTotal').innerHTML += `<span class="delta" title="इससे पहले की इतनी ही अवधि में ${nf.format(pv)} ख़बरें">${d > 0 ? '▲' : d < 0 ? '▼' : '='} ${nf.format(Math.abs(d))}%</span>`; }
-  } $('#kTotalL').textContent = (S.savedOnly ? 'सहेजी गई' : winName() + ' की') + ' ख़बरें';
+  } $('#kTotalL').textContent = (S.savedOnly ? 'सहेजी गई' : winName() + ' में') + ' ख़बरें';
   $('#kHour').textContent = nf.format(L.filter(it => now - it.ts < 3600).length);
   const srcs = {}, tc = {}; for (const it of L) { srcs[it.src] = (srcs[it.src] || 0) + 1; for (const t of it.topics) tc[t] = (tc[t] || 0) + 1; }
   $('#kSrc').textContent = nf.format(Object.keys(srcs).length);
   const top = Object.entries(tc).sort((a, b) => b[1] - a[1])[0];
-  $('#kTop').textContent = top ? TMAP[top[0]].name : '—'; $('#kTopL').textContent = top ? 'सबसे चर्चित विषय · ' + nf.format(top[1]) + ' ख़बरें' : 'सबसे चर्चित विषय';
+  $('#kTop').textContent = top ? TMAP[top[0]].name : '—'; $('#kTopL').textContent = top ? 'सबसे चर्चित विषय, ' + nf.format(top[1]) + ' ख़बरें' : 'सबसे चर्चित विषय';
   const mx = Math.max(1, ...Object.values(tc));
   $('#topicBars').innerHTML = TOPICS.map(t => `<button class="bar" style="--c:${t.color}" data-t="${t.id}"><span>${esc(t.name)}</span><span class="t"><i style="width:${((tc[t.id] || 0) / mx * 100).toFixed(1)}%"></i></span><span class="n">${nf.format(tc[t.id] || 0)}</span></button>`).join('');
   const ss = Object.entries(srcs).sort((a, b) => b[1] - a[1]).slice(0, 8), dom = {}; for (const it of L) dom[it.src] = it.dom;
   $('#srcList').innerHTML = ss.map(([n, c]) => `<li><button data-src="${esc(n)}"><img src="${fav(dom[n])}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(n)}<span class="n">${nf.format(c)}</span></button></li>`).join('') || '<li class="sub">—</li>';
-  renderWords(L); drawChart();
-  const tk = [...S.items.values()].sort((a, b) => b.ts - a.ts).slice(0, 18), key = tk.map(i => i.id).join();
-  if (key !== S.tk) { S.tk = key; // बदलाव हो तभी, ताकि चलती पट्टी झटका न खाए
-    $('#tkRun').innerHTML = tk.map(it => `<a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener"><b>${esc(fmtT.format(it.ts * 1000))}</b>${esc(it.title)} <span style="opacity:.7">— ${esc(it.src)}</span></a>`).join('');
-    $('#tkRun').style.setProperty('--dur', Math.max(40, tk.length * 7) + 's'); }
+  $('#anSub').textContent = 'चुने हुए फ़िल्टर पर आधारित: ' + (S.savedOnly ? 'सहेजी ख़बरें' : winName()) + (S.topics.size ? ', ' + [...S.topics].map(t => TMAP[t].name).join(', ') : '') + '।';
+  renderWords(L); if (S.tab === 'stats') { drawChart(); renderHeat(); }
 }
 const STOP = new Set(('के का की है में से और को पर ने यह वह भी नहीं लिए एक कि तो हैं था थी थे कर किया गया गई गए हो होने साथ बाद तक कहा ही इस उस अब जो या लेकर बीच दिया दी रहे रही रहा करने वाले वाली वाला क्या कैसे क्यों अपने अपनी उनके उनकी उन्होंने सकता सकते जा जाता जाती बड़ा बड़ी नई नए पहले कई सभी बात हुआ हुई हुए करें करेगी करेंगे मामले मामला दो तीन जब फिर एवं तथा द्वारा बताया लोग लोगों कोई कुछ बार अब तक ' +
   'the a an of to in on for and or is are was were be by with at from as that this it its after over into new says said say amid about against than more not his her their they he she we you will has have had up out how why what who when which all but can may also been being india indian news latest live updates').split(/\s+/));
@@ -935,18 +972,18 @@ function drawChart() {
   const keep = new Set(Object.keys(sum).sort((a, b) => sum[b] - sum[a]).slice(0, Object.keys(sum).length > 6 ? 5 : 6));
   for (const b of bins) for (const t of Object.keys(b)) if (!keep.has(t)) { b._o = (b._o || 0) + b[t]; delete b[t]; }
   const tot = bins.map(b => Object.values(b).reduce((a, c) => a + c, 0)), mx = Math.max(4, ...tot);
-  const pl = 30, pb = 22, pt = 8, iw = W - pl - 6, ih = H - pb - pt, gw = iw / nb, bwpx = Math.max(2, gw * .72);
+  const pl = 34, pb = 26, pt = 8, iw = W - pl - 6, ih = H - pb - pt, gw = iw / nb, bwpx = Math.max(2, gw * .72);
   let s = '';
-  const step = Math.max(1, Math.ceil(mx / 4)); for (let v = 0; v <= mx; v += step) { const y = pt + ih - v / mx * ih; s += `<line x1="${pl}" x2="${W - 6}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`; }
+  const step = Math.max(1, Math.ceil(mx / 4)); for (let v = 0; v <= mx; v += step) { const y = pt + ih - v / mx * ih; s += `<line x1="${pl}" x2="${W - 6}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl - 6}" y="${y + 4}" text-anchor="end" font-size="13" fill="var(--muted)">${v}</text>`; }
   bins.forEach((b, i) => {
     let y = pt + ih; const x = pl + i * gw + (gw - bwpx) / 2;
-    for (const t of CT) { const v = b[t.id]; if (!v) continue; const h = v / mx * ih; y -= h; s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bwpx.toFixed(1)}" height="${Math.max(1, h - 1).toFixed(1)}" rx="2" fill="${t.color}"/>`; }
+    for (const t of CT) { const v = b[t.id]; if (!v) continue; const h = v / mx * ih; y -= h; s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bwpx.toFixed(1)}" height="${Math.max(1, h - 1).toFixed(1)}" fill="${t.color}"/>`; }
     s += `<rect data-i="${i}" x="${pl + i * gw}" y="${pt}" width="${gw}" height="${ih}" fill="transparent"/>`;
   });
   const lab = W < 520 ? 3 : 6;
-  for (let j = 0; j <= lab; j++) { const tt = t0 + span * j / lab, x = pl + iw * j / lab; s += `<text x="${x}" y="${H - 5}" text-anchor="${j === 0 ? 'start' : j === lab ? 'end' : 'middle'}" font-size="11" fill="var(--muted)">${j === lab ? 'अभी' : esc(win > 24 ? fmtD.format(tt).replace(/,.*/, '') + ' ' + fmtT.format(tt) : fmtT.format(tt))}</text>`; }
+  for (let j = 0; j <= lab; j++) { const tt = t0 + span * j / lab, x = pl + iw * j / lab; s += `<text x="${x}" y="${H - 5}" text-anchor="${j === 0 ? 'start' : j === lab ? 'end' : 'middle'}" font-size="13" fill="var(--muted)">${j === lab ? 'अभी' : esc(win > 24 ? fmtD.format(tt).replace(/,.*/, '') + ' ' + fmtT.format(tt) : fmtT.format(tt))}</text>`; }
   chart.innerHTML = s; chart._bins = bins; chart._t0 = t0; chart._bw = bw;
-  $('#chartSub').textContent = 'विषय-वार, ' + winName() + ' — हर पट्टी ' + (bw >= HOUR ? nf.format(bw / HOUR) + ' घंटे' : nf.format(bw / 60e3) + ' मिनट') + ' की; हर ख़बर एक बार, अपने पहले विषय में';
+  $('#chartSub').textContent = winName() + '। हर पट्टी ' + (bw >= HOUR ? nf.format(bw / HOUR) + ' घंटे' : nf.format(bw / 60e3) + ' मिनट') + ' की। हर ख़बर एक ही बार गिनी गई है।';
   const used = CT.filter(t => bins.some(b => b[t.id]));
   $('#legend').innerHTML = used.map(t => `<span style="--c:${t.color}"><i></i>${esc(t.name)}</span>`).join('');
 }
@@ -961,35 +998,47 @@ const ro = new ResizeObserver(() => drawChart()); ro.observe($('#fig'));
 
 /* ---------- स्वास्थ्य ---------- */
 function renderHealth() {
-  const st = S.status, parts = [];
-  if (S.jsonAt) parts.push('सर्वर संग्राहक: ' + ago(S.jsonAt) + ' चला');
-  if (S.liveAt) parts.push('ब्राउज़र लाइव खोज: ' + ago(S.liveAt));
-  if (S.liveOk === 0) parts.push('ब्राउज़र लाइव खोज अभी उपलब्ध नहीं');
-  $('#hSub').textContent = (parts.join(' · ') || 'अभी जानकारी नहीं') + ' · कुल ' + nf.format(S.items.size) + ' ख़बरें संग्रहित';
-  if (!st || !st.sources) { $('#hBody').innerHTML = ''; return; }
-  const run = st.sources.filter(s => !s.wait), ok = run.filter(s => s.ok).length, wt = st.sources.length - run.length;
-  $('#hBody').innerHTML = `<details><summary>पिछली बार ${nf.format(ok)} / ${nf.format(run.length)} स्रोत सफल${wt ? ' · ' + nf.format(wt) + ' खोजें कतार में' : ''}</summary><ul>${st.sources.map(s => `<li><span>${esc(s.name)}</span><span class="${s.wait ? '' : s.ok ? 'ok' : 'bad'}">${s.wait ? (s.last ? ago(s.last * 1000) : 'कतार में') : s.ok ? '✓ ' + nf.format(s.count) + (s.via ? ' · ' + esc(s.via) : '') : '✗ ' + esc(s.error || 'त्रुटि')}</span></li>`).join('')}</ul></details>`;
+  const st = S.status, Q = [];
+  $('#hSub').textContent = 'ये आँकड़े हर अपडेट में ख़ुद मापे जाते हैं।';
+  if (S.jsonAt) Q.push(['आख़िरी सर्वर अपडेट', ago(S.jsonAt)]);
+  if (S.liveAt) Q.push(['ब्राउज़र की सीधी खोज', ago(S.liveAt)]);
+  Q.push(['जमा ख़बरें, 7 दिन', nf.format(S.items.size)]);
+  const run = st && st.sources ? st.sources.filter(s => !s.wait) : [], ok = run.filter(s => s.ok).length, q = st && st.quality;
+  if (run.length) Q.push(['पिछली बार जुड़े स्रोत', nf.format(ok) + ' / ' + nf.format(run.length)]);
+  if (q) {
+    if (q.tests) Q.push(['वर्गीकरण की जाँच में सही', nf.format(q.tests[0]) + ' / ' + nf.format(q.tests[1])]);
+    Q.push(['पिछली बार जाँचे गए शीर्षक', nf.format(q.checked)], ['विषय से बाहर, हटाए', nf.format(q.off_topic)], ['एक जैसे शीर्षक, जोड़े', nf.format(q.duplicate)], ['पुराने या टूटे, रोके', nf.format(q.stale + q.bad_title)]);
+  }
+  if (HID.size) Q.push(['आपने हटाईं', nf.format(HID.size)]);
+  $('#hBody').innerHTML = `<ul class="q">${Q.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul>` + (run.length ? `<details><summary>हर स्रोत की स्थिति</summary><ul>${st.sources.map(s => `<li><span>${esc(s.name)}</span><span class="${s.wait ? '' : s.ok ? 'ok' : 'bad'}">${s.wait ? (s.last ? ago(s.last * 1000) : 'कतार में') : s.ok ? nf.format(s.count) + ' मिलीं' + (s.via ? ', ' + esc(s.via) : '') : esc(s.error || 'त्रुटि')}</span></li>`).join('')}</ul></details>` : '') + (HID.size ? '<button class="btn" data-act="unhide">हटाई ख़बरें वापस लाएँ</button>' : '');
 }
 function setLive(cls, txt) { $('#dot').className = 'dot ' + cls; $('#liveTxt').textContent = txt; }
 function tickLive() {
   if (S.loading) return;
   const last = Math.max(S.jsonAt, S.liveAt); if (!last) return;
-  const left = Math.max(0, S.nextAt - Date.now()), m = Math.floor(left / 60e3), s = Math.floor(left / 1000) % 60;
-  setLive(Date.now() - last > 45 * 60e3 ? 'wait' : '', 'लाइव · अपडेट ' + ago(last) + ' · अगला ' + m + ':' + String(s).padStart(2, '0'));
+  setLive(Date.now() - last > 90 * 60e3 ? 'wait' : '', 'अपडेट ' + ago(last));
 }
 
-function render() { renderChips(); renderFeed(); renderStats(); renderTrk(); syncHash(); }
-function setWin(w) { S.win = w; S.shown = 60; S.savedOnly = false; render(); }
+function render() {
+  if (S.tab === 'saved' && !S.savedOnly) S.tab = 'news'; else if (S.savedOnly) S.tab = 'saved';
+  for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', b.dataset.tab === S.tab);
+  $('#hero').hidden = S.tab !== 'news'; $('#p-news').hidden = !['news', 'saved'].includes(S.tab); $('#p-ideas').hidden = S.tab !== 'ideas'; $('#p-stats').hidden = S.tab !== 'stats'; $('#filters').hidden = S.tab === 'saved';
+  renderChips(); renderFeed(); renderDial(); renderStats(); renderTrk(); syncHash();
+}
+function go(tab) { S.tab = tab; S.savedOnly = tab === 'saved'; S.shown = 60; render(); const y = $('#nav').offsetTop; if (scrollY > y) scrollTo({top: y}); }
+function toNews() { S.tab = 'news'; S.savedOnly = false; S.shown = 60; render(); $('#filters').scrollIntoView({behavior: 'smooth'}); }
+function setWin(w) { S.win = w; S.hr = 0; S.shown = 60; S.savedOnly = false; render(); }
 function syncHash() {
-  const p = new URLSearchParams(); if (S.win !== 24 || S.topics.size || S.kws.size || S.q || S.src !== 'all' || S.lang !== 'all' || S.view !== 'cards') p.set('w', S.win); if (S.kws.size) p.set('k', [...S.kws].join(',')); if (S.topics.size) p.set('t', [...S.topics].join(',')); if (S.lang !== 'all') p.set('l', S.lang);
+  const p = new URLSearchParams(); if (['ideas', 'stats'].includes(S.tab)) p.set('tab', S.tab); if (S.win !== 24 || S.topics.size || S.kws.size || S.q || S.src !== 'all' || S.lang !== 'all' || S.view !== 'cards') p.set('w', S.win); if (S.kws.size) p.set('k', [...S.kws].join(',')); if (S.topics.size) p.set('t', [...S.topics].join(',')); if (S.lang !== 'all') p.set('l', S.lang);
   if (S.src !== 'all') p.set('s', S.src); if (S.q) p.set('q', S.q); if (S.view !== 'cards') p.set('v', S.view);
   const h = p.toString(); history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
   LS.set('win', S.win); LS.set('topics', [...S.topics].join(',')); LS.set('lang', S.lang); LS.set('view', S.view);
 }
 
 /* ---------- कार्य ---------- */
-let toastT; function toast(t, go) { $('#toastBtn').hidden = !go; $('#toastTxt').textContent = t; $('#toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('#toast').classList.remove('on'), 6000); }
-$('#toastBtn').onclick = () => { $('#toast').classList.remove('on'); $('#feed').scrollIntoView({behavior: 'smooth'}); };
+let toastT, toastF; const toNewsTop = () => { S.tab === 'news' || go('news'); $('#feed').scrollIntoView({behavior: 'smooth'}); };
+function toast(t, go, label) { toastF = typeof go === 'function' ? go : toNewsTop; $('#toastBtn').hidden = !go; $('#toastBtn').textContent = label || 'देखें'; $('#toastTxt').textContent = t; $('#toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('#toast').classList.remove('on'), go ? 8000 : 4000); }
+$('#toastBtn').onclick = () => { $('#toast').classList.remove('on'); toastF(); };
 const NOTED = new Set();
 function notify(n) {
   if (!LS.get('notify', false) || !('Notification' in window) || Notification.permission !== 'granted' || !document.hidden) return;
@@ -1007,43 +1056,50 @@ function speak(texts) {
   texts.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); if (isDeva(t) || !/[a-z]/i.test(t)) { u.lang = 'hi-IN'; if (v) u.voice = v; } else u.lang = 'en-IN'; u.rate = .95; if (i === texts.length - 1) u.onend = () => setSpeak(false); speechSynthesis.speak(u); });
   setSpeak(true);
 }
-function setSpeak(on) { speaking = on; const b = $('#bSpeak'); b.setAttribute('aria-pressed', on); b.querySelector('use').setAttribute('href', on ? '#i-stop' : '#i-sound'); b.querySelector('span').textContent = on ? 'रोकें' : 'सुनें'; }
+function setSpeak(on) { speaking = on; const b = $('#bSpeak'); b.setAttribute('aria-pressed', on); b.querySelector('use').setAttribute('href', on ? '#i-stop' : '#i-sound'); b.title = on ? 'रोकें' : 'सुर्ख़ियाँ सुनें'; b.setAttribute('aria-label', b.title); }
 
 const markRead = e => { const a = e.target.closest('a[href]'), n = a && a.closest('[data-n]'); if (!n || a.closest('.acts') && !a.title.startsWith('मूल')) return; READ.add(n.dataset.n); LS.set('read', [...READ].slice(-2000)); document.querySelectorAll(`[data-n="${n.dataset.n}"]`).forEach(x => x.classList.add('rd')); };
 document.addEventListener('click', markRead); document.addEventListener('auxclick', e => { if (e.button === 1) markRead(e); });
 const tog = (set, v) => { set.has(v) ? set.delete(v) : set.add(v); S.shown = 60; S.savedOnly = false; render(); };
 document.addEventListener('click', e => {
-  const x = e.target.closest('[data-k],[data-m],[data-mx],[data-kday],[data-fx]');
+  const x = e.target.closest('[data-k],[data-m],[data-mx],[data-kday],[data-fx],[data-tab],[data-go],[data-hr]');
   if (x) {
     const d = x.dataset;
-    if (d.k || d.m) { const [set, v] = d.k ? [S.kws, d.k] : [S.mine, d.m]; if (!set.has(v)) S.win = 168; tog(set, v); }
+    if (d.tab || d.go) return go(d.tab || d.go);
+    if (d.hr) { S.hr = S.hr === +d.hr ? 0 : +d.hr; if (S.hr && S.win < 24) S.win = 24; toNews(); return; }
+    if (d.k || d.m) { const [set, v] = d.k ? [S.kws, d.k] : [S.mine, d.m]; S.hr = 0; if (S.tab === 'ideas') { resetF(); set.add(v); S.win = 168; toNews(); } else { if (!set.has(v)) S.win = 168; tog(set, v); } }
     else if (d.mx) { MINE = MINE.filter(w => w !== d.mx); S.mine.delete(d.mx); LS.set('mykw', MINE); render(); }
-    else if (d.kday) { resetF(); S.kws.add(d.kday); setWin(168); $('#fbar').scrollIntoView({behavior: 'smooth'}); }
-    else if (d.fx) { if (d.fx === 't') S.topics.delete(d.fv); else if (d.fx === 'k') S.kws.delete(d.fv); else if (d.fx === 'm') S.mine.delete(d.fv); else if (d.fx === 'l') S.lang = 'all'; else if (d.fx === 's') S.src = 'all'; else { S.q = ''; $('#q').value = ''; } S.shown = 60; render(); }
+    else if (d.kday) { resetF(); S.kws.add(d.kday); S.win = 168; toNews(); }
+    else if (d.fx) { if (d.fx === 't') S.topics.delete(d.fv); else if (d.fx === 'k') S.kws.delete(d.fv); else if (d.fx === 'm') S.mine.delete(d.fv); else if (d.fx === 'h') S.hr = 0; else if (d.fx === 'l') S.lang = 'all'; else if (d.fx === 's') S.src = 'all'; else { S.q = ''; $('#q').value = ''; } S.shown = 60; render(); }
     return;
   }
   const t = e.target.closest('[data-t],[data-w],[data-l],[data-v],[data-act],[data-src]'); if (!t) return;
-  if (t.matches('.chip[data-t],.bar[data-t]')) { const id = t.dataset.t; if (!id) S.topics.clear(); else if (t.classList.contains('bar')) { S.topics = S.topics.size === 1 && S.topics.has(id) ? new Set() : new Set([id]); } else S.topics.has(id) ? S.topics.delete(id) : S.topics.add(id); S.shown = 60; S.savedOnly = false; render(); return; }
+  if (t.matches('.chip[data-t],.bar[data-t]')) { const id = t.dataset.t; if (!id) S.topics.clear(); else if (t.classList.contains('bar')) { S.topics = S.topics.size === 1 && S.topics.has(id) ? new Set() : new Set([id]); } else S.topics.has(id) ? S.topics.delete(id) : S.topics.add(id); S.shown = 60; if (S.tab === 'stats') toNews(); else render(); return; }
   if (t.matches('#winSeg [data-w]')) { setWin(+t.dataset.w); return; }
-  if (t.matches('.word[data-w]')) { S.q = t.dataset.w; $('#q').value = S.q; S.shown = 60; render(); $('#feed').scrollIntoView({behavior: 'smooth'}); return; }
+  if (t.matches('.word[data-w]')) { S.q = t.dataset.w; $('#q').value = S.q; toNews(); return; }
   if (t.dataset.l) { S.lang = t.dataset.l; render(); return; }
   if (t.dataset.v) { S.view = t.dataset.v; render(); return; }
-  if (t.dataset.src) { S.src = t.dataset.src; S.shown = 60; render(); $('#feed').scrollIntoView({behavior: 'smooth'}); return; }
+  if (t.dataset.src) { S.src = t.dataset.src; toNews(); return; }
   const a = t.dataset.act, it = itemById(t.dataset.id);
   if (a === 'save' && it) { SAVED.has(it.id) ? SAVED.delete(it.id) : SAVED.set(it.id, it); LS.set('saved', Object.fromEntries(SAVED)); render(); }
   else if (a === 'copy' && it) copy(it.title + '\n' + it.url, 'लिंक कॉपी हो गया');
   else if (a === 'say' && it) speak([it.title, 'स्रोत: ' + it.src]);
+  else if (a === 'wrong' && it) {
+    HID.add(it.id); LS.set('hid', [...HID].slice(-1000)); render(); renderHealth();
+    toast('यह ख़बर आपके लिए हटा दी गई', () => { const b = 'शीर्षक: ' + it.title + '\nस्रोत: ' + it.src + '\nमिला विषय: ' + it.topics.map(x => TMAP[x].name + ' (' + whyTopic(it, x) + ')').join(', ') + '\n\nसही विषय क्या होना चाहिए:'; open('https://github.com/' + CFG.repo + '/issues/new?title=' + encodeURIComponent('गलत विषय: ' + it.title.slice(0, 60)) + '&body=' + encodeURIComponent(b), '_blank', 'noopener'); }, 'सुधार के लिए भेजें');
+  }
+  else if (a === 'unhide') { HID.clear(); LS.set('hid', []); render(); renderHealth(); }
   else if (a === 'more') { S.shown += 60; renderFeed(); }
   else if (a === 'bmore') { S.boardMore.add(t.dataset.id); renderFeed(); }
   else if (a === 'widen') { S.win = 168; render(); }
   else if (a === 'reset') resetAll();
   else if (a === 'retry') refresh(true);
 });
-function resetF() { S.topics.clear(); S.kws.clear(); S.mine.clear(); S.lang = 'all'; S.src = 'all'; S.q = ''; $('#q').value = ''; S.savedOnly = false; S.shown = 60; }
+function resetF() { S.topics.clear(); S.kws.clear(); S.mine.clear(); S.hr = 0; S.multiOnly = false; S.lang = 'all'; S.src = 'all'; S.q = ''; $('#q').value = ''; S.savedOnly = false; S.shown = 60; }
 function resetAll() { resetF(); render(); }
-$('#savedBtn').onclick = () => { S.savedOnly = !S.savedOnly; render(); };
+$('#fbtn').onclick = () => { const o = $('#filters').classList.toggle('open'); $('#fbtn').setAttribute('aria-expanded', o); if (S.tab !== 'news') toNews(); else if (o) $('#filters').scrollIntoView({behavior: 'smooth'}); };
 $('#srcSel').onchange = e => { S.src = e.target.value; S.shown = 60; render(); };
-let qt; $('#q').value = S.q; $('#q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; S.shown = 60; render(); }, 180); };
+let qt; $('#q').value = S.q; $('#q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; S.shown = 60; if (S.tab !== 'news' && S.q) { S.tab = 'news'; S.savedOnly = false; } render(); const y = $('#nav').offsetTop; if (S.q && scrollY < y) scrollTo({top: y, behavior: 'smooth'}); }, 220); };
 $('#bRefresh').onclick = () => refresh(true);
 $('#bSpeak').onclick = () => { if (speaking) { speechSynthesis.cancel(); setSpeak(false); return; } const L = CUR.slice(0, 10); if (!L.length) return toast('सुनाने के लिए कोई ख़बर नहीं'); speak(['न्याय दर्पण की ताज़ा सुर्ख़ियाँ।', ...L.flatMap(it => [it.title, 'स्रोत: ' + it.src])]); };
 $('#bNotify').setAttribute('aria-pressed', LS.get('notify', false) && 'Notification' in window && Notification.permission === 'granted');
@@ -1056,13 +1112,12 @@ $('#bNotify').onclick = async () => {
 const themes = ['', 'dark', 'light']; let th = LS.get('theme', ''); const applyTh = () => { th ? document.documentElement.setAttribute('data-theme', th) : document.documentElement.removeAttribute('data-theme'); drawChart(); };
 applyTh(); $('#bTheme').onclick = () => { th = themes[(themes.indexOf(th) + 1) % 3]; LS.set('theme', th); applyTh(); toast({'': 'थीम: सिस्टम के अनुसार', dark: 'थीम: गहरा', light: 'थीम: हल्का'}[th]); };
 $('#bLink').onclick = () => copy(location.href, 'इस दृश्य का लिंक कॉपी हो गया');
-$('#bReset').onclick = resetAll;
 $('#addKw').onsubmit = e => { e.preventDefault(); const w = $('#kwIn').value.replace(/[*"|]/g, '').trim(); if (norm(w).length < 2) return toast('कम से कम दो अक्षर लिखें'); if (MINE.some(x => norm(x) === norm(w))) return toast('यह कीवर्ड पहले से जुड़ा है'); if (MINE.length >= 30) return toast('अधिकतम 30 कीवर्ड रखे जा सकते हैं'); MINE.push(w); LS.set('mykw', MINE); $('#kwIn').value = ''; renderTrk(); };
-document.addEventListener('change', e => { if (e.target.id === 'hr') { S.hideRead = e.target.checked; LS.set('hideRead', S.hideRead); renderFeed(); } });
+document.addEventListener('change', e => { if (e.target.id === 'mo') { S.multiOnly = e.target.checked; S.shown = 60; renderFeed(); } if (e.target.id === 'hr') { S.hideRead = e.target.checked; LS.set('hideRead', S.hideRead); renderFeed(); } });
 function digest(n) {
   const seen = new Set(), L = [];
   for (const it of [...(S.savedOnly ? [] : CL.list.map(g => g.items[0])), ...CUR]) { const g = CL.list.find(g => g.items.includes(it)), k = g ? g.seed.id : it.id; if (seen.has(k)) continue; seen.add(k); L.push(it); if (L.length >= n) break; }
-  return L.length ? '*न्याय दर्पण — ' + (S.savedOnly ? 'सहेजी ख़बरें' : winName() + ' की प्रमुख ख़बरें') + '*\n' + fmtD.format(Date.now()) + '\n\n' + L.map((it, i) => (i + 1) + '. ' + it.title + ' — ' + it.src + '\n' + it.url).join('\n\n') : '';
+  return L.length ? '*न्याय दर्पण: ' + (S.savedOnly ? 'सहेजी ख़बरें' : winName() + ' की प्रमुख ख़बरें') + '*\n' + fmtD.format(Date.now()) + '\n\n' + L.map((it, i) => (i + 1) + '. ' + it.title + ' (' + it.src + ')\n' + it.url).join('\n\n') : '';
 }
 $('#bDigest').onclick = () => { const t = digest(10); t ? copy(t, 'शीर्ष 10 ख़बरें कॉपी हो गईं') : toast('इस दृश्य में कोई ख़बर नहीं'); };
 $('#bShare').onclick = () => { const t = digest(5); if (!t) return toast('इस दृश्य में कोई ख़बर नहीं'); open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener'); };
@@ -1087,11 +1142,12 @@ if (cache && cache.items) { addItems(cache.items, false); S.jsonAt = 0; }
 render();
 refresh();
 setInterval(() => { if (Date.now() >= S.nextAt && !document.hidden) refresh(); else tickLive(); }, 1000);
+const today = () => { $('#today').textContent = new Intl.DateTimeFormat('hi-IN', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata'}).format(Date.now()); }; today();
 renderDays();
 setInterval(() => { // हर मिनट केवल समय बदलता है; पढ़ते समय पेज नहीं हिलता
   if (document.hidden) return;
-  document.querySelectorAll('time[data-ts]').forEach(t => { if (t.closest('.meta')) t.textContent = ago(t.dataset.ts * 1000); });
-  renderDays();
+  document.querySelectorAll('time[data-ts]').forEach(t => { t.textContent = ago(t.dataset.ts * 1000); });
+  renderDays(); today(); if (new Date().getMinutes() === 30 || new Date().getMinutes() === 0) renderDial();
 }, 60e3);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 window.__nd = S;

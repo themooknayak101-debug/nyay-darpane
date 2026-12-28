@@ -56,10 +56,24 @@ CASES = [
     ("धनबाद के बिरसा मुंडा पार्क में उमड़ी भीड़", "", "bahujan"),
     ("फुलेरा में आग लगी: ज्योतिबा फूले सर्किल के पास", "", "bahujan"),
     ("Homage paid to MGR, Periyar on death anniversary", "k:periyar", ""),
+    ("डाभा सेमर मार्ग का निर्माण पूरा: कर्पूरी ठाकुर वार्ड-14 में राहत", "", "bahujan"),
+    ("गौतम बुद्ध इंटर कॉलेज में वार्षिकोत्सव मनाया गया", "", "bahujan"),
+    ("घोसियाना में कूड़े से गंदगी: संत रविदास वार्ड 20 में परेशानी", "", "bahujan"),
+    ("अंबेडकर पार्क गंज में नि:शुल्क स्वास्थ्य परीक्षण शिविर आज", "", "bahujan dalit"),
+    ("अंबेडकर तिराहे से हाइवे तक फोरलेन बनेगी", "", "bahujan dalit"),
+    ("अंबेडकर पार्क में लगी प्रतिमा खंडित, लोगों में आक्रोश", "k:ambedkar dalit", ""),
+    ("आंबेडकर भवन में रविदास महाराज की प्रतिमा लगाने पर विवाद", "k:ravidas", ""),
+    ("इंटर-हाउस फुटबॉल में बिरसा मुंडा हाउस ने जीता खिताब", "", "bahujan"),
+    ("Ambedkar University students face exam delay", "", "bahujan dalit"),
+    ("Protest at Ambedkar University over Dalit student's suspension", "dalit k:ambedkar", ""),
+    ("सामाजिक न्याय एवं अधिकारिता मंत्रालय का नशामुक्ति अभियान", "", "caste"),
+    ("DMK will fight to uphold social justice", "caste", ""),
+    ("Buddhist Quote Of The Day, December 27, 2026", "", "bahujan"),
 ]
 
 
-def main():
+def score(show=False):
+    """(सही, कुल)"""
     bad = 0
     for title, need, never in CASES:
         topics, ks = classify(title)
@@ -67,9 +81,15 @@ def main():
         miss, extra = set(need.split()) - got, set(never.split()) & got
         if miss or extra:
             bad += 1
-            print("✗", title, "| छूटा:", miss or "-", "| गलत:", extra or "-", "| मिला:", got)
-    print(f"{len(CASES) - bad}/{len(CASES)} सही")
-    sys.exit(bool(bad))
+            if show:
+                print("✗", title, "| छूटा:", miss or "-", "| गलत:", extra or "-", "| मिला:", got)
+    return [len(CASES) - bad, len(CASES)]
+
+
+def main():
+    ok, total = score(show=True)
+    print(f"{ok}/{total} सही")
+    sys.exit(ok != total)
 
 
 if __name__ == "__main__":
