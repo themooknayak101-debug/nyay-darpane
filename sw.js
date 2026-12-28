@@ -1,6 +1,6 @@
 // न्याय दर्पण — सर्विस वर्कर: ऐप-शेल ऑफ़लाइन, डेटा हमेशा पहले नेटवर्क से
-const CACHE = 'nd-v4';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'logo.svg', 'fonts/mukta-devanagari-400-normal.woff2', 'fonts/mukta-devanagari-600-normal.woff2', 'fonts/mukta-latin-400-normal.woff2', 'fonts/mukta-latin-600-normal.woff2', 'fonts/rozha-one-devanagari-400-normal.woff2', 'fonts/rozha-one-latin-400-normal.woff2'];
+const CACHE = 'nd-v5';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'logo.svg', 'icons/icon-192.png', 'icons/badge-96.png', 'fonts/mukta-devanagari-400-normal.woff2', 'fonts/mukta-devanagari-600-normal.woff2', 'fonts/mukta-latin-400-normal.woff2', 'fonts/mukta-latin-600-normal.woff2', 'fonts/rozha-one-devanagari-400-normal.woff2', 'fonts/rozha-one-latin-400-normal.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -18,4 +18,16 @@ self.addEventListener('fetch', e => {
       return r;
     }).catch(() => caches.match(url.pathname.includes('/data/') ? new Request(url.origin + url.pathname) : e.request, {ignoreSearch: true}))
   );
+});
+
+/* सूचना पर दबाना: “पढ़ें” सीधे मूल ख़बर खोलता है, बाक़ी ऐप में सिर्फ़ नई ख़बरें दिखाता है */
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const d = e.notification.data || {}, ids = (d.ids || []).slice(0, 20);
+  if (e.action === 'read' && /^https?:/.test(d.url || '')) { e.waitUntil(self.clients.openWindow(d.url)); return; }
+  e.waitUntil(self.clients.matchAll({type: 'window'}).then(async cs => {
+    const c = cs.find(x => x.url.startsWith(self.registration.scope));
+    if (c) { try { await c.focus(); } catch (_) {} if (ids.length) c.postMessage({fresh: ids}); return; }
+    return self.clients.openWindow(new URL(ids.length ? './#new=' + ids.join(',') : './', self.registration.scope).href);
+  }));
 });

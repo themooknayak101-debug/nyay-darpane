@@ -1,10 +1,75 @@
 {
-  "name": "न्याय दर्पण — सामाजिक न्याय समाचार",
-  "short_name": "न्याय दर्पण",
-  "lang": "hi",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#304862",
-  "theme_color": "#304862",
-  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+ "id": "./",
+ "name": "न्याय दर्पण — सामाजिक न्याय समाचार",
+ "short_name": "न्याय दर्पण",
+ "description": "दलित, आदिवासी, ओबीसी, अल्पसंख्यक, महिला, ट्रांसजेंडर और आरक्षण से जुड़ी ख़बरें, भारत के विश्वसनीय मीडिया से",
+ "lang": "hi",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#304862",
+ "theme_color": "#304862",
+ "categories": [
+  "news"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "बहुजन विचार",
+   "url": "./#tab=ideas",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "विश्लेषण",
+   "url": "./#tab=stats",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "पिछले 1 घंटे की ख़बरें",
+   "url": "./#w=1",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://themooknayak101-debug.github.io/nyay-darpane/manifest.webmanifest"
+  }
+ ],
+ "prefer_related_applications": false
 }
