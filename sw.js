@@ -1,6 +1,6 @@
 // न्याय दर्पण — सर्विस वर्कर: ऐप-शेल ऑफ़लाइन, डेटा हमेशा पहले नेटवर्क से
-const CACHE = 'nd-v5';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'logo.svg', 'icons/icon-192.png', 'icons/badge-96.png', 'fonts/mukta-devanagari-400-normal.woff2', 'fonts/mukta-devanagari-600-normal.woff2', 'fonts/mukta-latin-400-normal.woff2', 'fonts/mukta-latin-600-normal.woff2', 'fonts/rozha-one-devanagari-400-normal.woff2', 'fonts/rozha-one-latin-400-normal.woff2'];
+const CACHE = 'nd-v6';
+const SHELL = ['./', 'index.html', 'poster.js', 'manifest.webmanifest', 'icon.svg', 'logo.svg', 'icons/icon-192.png', 'icons/badge-96.png', 'fonts/mukta-devanagari-400-normal.woff2', 'fonts/mukta-devanagari-600-normal.woff2', 'fonts/mukta-latin-400-normal.woff2', 'fonts/mukta-latin-600-normal.woff2', 'fonts/rozha-one-devanagari-400-normal.woff2', 'fonts/rozha-one-latin-400-normal.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
