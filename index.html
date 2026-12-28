@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>न्याय दर्पण — सामाजिक न्याय समाचार डैशबोर्ड</title>
-<meta name="description" content="दलित, आदिवासी, ओबीसी, अल्पसंख्यक, ट्रांसजेंडर, महिलाएँ, जाति जनगणना और आरक्षण पर भारत के विश्वसनीय मीडिया से लाइव समाचार — समय-सीमा के अनुसार व्यवस्थित।">
+<meta name="description" content="दलित, आदिवासी, ओबीसी, अल्पसंख्यक, ट्रांसजेंडर, महिलाएँ, जाति जनगणना, आरक्षण और बहुजन विचार (आंबेडकर, पेरियार, फुले, बुद्ध, ओशो) पर भारत के विश्वसनीय मीडिया से लाइव समाचार — समय-सीमा के अनुसार व्यवस्थित।">
 <meta name="theme-color" content="#16307a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -17,6 +17,10 @@
   scripts/fetch_news.py भी इसी ब्लॉक को पढ़ता है, इसलिए डैशबोर्ड और संग्राहक हमेशा एक जैसे रहते हैं।
   - topics: विषय; hi/en = शीर्षक में खोजे जाने वाले शब्द (अंग्रेज़ी शब्द के अंत में * = उपसर्ग मिलान)
             q_hi/q_en = Google News खोज वाक्य
+            अंग्रेज़ी/हिंदी दोनों शब्द पूरे शब्द के रूप में मिलते हैं (हिंदी के विभक्ति-रूप जैसे दलितों/आदिवासियों अपने-आप); * = उपसर्ग मिलान
+  - trackers: बहुजन नायक/आंदोलन कीवर्ड (g = समूह); इनसे "बहुजन नायक व विचार" विषय बनता है
+  - mask: भ्रामक वाक्यांश जिन्हें मिलान से पहले हटाया जाता है (जैसे "अंबेडकर नगर" ज़िला, "रेल आरक्षण")
+  - days: ["माह-दिन", वर्ष, विवरण, tracker id]
   - sources: विश्वसनीय मीडिया डोमेन → हिंदी नाम (Google News के केवल इन्हीं स्रोतों की ख़बरें दिखेंगी)
   - feeds: सीधे RSS फ़ीड (इनसे चित्र भी मिलते हैं); type "video" = वीडियो
 -->
@@ -24,85 +28,230 @@
 {
   "refreshMinutes": 5,
   "topics": [
-    {"id":"dalit","name":"दलित","color":"#2457d6",
-     "hi":["दलित","अनुसूचित जाति","अंबेडकर","आंबेडकर","बहुजन","छुआछूत","अस्पृश्यता","मैला ढोने","एससी-एसटी","एससी/एसटी","एससी एसटी"],
-     "en":["dalit*","scheduled caste*","ambedkar*","bahujan*","untouchab*","manual scaveng*","sc/st act","sc-st act","atrocities act"],
+    {"id": "dalit", "name": "दलित", "color": "#2457d6",
+     "hi":["दलित", "अनुसूचित जाति", "अंबेडकर", "आंबेडकर", "छुआछूत", "अस्पृश्यता", "मैला ढोने", "एससी एसटी", "महादलित", "आम्बेडकर", "अम्बेडकर", "अनुसूचित जातियों", "एससी एक्ट", "एससी आयोग", "sc-st एक्ट", "sc-st", "दलित उत्पीड़न", "सीवर में मौत", "मनुस्मृति"],
+     "en":["dalit*", "scheduled caste*", "ambedkar*", "bahujan*", "untouchab*", "manual scaveng*", "atrocities act", "sc-st", "sc student*", "sc community", "sc communities", "sc certificate*", "sc status", "sewer death*", "manusmriti", "mahadalit*"],
      "q_hi":"दलित OR \"अनुसूचित जाति\" OR अंबेडकर OR \"एससी-एसटी\"",
      "q_en":"Dalit OR \"Scheduled Caste\" OR \"SC/ST Act\" OR \"manual scavenging\""},
-    {"id":"adivasi","name":"आदिवासी","color":"#1f8a5b",
-     "hi":["आदिवासी","जनजाति","वनाधिकार","वन अधिकार","पेसा कानून"],
-     "en":["adivasi*","tribal","tribals","scheduled tribe*","forest rights","pesa","pvtg*"],
+    {"id": "bahujan", "name": "बहुजन नायक व विचार", "color": "#5c6e00", "trackers": true, "when": "7d",
+     "hi":[],
+     "en":[],
+     "q_hi":["अंबेडकर OR आंबेडकर OR बहुजन OR कांशीराम", "पेरियार OR \"ज्योतिबा फुले\" OR \"सावित्रीबाई फुले\" OR \"शाहू महाराज\" OR \"बिरसा मुंडा\"", "\"गौतम बुद्ध\" OR बौद्ध OR ओशो OR \"संत रविदास\" OR \"संत कबीर\"", "\"भीमा कोरेगांव\" OR मनुस्मृति OR \"भीम आर्मी\" OR बामसेफ OR \"कर्पूरी ठाकुर\""],
+     "q_en":["Ambedkar OR Ambedkarite OR Bahujan OR \"Kanshi Ram\"", "Periyar OR \"Jyotirao Phule\" OR \"Savitribai Phule\" OR \"Narayana Guru\" OR \"Birsa Munda\"", "\"Gautam Buddha\" OR Buddhist OR Osho OR \"Sant Ravidas\" OR \"Sant Kabir\"", "\"Bhima Koregaon\" OR Manusmriti OR \"Bhim Army\" OR \"Rohith Vemula\" OR \"Mandal Commission\""]},
+    {"id": "adivasi", "name": "आदिवासी", "color": "#1f8a5b",
+     "hi":["आदिवासी", "जनजाति", "वनाधिकार", "वन अधिकार", "पेसा एक्ट", "पेसा नियम", "पेसा नियमावली", "मूलनिवासी", "ग्राम सभा अधिकार", "सरना कोड", "सरना धर्म", "जल जंगल जमीन", "पेसा कानून"],
+     "en":["adivasi*", "tribal", "tribals", "scheduled tribe*", "forest rights", "pesa", "pvtg*", "tribe", "tribes", "st seat*", "sts", "jal, jangal", "indigenous people*", "indigenous communit*", "fifth schedule", "sixth schedule", "sarna code", "st status", "st community"],
      "q_hi":"आदिवासी OR जनजाति OR \"वन अधिकार\"",
-     "q_en":"Adivasi OR tribal OR \"Scheduled Tribe\" OR \"Forest Rights Act\""},
-    {"id":"obc","name":"ओबीसी","color":"#c2410c",
-     "hi":["ओबीसी","पिछड़ा वर्ग","पिछड़े वर्ग","पिछड़ी जाति","अति पिछड़ा","अति पिछड़े","क्रीमी लेयर"],
-     "en":["obc*","backward class*","other backward","most backward","ebc","ebcs","creamy layer"],
+     "q_en":"Adivasi OR \"tribal rights\" OR \"Scheduled Tribe\" OR \"Forest Rights Act\""},
+    {"id": "obc", "name": "ओबीसी", "color": "#c2410c",
+     "hi":["ओबीसी", "पिछड़ा वर्ग", "पिछड़े वर्ग", "पिछड़ी जाति", "क्रीमी लेयर", "पिछड़ा समाज", "पिछड़ा वर्ग आयोग", "अति पिछड़*", "अतिपिछड़*", "पिछड़ों", "पिछड़ी जातियों", "अहिंदा", "obc"],
+     "en":["obc*", "backward class*", "other backward", "ebc", "ebcs", "creamy layer", "bc quota", "bc reservation*", "bc welfare", "bc community", "bcs", "ahinda", "most backward class*"],
      "q_hi":"ओबीसी OR \"पिछड़ा वर्ग\" OR \"अति पिछड़ा\" OR \"क्रीमी लेयर\"",
      "q_en":"OBC OR \"backward classes\" OR \"creamy layer\""},
-    {"id":"minority","name":"अल्पसंख्यक","color":"#0f766e",
-     "hi":["अल्पसंख्यक","मुस्लिम","मुसलमान","ईसाई","पसमांदा","वक्फ","वक़्फ़","मॉब लिंचिंग","भीड़ हिंसा","सांप्रदायिक","नफ़रती भाषण","हेट स्पीच"],
-     "en":["minorit*","muslim*","christian*","sikh*","pasmanda","waqf","lynching*","communal","hate speech","hate crime*"],
+    {"id": "minority", "name": "अल्पसंख्यक", "color": "#0f766e",
+     "hi":["अल्पसंख्यक", "मुस्लिम", "मुसलमान", "ईसाई", "पसमांदा", "वक्फ", "वक़्फ़", "मॉब लिंचिंग", "भीड़ हिंसा", "सांप्रदायिक", "नफ़रती भाषण", "हेट स्पीच", "नफरती भाषण", "नफ़रत भरा भाषण", "सच्चर", "बौद्ध समुदाय", "क्रिश्चियन", "सिख समुदाय", "सिख विरोधी दंगे"],
+     "en":["minorit*", "muslim*", "pasmanda", "waqf", "communal", "hate speech", "hate crime*", "christian", "christians", "christianity", "sikh", "sikhs", "mob lynch*", "lynch*", "islamophob*"],
      "q_hi":"अल्पसंख्यक OR मुस्लिम OR ईसाई OR पसमांदा OR वक्फ OR \"हेट स्पीच\"",
      "q_en":"minorities OR Muslims OR Christians OR Pasmanda OR \"hate speech\" OR lynching"},
-    {"id":"transgender","name":"ट्रांसजेंडर","color":"#b0279f",
-     "hi":["ट्रांसजेंडर","किन्नर","तृतीय लिंग","थर्ड जेंडर","समलैंगिक","एलजीबीटी","क्वीयर"],
-     "en":["transgender*","trans person*","trans women","trans woman","trans men","hijra*","third gender","lgbt*","queer","same-sex","intersex"],
-     "q_hi":"ट्रांसजेंडर OR किन्नर OR \"थर्ड जेंडर\" OR LGBTQ",
-     "q_en":"transgender OR LGBTQ OR queer OR \"third gender\""},
-    {"id":"women","name":"महिलाएँ","color":"#d6336c",
-     "hi":["महिला आरक्षण","महिला अधिकार","महिला सुरक्षा","महिला आयोग","महिलाओं के खिलाफ","महिलाओं के ख़िलाफ़","महिला हिंसा","बलात्कार","दुष्कर्म","दहेज","घरेलू हिंसा","यौन उत्पीड़न","यौन शोषण","लैंगिक","छेड़छाड़","लाडली","स्त्री"],
-     "en":["women's rights","women's reservation","women's safety","against women","women's commission","gender*","rape","raped","rapes","dowry","domestic violence","sexual harass*","sexual assault*","femicide","misogyn*","patriarch*","maternity"],
+    {"id": "transgender", "name": "ट्रांसजेंडर", "color": "#b0279f",
+     "hi":["ट्रांसजेंडर", "किन्नर", "तृतीय लिंग", "थर्ड जेंडर", "क्वीयर", "ट्रांस महिला", "ट्रांस पुरुष", "ट्रांसजेंडर्स", "lgbt*", "एलजीबीटी*", "समलैंगिक*", "प्राइड मार्च"],
+     "en":["transgender*", "trans women", "trans woman", "trans men", "hijra*", "third gender", "lgbt*", "queer", "same-sex", "intersex", "transwom*", "pride march", "pride parade", "non-binary", "gay", "lesbian*", "homophob*", "transphob*", "trans person*"],
+     "q_hi":"ट्रांसजेंडर OR किन्नर OR \"थर्ड जेंडर\" OR समलैंगिक",
+     "q_en":"transgender OR LGBTQ OR \"third gender\" OR \"same-sex\""},
+    {"id": "women", "name": "महिलाएँ", "color": "#d6336c",
+     "hi":["महिला आरक्षण", "महिला अधिकार", "महिला सुरक्षा", "महिला आयोग", "महिलाओं के खिलाफ", "महिलाओं के ख़िलाफ़", "महिला हिंसा", "बलात्कार", "दुष्कर्म", "दहेज", "घरेलू हिंसा", "यौन उत्पीड़न", "यौन शोषण", "छेड़छाड़", "सामूहिक दुष्कर्म", "गैंगरेप", "रेप", "दरिंदगी", "महिला उत्पीड़न", "महिला अत्याचार", "महिला सशक्तिकरण", "महिला अपराध", "महिलाओं पर अत्याचार", "महिलाओं की सुरक्षा", "महिलाओं के अधिकार", "महिलाओं के लिए आरक्षण", "स्त्री विमर्श", "स्त्रीवाद*", "नारीवाद*", "फेमिनि*", "लाडली बहना", "लाड़ली बहना", "लाडकी बहिन", "मातृत्व अवकाश", "बाल विवाह", "भ्रूण हत्या", "पॉश एक्ट", "लैंगिक समानता", "लैंगिक भेदभाव", "लैंगिक हिंसा"],
+     "en":["women's rights", "women's reservation", "women's safety", "against women", "gender*", "rape", "raped", "rapes", "dowry", "domestic violence", "sexual harass*", "sexual assault*", "femicide", "misogyn*", "patriarch*", "maternity", "women's quota", "women's empowerment", "women empowerment", "women reservation", "women safety", "gangrape*", "gang-rape*", "rapist*", "feminis*", "child marriage*", "triple talaq", "crimes against women", "molest*", "menstrua*", "women's commission"],
      "q_hi":"\"महिला सुरक्षा\" OR \"महिला आरक्षण\" OR दुष्कर्म OR दहेज OR \"घरेलू हिंसा\" OR \"महिला अधिकार\"",
      "q_en":"\"women's rights\" OR \"violence against women\" OR \"women's reservation\" OR dowry OR \"gender equality\""},
-    {"id":"census","name":"जाति जनगणना","color":"#6d3fd1",
-     "hi":["जाति जनगणना","जातिगत जनगणना","जातीय जनगणना","जाति आधारित जनगणना","जातिवार जनगणना","जाति सर्वेक्षण","जातिगत सर्वे","जाति सर्वे","जातीय सर्वे","जाति गणना","जातिगत गणना"],
-     "en":["caste census","caste-based census","caste survey","caste enumeration","caste count*","caste data"],
+    {"id": "census", "name": "जाति जनगणना", "color": "#6d3fd1",
+     "hi":["जाति जनगणना", "जातिगत जनगणना", "जातीय जनगणना", "जाति आधारित जनगणना", "जातिवार जनगणना", "जाति सर्वेक्षण", "जातिगत सर्वे", "जाति सर्वे", "जातीय सर्वे", "जाति गणना", "जातिगत गणना", "जातीय गणना", "जातिवार गणना", "जातियों की गणना", "जातिगत सर्वेक्षण"],
+     "en":["caste census", "caste-based census", "caste survey", "caste enumeration", "caste count*", "caste data", "caste-wise census", "caste-wise data", "caste enumerat*"],
      "q_hi":"\"जाति जनगणना\" OR \"जातिगत जनगणना\" OR \"जातीय जनगणना\" OR \"जाति सर्वेक्षण\" OR \"जातिगत गणना\"",
      "q_en":"\"caste census\" OR \"caste survey\" OR \"caste enumeration\""},
-    {"id":"reservation","name":"आरक्षण","color":"#a86206",
-     "hi":["आरक्षण","उप-वर्गीकरण","उपवर्गीकरण","ईडब्ल्यूएस","रोस्टर प्रणाली"],
-     "en":["reservation*","sc quota","st quota","obc quota","ews quota","quota for","quotas for","ews","sub-classification","sub-categori*","subclassification"],
+    {"id": "reservation", "name": "आरक्षण", "color": "#a86206",
+     "hi":["आरक्षण", "उप-वर्गीकरण", "उपवर्गीकरण", "ईडब्ल्यूएस", "कोटा खत्म", "ओबीसी कोटा", "महिला कोटा", "क्षैतिज आरक्षण", "आरक्षण सीमा", "ews", "रोस्टर प्रणाली", "रोस्टर विवाद"],
+     "en":["ews quota", "ews", "sub-classification", "sub-categori*", "subclassification", "reservation", "reservations", "quota", "quotas", "st quota*", "sc quota*", "obc quota*", "women's quota", "caste quota*", "muslim quota", "maratha quota", "no quota", "quota benefit*", "quota row", "50% cap"],
      "q_hi":"आरक्षण OR ईडब्ल्यूएस OR \"उप-वर्गीकरण\"",
      "q_en":"\"OBC reservation\" OR \"SC reservation\" OR \"EWS quota\" OR \"sub-classification\" OR \"reservation in jobs\""},
-    {"id":"caste","name":"जाति व सामाजिक न्याय","color":"#4b5a73",
-     "hi":["जातिवाद","जातिगत भेदभाव","जाति आधारित","जातीय हिंसा","जातिसूचक","सामाजिक न्याय","ऑनर किलिंग","अंतरजातीय","सवर्ण"],
-     "en":["caste*","social justice","honour killing*","honor killing*","inter-caste","casteis*"],
+    {"id": "caste", "name": "जाति व सामाजिक न्याय", "color": "#4b5a73",
+     "hi":["जातिवाद", "जातिगत भेदभाव", "जाति आधारित", "जातीय हिंसा", "जातिसूचक", "सामाजिक न्याय", "ऑनर किलिंग", "अंतरजातीय", "सवर्ण", "जाति उन्मूलन", "जाति व्यवस्था", "जातीय भेदभाव", "जाति भेदभाव", "अंतर्जातीय", "अंतरजातीय विवाह", "इंटरकास्ट", "ऊंची जाति", "झूठी शान", "मंदिर प्रवेश", "ब्राह्मणवाद*", "संविधान बचाओ", "दलित आदिवासी"],
+     "en":["social justice", "honour killing*", "honor killing*", "inter-caste", "casteis*", "caste", "castes", "casteless", "caste-based", "intercaste", "upper-caste", "anti-caste", "brahminis*", "brahmanis*", "temple entry", "annihilation of caste"],
      "q_hi":"\"जातिगत भेदभाव\" OR \"सामाजिक न्याय\" OR \"ऑनर किलिंग\" OR जातिवाद OR जातिसूचक",
      "q_en":"\"caste discrimination\" OR \"social justice\" OR \"honour killing\" OR casteism"}
   ],
-  "sources": {
-    "thehindu.com":"द हिंदू","frontline.thehindu.com":"फ्रंटलाइन","indianexpress.com":"इंडियन एक्सप्रेस","newindianexpress.com":"न्यू इंडियन एक्सप्रेस",
-    "jansatta.com":"जनसत्ता","hindustantimes.com":"हिंदुस्तान टाइम्स","livehindustan.com":"हिन्दुस्तान",
-    "timesofindia.indiatimes.com":"टाइम्स ऑफ़ इंडिया","navbharattimes.indiatimes.com":"नवभारत टाइम्स","economictimes.indiatimes.com":"इकोनॉमिक टाइम्स",
-    "ndtv.com":"एनडीटीवी","ndtv.in":"एनडीटीवी इंडिया","bbc.com":"बीबीसी","bbc.co.uk":"बीबीसी","dw.com":"डीडब्ल्यू",
-    "scroll.in":"स्क्रॉल","thewire.in":"द वायर","thewirehindi.com":"द वायर हिंदी","theprint.in":"द प्रिंट",
-    "newslaundry.com":"न्यूज़लॉन्ड्री","article-14.com":"आर्टिकल 14","downtoearth.org.in":"डाउन टू अर्थ","thequint.com":"द क्विंट",
-    "livelaw.in":"लाइव लॉ","barandbench.com":"बार एंड बेंच","outlookindia.com":"आउटलुक","indiatoday.in":"इंडिया टुडे","aajtak.in":"आज तक",
-    "amarujala.com":"अमर उजाला","jagran.com":"दैनिक जागरण","bhaskar.com":"दैनिक भास्कर","patrika.com":"पत्रिका","prabhatkhabar.com":"प्रभात खबर",
-    "deccanherald.com":"डेक्कन हेराल्ड","telegraphindia.com":"द टेलीग्राफ","tribuneindia.com":"द ट्रिब्यून","thenewsminute.com":"द न्यूज़ मिनट",
-    "feminisminindia.com":"फेमिनिज़्म इन इंडिया","behanbox.com":"बहनबॉक्स","themooknayak.com":"द मूकनायक","forwardpress.in":"फॉरवर्ड प्रेस",
-    "indiaspend.com":"इंडियास्पेंड","epw.in":"ईपीडब्ल्यू","newsclick.in":"न्यूज़क्लिक","navjivanindia.com":"नवजीवन","satyahindi.com":"सत्य हिन्दी",
-    "thelallantop.com":"द लल्लनटॉप","news18.com":"न्यूज़18","abplive.com":"एबीपी लाइव","business-standard.com":"बिज़नेस स्टैंडर्ड",
-    "reuters.com":"रॉयटर्स","apnews.com":"एपी","aljazeera.com":"अल जज़ीरा","ptinews.com":"पीटीआई","pib.gov.in":"पीआईबी (भारत सरकार)",
-    "youtube.com":"यूट्यूब"
-  },
+  "trackers": [
+    {"id": "ambedkar", "name": "डॉ. आंबेडकर", "g": "महापुरुष व विचारक", "hi": ["अंबेडकर", "आंबेडकर", "अम्बेडकर", "आम्बेडकर", "अंबेडकरवाद*", "आंबेडकरवाद*", "बाबा साहेब", "बाबा साहब", "बाबासाहेब", "बाबासाहब"], "en": ["ambedkar", "ambedkar's", "ambedkarite*", "ambedkarism", "babasaheb", "baba saheb"]},
+    {"id": "periyar", "name": "पेरियार", "g": "महापुरुष व विचारक", "hi": ["पेरियार", "ई वी रामासामी", "पेरियारवाद*"], "en": ["periyar", "periyarist*", "e.v. ramasamy", "ev ramasamy"]},
+    {"id": "buddha", "name": "गौतम बुद्ध", "g": "महापुरुष व विचारक", "hi": ["बुद्ध", "गौतम बुद्ध", "महात्मा बुद्ध", "भगवान बुद्ध"], "en": ["gautam buddha", "gautama buddha", "buddha", "lord buddha"]},
+    {"id": "osho", "name": "ओशो", "g": "महापुरुष व विचारक", "hi": ["ओशो", "आचार्य रजनीश", "भगवान रजनीश"], "en": ["osho", "acharya rajneesh", "bhagwan rajneesh", "rajneeshpuram", "rajneeshee*"]},
+    {"id": "jphule", "name": "ज्योतिबा फुले", "g": "महापुरुष व विचारक", "hi": ["ज्योतिबा फुले", "ज्योतिराव फुले", "जोतिराव फुले", "जोतिबा फुले", "ज्योतिबा", "महात्मा फुले", "फुले आंबेडकर", "फुले अंबेडकर"], "en": ["jyotiba phule", "jyotirao phule", "jotirao phule", "jotiba phule", "mahatma phule", "phule-ambedkar*"]},
+    {"id": "shahu", "name": "शाहूजी महाराज", "g": "महापुरुष व विचारक", "hi": ["शाहू महाराज", "शाहूजी महाराज", "छत्रपति शाहू", "शाहू जी महाराज"], "en": ["shahu maharaj", "shahuji maharaj", "chhatrapati shahu", "rajarshi shahu"]},
+    {"id": "kanshiram", "name": "कांशीराम", "g": "महापुरुष व विचारक", "hi": ["कांशीराम", "कांशी राम"], "en": ["kanshi ram", "kanshiram"]},
+    {"id": "ravidas", "name": "संत रविदास", "g": "महापुरुष व विचारक", "hi": ["रविदास", "रैदास", "रविदासिया"], "en": ["ravidas", "ravidass", "raidas", "ravidassia*"]},
+    {"id": "kabir", "name": "संत कबीर", "g": "महापुरुष व विचारक", "hi": ["संत कबीर", "कबीरदास", "कबीर दास", "कबीर जयंती", "कबीरपंथ*", "कबीर पंथ", "कबीर के दोहे"], "en": ["sant kabir", "kabir das", "kabirdas", "kabir jayanti", "kabirpanth*"]},
+    {"id": "birsa", "name": "बिरसा मुंडा", "g": "महापुरुष व विचारक", "hi": ["बिरसा मुंडा", "भगवान बिरसा", "धरती आबा"], "en": ["birsa munda", "dharti aaba"]},
+    {"id": "narayanaguru", "name": "नारायण गुरु", "g": "महापुरुष व विचारक", "hi": ["नारायण गुरु"], "en": ["narayana guru", "sree narayana guru"]},
+    {"id": "ayyankali", "name": "अय्यंकाली", "g": "महापुरुष व विचारक", "hi": ["अय्यंकाली", "अय्यनकाली"], "en": ["ayyankali"]},
+    {"id": "ghasidas", "name": "गुरु घासीदास", "g": "महापुरुष व विचारक", "hi": ["घासीदास", "सतनामी समाज", "सतनाम पंथ"], "en": ["guru ghasidas", "satnami*"]},
+    {"id": "gadge", "name": "संत गाडगे", "g": "महापुरुष व विचारक", "hi": ["गाडगे", "संत गाडगे"], "en": ["gadge baba", "gadge maharaj", "sant gadge"]},
+    {"id": "karpoori", "name": "कर्पूरी ठाकुर", "g": "महापुरुष व विचारक", "hi": ["कर्पूरी ठाकुर", "जननायक कर्पूरी"], "en": ["karpoori thakur", "karpuri thakur"]},
+    {"id": "mandal", "name": "बी.पी. मंडल व मंडल आयोग", "g": "महापुरुष व विचारक", "hi": ["बीपी मंडल", "बी पी मंडल", "मंडल आयोग", "मंडल कमीशन"], "en": ["bp mandal", "b.p. mandal", "mandal commission"]},
+    {"id": "lalai", "name": "ललई सिंह यादव", "g": "महापुरुष व विचारक", "hi": ["ललई सिंह", "पेरियार ललई"], "en": ["lalai singh"]},
+    {"id": "jagdeo", "name": "जगदेव प्रसाद", "g": "महापुरुष व विचारक", "hi": ["जगदेव प्रसाद", "शहीद जगदेव"], "en": ["jagdev prasad", "jagdeo prasad"]},
+    {"id": "jaipal", "name": "जयपाल सिंह मुंडा", "g": "महापुरुष व विचारक", "hi": ["जयपाल सिंह मुंडा"], "en": ["jaipal singh munda"]},
+    {"id": "sathe", "name": "अण्णाभाऊ साठे", "g": "महापुरुष व विचारक", "hi": ["अण्णाभाऊ साठे", "अन्नाभाऊ साठे", "अन्ना भाऊ साठे"], "en": ["annabhau sathe", "anna bhau sathe"]},
+    {"id": "basava", "name": "बसवन्ना व कनकदास", "g": "महापुरुष व विचारक", "hi": ["बसवन्ना", "बसवेश्वर", "कनकदास"], "en": ["basavanna", "basaveshwara", "kanakadasa"]},
+    {"id": "bijli", "name": "बिजली पासी", "g": "महापुरुष व विचारक", "hi": ["बिजली पासी"], "en": ["bijli pasi"]},
+    {"id": "jagjivan", "name": "बाबू जगजीवन राम", "g": "महापुरुष व विचारक", "hi": ["जगजीवन राम"], "en": ["jagjivan ram"]},
+    {"id": "vemula", "name": "रोहित वेमुला", "g": "महापुरुष व विचारक", "hi": ["रोहित वेमुला", "रोहित एक्ट"], "en": ["rohith vemula", "rohit vemula", "rohith act"]},
+    {"id": "savitri", "name": "सावित्रीबाई फुले", "g": "महिला नायिकाएँ", "hi": ["सावित्रीबाई फुले", "सावित्री बाई फुले", "सावित्रीबाई"], "en": ["savitribai phule", "savitri bai phule", "savitribai"]},
+    {"id": "fatima", "name": "फ़ातिमा शेख़", "g": "महिला नायिकाएँ", "hi": ["फातिमा शेख"], "en": ["fatima sheikh"]},
+    {"id": "ramabai", "name": "रमाबाई आंबेडकर", "g": "महिला नायिकाएँ", "hi": ["रमाबाई अंबेडकर", "रमाबाई आंबेडकर", "माता रमाबाई", "रमाबाई जयंती"], "en": ["ramabai ambedkar", "mata ramabai"]},
+    {"id": "jhalkari", "name": "झलकारी बाई", "g": "महिला नायिकाएँ", "hi": ["झलकारी बाई", "झलकारीबाई"], "en": ["jhalkari bai", "jhalkaribai"]},
+    {"id": "udadevi", "name": "ऊदा देवी", "g": "महिला नायिकाएँ", "hi": ["ऊदा देवी", "उदा देवी पासी"], "en": ["uda devi", "udadevi pasi"]},
+    {"id": "phoolan", "name": "फूलन देवी", "g": "महिला नायिकाएँ", "hi": ["फूलन देवी"], "en": ["phoolan devi"]},
+    {"id": "mayawati", "name": "मायावती", "g": "महिला नायिकाएँ", "hi": ["मायावती"], "en": ["mayawati"]},
+    {"id": "bahujan", "name": "बहुजन", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["बहुजन", "बहुजनवाद*"], "en": ["bahujan", "bahujans"]},
+    {"id": "buddhism", "name": "बौद्ध धम्म", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["बौद्ध", "नवबौद्ध", "नवयान", "धम्म", "धम्मचक्र", "दीक्षाभूमि", "बोधगया", "महाबोधि", "बुद्ध पूर्णिमा", "बुद्ध विहार"], "en": ["buddhist*", "buddhism", "navayana", "neo-buddhist*", "deekshabhoomi", "diksha bhoomi", "bodh gaya", "bodhgaya", "mahabodhi", "dhamma", "dhammachakra", "buddha purnima"]},
+    {"id": "manusmriti", "name": "मनुस्मृति दहन", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["मनुस्मृति"], "en": ["manusmriti", "manu smriti"]},
+    {"id": "bhima", "name": "भीमा कोरेगांव", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["भीमा कोरेगांव", "कोरेगांव भीमा", "एल्गार परिषद"], "en": ["bhima koregaon", "koregaon bhima", "bhima-koregaon", "elgar parishad"]},
+    {"id": "constitution", "name": "संविधान बचाओ व संविधान दिवस", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["संविधान दिवस", "संविधान बचाओ", "संविधान रक्षा", "संविधान खतरे में"], "en": ["constitution day", "save constitution", "save the constitution", "samvidhan"]},
+    {"id": "bsp", "name": "बसपा", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["बसपा", "बहुजन समाज पार्टी"], "en": ["bsp", "bahujan samaj party"]},
+    {"id": "bhimarmy", "name": "भीम आर्मी व आज़ाद समाज पार्टी", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["भीम आर्मी", "आजाद समाज पार्टी", "चंद्रशेखर आजाद रावण", "आसपा", "चंद्रशेखर रावण", "सांसद चंद्रशेखर", "नगीना सांसद", "चंद्रशेखर आजाद"], "en": ["bhim army", "azad samaj party", "nagina mp", "chandrashekhar azad"]},
+    {"id": "bamcef", "name": "बामसेफ व डीएस-4", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["बामसेफ", "डीएस4", "भारत मुक्ति मोर्चा"], "en": ["bamcef", "bharat mukti morcha"]},
+    {"id": "vba", "name": "वंचित बहुजन आघाड़ी व आरपीआई", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["वंचित बहुजन", "प्रकाश अंबेडकर", "प्रकाश आंबेडकर", "रामदास आठवले", "रामदास अठावले", "रिपब्लिकन पार्टी ऑफ इंडिया"], "en": ["vanchit bahujan", "prakash ambedkar", "ramdas athawale", "republican party of india"]},
+    {"id": "vck", "name": "वीसीके", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["वीसीके", "तिरुमावलवन", "थिरुमावलवन"], "en": ["vck", "thirumavalavan", "viduthalai chiruthaigal"]},
+    {"id": "panthers", "name": "दलित पैंथर", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["दलित पैंथर*", "नामदेव ढसाल"], "en": ["dalit panther*", "namdeo dhasal"]},
+    {"id": "satyashodhak", "name": "सत्यशोधक समाज", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["सत्यशोधक*"], "en": ["satyashodhak*"]},
+    {"id": "dravidian", "name": "द्रविड़ आंदोलन", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["द्रविड़ आंदोलन", "आत्मसम्मान आंदोलन", "द्रविड़ विचारधारा"], "en": ["dravidian movement", "self-respect movement", "dravidian ideology", "dravidian model"]},
+    {"id": "pda", "name": "पीडीए (पिछड़ा-दलित-अल्पसंख्यक)", "g": "आंदोलन, संगठन व प्रतीक", "hi": ["पीडीए पाठशाला", "पीडीए सम्मेलन", "पीडीए महाजन", "पीडीए समाज", "पीडीए पंचायत", "पीडीए आंदोलन", "पीडीए यात्रा", "पीडीए सरकार", "पीडीए फॉर्मूला", "पीडीए वोट*", "पीडीए एकता", "पीडीए प्रहरी", "सपा का पीडीए", "पीडीए चौपाल"], "en": ["pda formula", "pda alliance", "pda pathshala", "pda outreach", "pda campaign", "pda plank", "pda push", "pda strategy", "pda politics", "pda voter*", "akhilesh's pda", "sp's pda"]}
+  ],
+  "days": [
+    ["01-01", 1818, "भीमा कोरेगांव की लड़ाई — शौर्य दिवस", "bhima"],
+    ["01-03", 1831, "सावित्रीबाई फुले की जयंती", "savitri"],
+    ["01-03", 1903, "जयपाल सिंह मुंडा की जयंती", "jaipal"],
+    ["01-17", 2016, "रोहित वेमुला की पुण्यतिथि", "vemula"],
+    ["01-19", 1990, "ओशो की पुण्यतिथि", "osho"],
+    ["01-24", 1924, "कर्पूरी ठाकुर की जयंती", "karpoori"],
+    ["01-26", 1950, "भारत का संविधान लागू हुआ", "constitution"],
+    ["02-07", 1898, "रमाबाई आंबेडकर की जयंती", "ramabai"],
+    ["02-23", 1876, "संत गाडगे बाबा की जयंती", "gadge"],
+    ["03-10", 1897, "सावित्रीबाई फुले की पुण्यतिथि", "savitri"],
+    ["03-15", 1934, "मान्यवर कांशीराम की जयंती", "kanshiram"],
+    ["03-20", 1927, "महाड़ सत्याग्रह", "ambedkar"],
+    ["04-11", 1827, "ज्योतिबा फुले की जयंती", "jphule"],
+    ["04-14", 1891, "डॉ. भीमराव आंबेडकर की जयंती", "ambedkar"],
+    ["05-06", 1922, "छत्रपति शाहू महाराज की पुण्यतिथि", "shahu"],
+    ["06-09", 1900, "बिरसा मुंडा का शहादत दिवस", "birsa"],
+    ["06-26", 1874, "छत्रपति शाहू महाराज की जयंती", "shahu"],
+    ["08-01", 1920, "अण्णाभाऊ साठे की जयंती", "sathe"],
+    ["08-07", 1990, "मंडल आयोग की सिफ़ारिशें लागू करने की घोषणा", "mandal"],
+    ["08-25", 1918, "बी.पी. मंडल की जयंती", "mandal"],
+    ["08-28", 1863, "अय्यंकाली की जयंती", "ayyankali"],
+    ["09-17", 1879, "पेरियार की जयंती", "periyar"],
+    ["09-24", 1873, "सत्यशोधक समाज की स्थापना", "satyashodhak"],
+    ["09-24", 1932, "पूना पैक्ट पर हस्ताक्षर", "ambedkar"],
+    ["10-09", 2006, "मान्यवर कांशीराम की पुण्यतिथि", "kanshiram"],
+    ["10-14", 1956, "नागपुर में डॉ. आंबेडकर की धम्म दीक्षा", "buddhism"],
+    ["11-15", 1875, "बिरसा मुंडा की जयंती", "birsa"],
+    ["11-26", 1949, "संविधान सभा ने संविधान अपनाया — संविधान दिवस", "constitution"],
+    ["11-28", 1890, "ज्योतिबा फुले की पुण्यतिथि", "jphule"],
+    ["12-06", 1956, "डॉ. आंबेडकर का महापरिनिर्वाण दिवस", "ambedkar"],
+    ["12-11", 1931, "ओशो की जयंती", "osho"],
+    ["12-18", 1756, "गुरु घासीदास की जयंती", "ghasidas"],
+    ["12-20", 1956, "संत गाडगे बाबा की पुण्यतिथि", "gadge"],
+    ["12-24", 1973, "पेरियार की पुण्यतिथि", "periyar"],
+    ["12-25", 1927, "मनुस्मृति दहन दिवस (महाड़)", "manusmriti"]
+  ],
+  "synonyms": [
+    ["dalit", "दलित"],
+    ["adivasi", "आदिवासी", "tribal"],
+    ["obc", "ओबीसी"],
+    ["muslim", "मुस्लिम"],
+    ["women", "महिला"],
+    ["reservation", "आरक्षण"],
+    ["caste", "जाति"],
+    ["census", "जनगणना"],
+    ["transgender", "ट्रांसजेंडर"],
+    ["minority", "अल्पसंख्यक"],
+    ["phule", "फुले"],
+    ["constitution", "संविधान"],
+    ["rape", "दुष्कर्म"],
+    ["hathras", "हाथरस"],
+    ["court", "कोर्ट"],
+    ["police", "पुलिस"],
+    ["rahul", "राहुल"],
+    ["modi", "मोदी"],
+    ["yogi", "योगी"],
+    ["akhilesh", "अखिलेश"]
+  ],
   "feeds": [
-    {"name":"बीबीसी हिंदी","url":"https://feeds.bbci.co.uk/hindi/rss.xml","domain":"bbc.com"},
-    {"name":"द हिंदू","url":"https://www.thehindu.com/news/national/feeder/default.rss","domain":"thehindu.com"},
-    {"name":"इंडियन एक्सप्रेस","url":"https://indianexpress.com/section/india/feed/","domain":"indianexpress.com"},
-    {"name":"हिंदुस्तान टाइम्स","url":"https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml","domain":"hindustantimes.com"},
-    {"name":"स्क्रॉल","url":"https://feeds.feedburner.com/ScrollinArticles.rss","domain":"scroll.in"},
-    {"name":"द वायर","url":"https://thewire.in/rss","domain":"thewire.in"},
-    {"name":"द वायर हिंदी","url":"https://thewirehindi.com/feed/","domain":"thewirehindi.com"},
-    {"name":"द प्रिंट","url":"https://theprint.in/feed/","domain":"theprint.in"},
-    {"name":"एनडीटीवी इंडिया","url":"https://feeds.feedburner.com/ndtvkhabar-latest","domain":"ndtv.in"},
-    {"name":"डीडब्ल्यू हिंदी","url":"https://rss.dw.com/rdf/rss-hi-all","domain":"dw.com"},
-    {"name":"फॉरवर्ड प्रेस","url":"https://www.forwardpress.in/feed/","domain":"forwardpress.in"},
-    {"name":"फेमिनिज़्म इन इंडिया","url":"https://feminisminindia.com/feed/","domain":"feminisminindia.com"},
-    {"name":"बहनबॉक्स","url":"https://behanbox.com/feed/","domain":"behanbox.com"},
-    {"name":"डाउन टू अर्थ","url":"https://www.downtoearth.org.in/rss/india","domain":"downtoearth.org.in"},
-    {"name":"बीबीसी हिंदी (वीडियो)","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UCN7B-QD0Qgn2boVH5Q0pOWg","domain":"youtube.com","type":"video"}
-  ]
+    {"name": "बीबीसी हिंदी", "url": "https://feeds.bbci.co.uk/hindi/rss.xml", "domain": "bbc.com"},
+    {"name": "द हिंदू", "url": "https://www.thehindu.com/news/national/feeder/default.rss", "domain": "thehindu.com"},
+    {"name": "इंडियन एक्सप्रेस", "url": "https://indianexpress.com/section/india/feed/", "domain": "indianexpress.com"},
+    {"name": "हिंदुस्तान टाइम्स", "url": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml", "domain": "hindustantimes.com"},
+    {"name": "स्क्रॉल", "url": "https://feeds.feedburner.com/ScrollinArticles.rss", "domain": "scroll.in"},
+    {"name": "द वायर", "url": "https://thewire.in/rss", "domain": "thewire.in"},
+    {"name": "द वायर हिंदी", "url": "https://thewirehindi.com/feed/", "domain": "thewirehindi.com"},
+    {"name": "द प्रिंट", "url": "https://theprint.in/feed/", "domain": "theprint.in"},
+    {"name": "एनडीटीवी इंडिया", "url": "https://feeds.feedburner.com/ndtvkhabar-latest", "domain": "ndtv.in"},
+    {"name": "फॉरवर्ड प्रेस", "url": "https://www.forwardpress.in/feed/", "domain": "forwardpress.in"},
+    {"name": "फेमिनिज़्म इन इंडिया", "url": "https://feminisminindia.com/feed/", "domain": "feminisminindia.com"},
+    {"name": "बहनबॉक्स", "url": "https://behanbox.com/feed/", "domain": "behanbox.com"},
+    {"name": "बीबीसी हिंदी (वीडियो)", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCN7B-QD0Qgn2boVH5Q0pOWg", "domain": "youtube.com", "type": "video"},
+    {"name": "द मूकनायक", "url": "https://www.themooknayak.com/stories.rss", "domain": "themooknayak.com"},
+    {"name": "दलित दस्तक", "url": "https://www.dalitdastak.com/feed/", "domain": "dalitdastak.com"},
+    {"name": "राउंड टेबल इंडिया", "url": "https://www.roundtableindia.co.in/feed/", "domain": "roundtableindia.co.in"},
+    {"name": "सबरंग इंडिया", "url": "https://www.sabrangindia.in/feed/", "domain": "sabrangindia.in"},
+    {"name": "जनचौक", "url": "https://janchowk.com/feed/", "domain": "janchowk.com"},
+    {"name": "मकतूब मीडिया", "url": "https://maktoobmedia.com/feed/", "domain": "maktoobmedia.com"},
+    {"name": "अमर उजाला", "url": "https://www.amarujala.com/rss/india-news.xml", "domain": "amarujala.com"}
+  ],
+  "mask": [
+    "lpg quota", "export quota*", "import quota*", "fertiliser quota", "fertilizer quota", "tatkal quota", "hajj quota", "haj quota",
+    "sugar quota", "fishing quota*", "visa quota*", "fuel quota", "ration quota", "water quota", "immigration quota*", "chandrashekhar azad park",
+    "chandrashekhar azad jayanti", "chandrashekhar azad university", "freedom fighter chandrashekhar azad", "शहीद चंद्रशेखर आजाद", "चंद्रशेखर आजाद पार्क", "चंद्रशेखर आजाद जयंती", "चंद्रशेखर आजाद की जयंती", "चंद्रशेखर आजाद विश्वविद्यालय",
+    "चंद्रशेखर आजाद कृषि", "चंद्रशेखर आजाद की पुण्यतिथि", "चंद्रशेखर आजाद बलिदान", "क्रांतिकारी चंद्रशेखर आजाद", "बाबासाहेब थोरात", "babasaheb thorat", "बाबासाहेब पुरंदरे", "babasaheb purandare",
+    "अंबेडकर नगर", "अंबेडकरनगर", "अम्बेडकर नगर", "अम्बेडकरनगर", "आंबेडकर नगर", "आंबेडकरनगर", "ambedkar nagar", "अंबेडकर चौक",
+    "आंबेडकर चौक", "अम्बेडकर चौक", "अंबेडकर कॉलोनी", "अम्बेडकर कॉलोनी", "अंबेडकर सर्किल", "अंबेडकर मार्ग", "अंबेडकर रोड", "ambedkar chowk",
+    "ambedkar colony", "ambedkar circle", "ambedkar marg", "अंबेडकर स्टेडियम", "अंबेडकर अस्पताल", "आंबेडकर अस्पताल", "ambedkar stadium", "ambedkar hospital",
+    "ambedkar road", "ambedkar flyover", "गौतम बुद्ध नगर", "गौतमबुद्ध नगर", "गौतमबुद्धनगर", "gautam buddha nagar", "gautam buddh nagar", "gautam budh nagar",
+    "gautam buddha university", "गौतम बुद्ध विश्वविद्यालय", "बुद्ध इंटरनेशनल सर्किट", "buddha international circuit", "buddh international circuit", "buddha colony", "बुद्धा कॉलोनी", "laughing buddha",
+    "लाफिंग बुद्धा", "बुद्धा एयर", "buddha air", "संत कबीर नगर", "संतकबीर नगर", "संतकबीरनगर", "sant kabir nagar", "संत रविदास नगर",
+    "sant ravidas nagar", "रविदास मेहरोत्रा", "ravidas mehrotra", "ज्योतिबा फुले नगर", "jyotiba phule nagar", "ज्योतिबा फुले रुहेलखंड", "ज्योतिबा फुले रुहेलखण्ड", "jyotiba phule rohilkhand",
+    "jyotiba phule rural", "सावित्रीबाई फुले पुणे विश्वविद्यालय", "savitribai phule pune university", "shahu ji maharaj university", "shahuji maharaj university", "शाहूजी महाराज विश्वविद्यालय", "शाहू जी महाराज विश्वविद्यालय", "chhatrapati shahu terminus",
+    "periyar river", "periyar tiger", "periyar national park", "periyar wildlife", "periyar university", "periyar bus stand", "पेरियार नदी", "पेरियार टाइगर",
+    "birsa munda airport", "birsa munda stadium", "birsa munda hockey", "birsa munda jail", "birsa munda central", "birsa munda international", "बिरसा मुंडा एयरपोर्ट", "बिरसा मुंडा स्टेडियम",
+    "बिरसा मुंडा जेल", "बिरसा मुंडा केंद्रीय", "बिरसा मुंडा हॉकी", "बिरसा मुंडा अंतरराष्ट्रीय", "कांशीराम नगर", "कांशीराम कॉलोनी", "कांशीराम आवास", "कर्पूरी ठाकुर अस्पताल",
+    "गुरु घासीदास विश्वविद्यालय", "गुरु घासीदास केंद्रीय", "घासीदास राष्ट्रीय उद्यान", "guru ghasidas vishwavidyalaya", "guru ghasidas university", "guru ghasidas central", "guru ghasidas national park", "guru ghasidas-tamor",
+    "bhilai bsp", "bsp bhilai", "bsp employee*", "bsp township", "बीएसपी टाउनशिप", "bodh gaya airport", "mandal commissioner", "train reservation*",
+    "ticket reservation*", "railway reservation*", "reservation chart*", "reservation counter*", "reservation centre*", "reservation center*", "table reservation*", "hotel reservation*",
+    "restaurant reservation*", "without reservation*", "expressed reservation*", "express reservation*", "have reservations", "has reservations", "reservations about", "reservations over",
+    "indian reservation*", "native american reservation*", "ट्रेन आरक्षण", "ट्रेन में आरक्षण", "टिकट आरक्षण", "रेल आरक्षण", "रेलवे आरक्षण", "आरक्षण चार्ट",
+    "आरक्षण काउंटर", "आरक्षण केंद्र", "आरक्षण टिकट", "ews flat*", "ews house*", "ews home*", "ews-lig", "ews lig",
+    "ews plot*", "ews आवास", "ews फ्लैट", "ews मकान", "ईडब्ल्यूएस आवास", "ईडब्ल्यूएस फ्लैट", "ईडब्ल्यूएस मकान", "minority stake*",
+    "minority shareholder*", "minority investor*", "minority government", "minority share*", "minority interest*", "christian bale", "christian horner", "christian eriksen",
+    "christian pulisic", "christian louboutin", "christian dior", "christian michel", "christian medical college", "christian stewart", "women's world cup", "महिला विश्व कप",
+    "किन्नर कैलाश"
+  ],
+  "sources": {
+    "thehindu.com":"द हिंदू", "frontline.thehindu.com":"फ्रंटलाइन", "indianexpress.com":"इंडियन एक्सप्रेस", "newindianexpress.com":"न्यू इंडियन एक्सप्रेस",
+    "jansatta.com":"जनसत्ता", "hindustantimes.com":"हिंदुस्तान टाइम्स", "livehindustan.com":"हिन्दुस्तान", "timesofindia.indiatimes.com":"टाइम्स ऑफ़ इंडिया",
+    "navbharattimes.indiatimes.com":"नवभारत टाइम्स", "economictimes.indiatimes.com":"इकोनॉमिक टाइम्स", "ndtv.com":"एनडीटीवी", "ndtv.in":"एनडीटीवी इंडिया",
+    "bbc.com":"बीबीसी", "bbc.co.uk":"बीबीसी", "dw.com":"डीडब्ल्यू", "scroll.in":"स्क्रॉल",
+    "thewire.in":"द वायर", "thewirehindi.com":"द वायर हिंदी", "theprint.in":"द प्रिंट", "newslaundry.com":"न्यूज़लॉन्ड्री",
+    "article-14.com":"आर्टिकल 14", "downtoearth.org.in":"डाउन टू अर्थ", "thequint.com":"द क्विंट", "livelaw.in":"लाइव लॉ",
+    "barandbench.com":"बार एंड बेंच", "outlookindia.com":"आउटलुक", "indiatoday.in":"इंडिया टुडे", "aajtak.in":"आज तक",
+    "amarujala.com":"अमर उजाला", "jagran.com":"दैनिक जागरण", "bhaskar.com":"दैनिक भास्कर", "patrika.com":"पत्रिका",
+    "prabhatkhabar.com":"प्रभात खबर", "deccanherald.com":"डेक्कन हेराल्ड", "telegraphindia.com":"द टेलीग्राफ", "tribuneindia.com":"द ट्रिब्यून",
+    "thenewsminute.com":"द न्यूज़ मिनट", "feminisminindia.com":"फेमिनिज़्म इन इंडिया", "behanbox.com":"बहनबॉक्स", "themooknayak.com":"द मूकनायक",
+    "forwardpress.in":"फॉरवर्ड प्रेस", "indiaspend.com":"इंडियास्पेंड", "epw.in":"ईपीडब्ल्यू", "newsclick.in":"न्यूज़क्लिक",
+    "navjivanindia.com":"नवजीवन", "satyahindi.com":"सत्य हिन्दी", "thelallantop.com":"द लल्लनटॉप", "news18.com":"न्यूज़18",
+    "abplive.com":"एबीपी लाइव", "business-standard.com":"बिज़नेस स्टैंडर्ड", "reuters.com":"रॉयटर्स", "apnews.com":"एपी",
+    "aljazeera.com":"अल जज़ीरा", "ptinews.com":"पीटीआई", "pib.gov.in":"पीआईबी (भारत सरकार)", "youtube.com":"यूट्यूब",
+    "sabrangindia.in":"सबरंग इंडिया", "roundtableindia.co.in":"राउंड टेबल इंडिया", "dalitdastak.com":"दलित दस्तक", "janchowk.com":"जनचौक",
+    "maktoobmedia.com":"मकतूब मीडिया", "caravanmagazine.in":"द कारवाँ", "freepressjournal.in":"फ्री प्रेस जर्नल"
+  }
 }
 </script>
 
@@ -177,7 +326,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
  <div class="wrap">
   <div class="brand">
    <h1>न्याय <span>दर्पण</span></h1>
-   <p>दलित, आदिवासी, ओबीसी, अल्पसंख्यक, ट्रांसजेंडर, महिलाएँ, जाति जनगणना और आरक्षण — भारत के विश्वसनीय मीडिया से लगातार अपडेट होती ख़बरें</p>
+   <p>दलित, आदिवासी, ओबीसी, अल्पसंख्यक, ट्रांसजेंडर, महिलाएँ, जाति जनगणना, आरक्षण और बहुजन नायकों के विचार — भारत के विश्वसनीय मीडिया से लगातार अपडेट होती ख़बरें</p>
   </div>
   <div class="mtools">
    <div class="live" role="status" aria-live="polite"><span class="dot wait" id="dot"></span><span id="liveTxt">ख़बरें लाई जा रही हैं…</span></div>
@@ -191,7 +340,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <div class="ticker" aria-label="ताज़ा सुर्ख़ियाँ"><div class="wrap"><span class="tk-label">ताज़ा</span><div class="tk-track"><div class="tk-run" id="tkRun"></div></div></div></div>
 
 <style>
-@media(max-width:700px){.ctl{position:static!important}html{scroll-padding-top:10px}}
+@media(max-width:1000px),(max-height:760px){.ctl{position:static!important}aside{top:14px!important}html{scroll-padding-top:10px}}
 .ctl{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .ctl .wrap{display:flex;flex-direction:column;gap:10px;padding-block:12px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -203,7 +352,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .search input{border:0;background:none;outline:0;flex:1;font-size:16px;min-height:42px}
 .search kbd{font:12px/1 Mukta;border:1px solid var(--line);border-radius:5px;padding:3px 6px;color:var(--muted)}
 select.sel{min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:0 10px;font-size:15px;max-width:220px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+@media(min-width:1000px){.chips{flex-wrap:wrap;overflow:visible}.chip{min-height:34px;padding:0 11px}}
 .chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;white-space:nowrap;font-weight:500}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .chip small{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -218,7 +368,7 @@ select.sel{min-height:44px;border:1px solid var(--line);background:var(--paper);
    <div class="seg" id="winSeg">
     <button data-w="1">पिछला 1 घंटा</button><button data-w="6">6 घंटे</button><button data-w="12">12 घंटे</button><button data-w="24">24 घंटे</button><button data-w="72">3 दिन</button><button data-w="168">7 दिन</button>
    </div>
-   <label class="search"><svg class="i"><use href="#i-search"/></svg><span class="sr">खोजें</span><input id="q" type="search" placeholder="शीर्षक या स्रोत में खोजें… (जैसे: हाथरस, Ambedkar)" autocomplete="off"><kbd>/</kbd></label>
+   <label class="search"><svg class="i"><use href="#i-search"/></svg><span class="sr">खोजें</span><input id="q" type="search" placeholder="खोजें… जैसे: Periyar, &quot;जाति जनगणना&quot;, बसपा -अखिलेश" title="सभी शब्द मिलने चाहिए · &quot;पूरा वाक्यांश&quot; · -शब्द = हटाएँ · | = या · हिंदी/अंग्रेज़ी दोनों में खोज" autocomplete="off"><kbd>/</kbd></label>
   </div>
   <div class="row">
    <div class="chips" id="topicChips" role="group" aria-label="विषय"></div>
@@ -280,6 +430,49 @@ select.sel{min-height:44px;border:1px solid var(--line);background:var(--paper);
  <div class="tip" id="tip"></div>
 
 <style>
+.trk{margin-top:12px}.trk-h{padding-bottom:10px}.trk-h .sub{margin:0}
+#timeline{display:flex;flex-direction:column}#timeline .fig{flex:1 1 230px;min-height:230px}
+.trk-h{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;justify-content:space-between}
+.trk-g{display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:8px 14px;padding:10px 0;border-top:1px solid var(--line)}
+.trk-g>b{font-weight:600;font-size:14.5px;padding-top:5px}
+.kws{display:flex;flex-wrap:wrap;gap:6px}
+.kw{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-size:14.5px}
+.kw small{color:var(--muted);font-variant-numeric:tabular-nums}
+.kw.z{background:none;color:var(--muted)}
+.kw:hover{border-color:var(--blue2)}
+.kw[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.kw[aria-pressed=true] small{color:#dbe3fb}
+.kwx{border:0;background:none;cursor:pointer;color:var(--muted);min-width:30px;min-height:34px;margin-left:-6px;border-radius:8px}.kwx:hover{color:var(--bad)}
+.addkw{display:flex;gap:6px}.addkw input{min-height:38px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;width:210px;max-width:52vw;font-size:16px}
+.addkw .btn{min-height:38px;padding:0 13px}
+@media(max-width:700px){.trk-g{grid-template-columns:minmax(0,1fr);gap:6px}.kws{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.kw{flex:none;min-height:40px}.kws .sub{min-width:100%}}
+.delta{font-size:13.5px;margin-left:6px;white-space:nowrap}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;font-size:15px;color:var(--muted)}
+.fbar .grow{flex:1}.fbar b{color:var(--ink)}
+.fx{display:inline-flex;align-items:center;gap:6px;min-height:32px;border-radius:999px;border:1px solid var(--line);background:var(--paper);padding:0 11px;cursor:pointer;font-size:14px;color:var(--ink)}
+.fx:hover{border-color:var(--bad)}.fx::after{content:"×";font-size:17px;line-height:1;color:var(--muted)}
+.fbar label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.fbar input{width:17px;height:17px;accent-color:#2448b8}
+.big{margin-bottom:20px}.big ol{list-style:none;margin:0;padding:0}
+.big li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.big .n{font:600 24px/1.1 Mukta;color:var(--blue2);text-align:center;font-variant-numeric:tabular-nums}.big .n small{display:block;font:500 12px Mukta;color:var(--muted)}
+.big h3{font-family:Mukta,sans-serif;font-weight:600;font-size:16.5px;line-height:1.4}.big h3 a{text-decoration:none}.big h3 a:hover{text-decoration:underline}
+.big details{font-size:13.5px;color:var(--muted)}.big summary{cursor:pointer}.big details a{display:block;padding:3px 0;color:var(--ink)}
+.multi{font-size:12px;border:1px solid var(--line);border-radius:5px;padding:0 6px;color:var(--ink)}
+mark{background:#f0b42966;color:inherit;border-radius:3px;padding:0 1px}
+.rd h3 a,li.rd>a{color:var(--muted);font-weight:500}
+.card,.li,.bcol{content-visibility:auto}.card{contain-intrinsic-size:auto 220px}.li{contain-intrinsic-size:auto 84px}.bcol{contain-intrinsic-size:auto 480px}
+.days{list-style:none;margin:0;padding:0}.days li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.days time{font-weight:600}.days small{display:block;color:var(--muted);font-size:13px}.days .now{color:var(--blue2)}
+.days button{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit}.days button:hover{text-decoration:underline}
+.up{position:fixed;right:16px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0/.3);opacity:0;visibility:hidden;transition:opacity .2s}.up.on{opacity:1;visibility:visible}
+</style>
+ <section class="panel trk" id="trk" aria-label="बहुजन कीवर्ड">
+  <div class="trk-h"><div><h2>बहुजन नायक, आंदोलन व विचार</h2><p class="sub">पिछले 7 दिन की गिनती। नाम दबाएँ — हिंदी और अंग्रेज़ी दोनों की ख़बरें नीचे दिखेंगी; एक से ज़्यादा भी चुन सकते हैं।</p></div>
+   <form class="addkw" id="addKw"><label class="sr" for="kwIn">अपना कीवर्ड</label><input id="kwIn" maxlength="40" placeholder="अपना कीवर्ड जोड़ें" autocomplete="off"><button class="btn pri">जोड़ें</button></form></div>
+  <div id="trkBody"></div>
+ </section>
+
+<style>
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;margin:18px 0 40px;align-items:start}
 @media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}}
 .grp{margin-bottom:26px}
@@ -335,10 +528,14 @@ select.sel{min-height:44px;border:1px solid var(--line);background:var(--paper);
 @keyframes sh{to{background-position:-200% 0}}
 </style>
  <div class="layout">
-  <section id="feed" aria-label="ख़बरें" aria-live="polite"><div class="cards"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>
+  <div>
+  <div class="fbar" id="fbar"></div>
+  <section class="panel big" id="big" hidden aria-label="बड़ी ख़बरें"></section>
+  <section id="feed" aria-label="ख़बरें"><div class="cards"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></section>
+  </div>
 
 <style>
-aside{display:flex;flex-direction:column;gap:14px;position:sticky;top:180px}
+aside{display:flex;flex-direction:column;gap:14px}
 @media(max-width:1000px){aside{position:static}}
 .words{display:flex;flex-wrap:wrap;gap:6px}
 .word{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:3px 9px;cursor:pointer;font-size:calc(13px + var(--w)*6px)}
@@ -356,10 +553,11 @@ aside{display:flex;flex-direction:column;gap:14px;position:sticky;top:180px}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
 </style>
   <aside aria-label="विश्लेषण">
+   <div class="panel"><h2>इतिहास में यह दिन</h2><p class="sub">आज और आने वाली बहुजन तिथियाँ</p><ul class="days" id="days"></ul></div>
    <div class="panel"><h2>चर्चित शब्द</h2><p class="sub">चुनी हुई ख़बरों के शीर्षकों से — क्लिक करके खोजें</p><div class="words" id="words"></div></div>
    <div class="panel"><h2>सबसे सक्रिय स्रोत</h2><p class="sub">क्लिक करके केवल उस स्रोत की ख़बरें देखें</p><ul class="srcs" id="srcList"></ul></div>
    <div class="panel"><h2>उपकरण</h2><p class="sub">इस दृश्य को साझा करें या डाउनलोड करें</p>
-    <div class="tools"><button class="btn" id="bLink"><svg class="i"><use href="#i-link"/></svg>दृश्य का लिंक</button><button class="btn" id="bCsv"><svg class="i"><use href="#i-down"/></svg>CSV डाउनलोड</button><button class="btn" id="bReset">फ़िल्टर हटाएँ</button></div></div>
+    <div class="tools"><button class="btn" id="bLink"><svg class="i"><use href="#i-link"/></svg>दृश्य का लिंक</button><button class="btn" id="bDigest"><svg class="i"><use href="#i-copy"/></svg>शीर्ष 10 कॉपी</button><button class="btn" id="bShare"><svg class="i"><use href="#i-share"/></svg>व्हाट्सऐप सारांश</button><button class="btn" id="bCsv"><svg class="i"><use href="#i-down"/></svg>CSV डाउनलोड</button><button class="btn" id="bReset">फ़िल्टर हटाएँ</button></div></div>
    <div class="panel health" id="health"><h2>डेटा की स्थिति</h2><p class="sub" id="hSub">—</p><div id="hBody"></div></div>
   </aside>
  </div>
@@ -369,13 +567,14 @@ aside{display:flex;flex-direction:column;gap:14px;position:sticky;top:180px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:22px 0 40px}
 footer p{margin:0 0 6px;max-width:90ch}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--blue);color:#fff;padding:10px 12px 10px 18px;border-radius:12px;box-shadow:0 12px 30px rgb(0 0 0/.3);display:flex;gap:12px;align-items:center;z-index:60;transition:transform .25s;max-width:calc(100vw - 24px)}
-.toast.on{transform:translate(-50%,0)}
+.toast:not(.on){visibility:hidden}.toast.on{transform:translate(-50%,0)}
 .toast button{border:0;background:var(--acc);color:#1a1300;font-weight:700;border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer}
 </style>
 <footer><div class="wrap">
- <p><b>न्याय दर्पण</b> केवल शीर्षक, स्रोत और मूल लेख का लिंक दिखाता है; पूरी ख़बर पढ़ने के लिए शीर्षक पर क्लिक करें — आप सीधे प्रकाशक की वेबसाइट पर जाएँगे। ख़बरें Google News खोज और प्रकाशकों के अपने RSS फ़ीड से स्वचालित रूप से ली जाती हैं, और केवल सूचीबद्ध विश्वसनीय मीडिया संस्थानों की ख़बरें दिखाई जाती हैं।</p>
- <p>विषय-वर्गीकरण कीवर्ड पर आधारित है, इसलिए कभी-कभी कोई ख़बर गलत विषय में दिख सकती है। कुंजी: <kbd>/</kbd> खोज, <kbd>R</kbd> ताज़ा करें।</p>
+ <p><b>न्याय दर्पण</b> केवल शीर्षक, स्रोत और मूल लेख का लिंक दिखाता है; पूरी ख़बर पढ़ने के लिए शीर्षक पर क्लिक करें — आप सीधे प्रकाशक की वेबसाइट पर जाएँगे। ख़बरें Google News व Bing News खोज और प्रकाशकों के अपने RSS फ़ीड से स्वचालित रूप से ली जाती हैं, और केवल सूचीबद्ध विश्वसनीय मीडिया संस्थानों की ख़बरें दिखाई जाती हैं।</p>
+ <p>विषय शीर्षक के शब्दों से तय होते हैं (विषय-टैग पर माउस रखकर मिला हुआ शब्द देखें), इसलिए कभी-कभी कोई ख़बर गलत विषय में दिख सकती है या छूट सकती है। कुंजी: <kbd>/</kbd> खोज, <kbd>R</kbd> ताज़ा करें।</p>
 </div></footer>
+<button class="up" id="up" aria-label="ऊपर जाएँ">↑</button>
 <div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="toastBtn">देखें</button></div>
 
 <script>
@@ -389,13 +588,44 @@ const nf = new Intl.NumberFormat('hi-IN');
 const TOPICS = CFG.topics, TMAP = Object.fromEntries(TOPICS.map(t => [t.id, t]));
 const HOUR = 3600e3;
 
-/* ---------- वर्गीकरण (fetch_news.py जैसा ही तर्क) ---------- */
-const reEsc = s => s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
-const MATCH = TOPICS.map(t => {
-  const parts = t.en.map(w => w.endsWith('*') ? '(?<![a-z])' + reEsc(w.slice(0,-1)) : '(?<![a-z])' + reEsc(w) + '(?![a-z])');
-  return {id: t.id, re: parts.length ? new RegExp(parts.join('|'), 'i') : null, hi: t.hi};
-});
-const classify = text => { const low = text.toLowerCase(); return MATCH.filter(m => (m.re && m.re.test(low)) || m.hi.some(h => text.includes(h))).map(m => m.id); };
+/* ---------- वर्गीकरण (fetch_news.py में हूबहू यही तर्क है; बदलें तो दोनों जगह बदलें) ---------- */
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\\/\-]/g, '\\$&');
+const DEV = '\\u0900-\\u0963\\u0966-\\u097f', EDGE = 'a-z0-9' + DEV, SEP = '[\\s\\-\\u2010-\\u2015/]+', isDev = w => /[\u0900-\u0963\u0966-\u097f]/.test(w);
+const norm = s => (s || '').normalize('NFD').toLowerCase().replace(/[\u093c\u0300-\u036f\u200b-\u200f\ufeff]/g, '').replace(/\u0901/g, '\u0902').replace(/[\u2018\u2019]/g, "'").replace(/\u00a0/g, ' ');
+function pattern(w) {
+  w = norm(w).trim(); const star = w.endsWith('*'); if (star) w = w.slice(0, -1);
+  let tail = '';
+  if (isDev(w) && !star) {
+    if (w.endsWith('ी')) { w = w.slice(0, -1); tail = '(?:ी|ि(?:यों|यां|यो))'; }
+    else if (w.endsWith('ा')) { w = w.slice(0, -1); tail = '(?:ा(?:ओं|एं)?|े|ों)'; }
+    else tail = '(?:ों|ो|ओं|एं|ें|यों|यां)?';
+  }
+  return `(?<![${EDGE}])` + w.split(/[\s\-\/]+/).map(reEsc).join(SEP) + tail + (star ? '' : `(?![${EDGE}])`);
+}
+const wordsRe = (ws, f) => ws.length ? new RegExp(ws.map(pattern).join('|'), f || '') : null;
+const MASK = wordsRe([...(CFG.mask || [])].sort((a, b) => b.length - a.length), 'g');
+const TRK = (CFG.trackers || []).map(t => ({...t, re: wordsRe([...t.hi, ...t.en])})), KMAP = Object.fromEntries(TRK.map(t => [t.id, t]));
+const MATCH = TOPICS.filter(t => !t.trackers).map(t => ({id: t.id, re: wordsRe([...t.hi, ...t.en])}));
+const TT = (TOPICS.find(t => t.trackers) || {}).id;
+const prep = s => { const t = norm(s); return MASK ? t.replace(MASK, ' | ') : t; };
+function classify(text) {
+  const t = prep(text), k = TRK.filter(x => x.re.test(t)).map(x => x.id), hit = new Set(MATCH.filter(m => m.re && m.re.test(t)).map(m => m.id));
+  if (k.length && TT) hit.add(TT);
+  return {topics: TOPICS.filter(x => hit.has(x.id)).map(x => x.id), k};
+}
+/* पुराने डेटा/कैश को भी मौजूदा नियमों से जाँचता है; विषय का शब्द न हो तो ख़बर छोड़ देता है */
+function prepare(it) {
+  if (it._n) return it;
+  if (it.via !== 'desc') { const c = classify(it.title); it.topics = c.topics; it.k = c.k; }
+  it.k = it.k || []; it.topics = (it.topics || []).filter(x => TMAP[x]);
+  Object.defineProperty(it, '_n', {value: norm(it.title + ' ' + it.src), enumerable: false});
+  return it;
+}
+function whyTopic(it, id) {
+  if (it.via === 'desc') return 'लेख के सार से मिला';
+  const t = prep(it.title), res = id === TT ? TRK.filter(x => it.k.includes(x.id)).map(x => x.re) : MATCH.filter(m => m.id === id).map(m => m.re);
+  return 'मिला शब्द: ' + res.map(r => (t.match(r) || [''])[0]).filter(Boolean).join(', ');
+}
 const normTitle = t => t.toLowerCase().replace(/[^a-z0-9ऀ-ॿ]+/g, ' ').trim().slice(0, 90);
 const fnv = (s, seed) => { let h = seed >>> 0; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, '0'); };
 const idOf = t => { const n = normTitle(t); return fnv(n, 0x811c9dc5) + fnv(n, 0x811c9dc5 ^ 0x5bd1e995); };
@@ -406,25 +636,32 @@ const isDeva = s => (s.match(/[ऀ-ॿ]/g) || []).length > s.replace(/\s/g, '').
 
 /* ---------- स्थिति ---------- */
 const hashP = new URLSearchParams(location.hash.slice(1));
+const shared = [...hashP.keys()].length > 0, pref = (h, k, d) => hashP.get(h) || (shared ? d : LS.get(k, d));
 const S = {
-  items: new Map(), win: +(hashP.get('w') || LS.get('win', 24)), topics: new Set((hashP.get('t') || LS.get('topics', '')).split(',').filter(x => TMAP[x])),
-  lang: hashP.get('l') || LS.get('lang', 'all'), src: hashP.get('s') || 'all', q: hashP.get('q') || '', view: hashP.get('v') || LS.get('view', 'cards'),
-  savedOnly: false, shown: 60, boardMore: new Set(), jsonAt: 0, liveAt: 0, nextAt: 0, status: null, loading: false, fresh: new Set(), liveOk: null
+  items: new Map(), win: +pref('w', 'win', 24), topics: new Set(pref('t', 'topics', '').split(',').filter(x => TMAP[x])), kws: new Set((hashP.get('k') || '').split(',').filter(x => KMAP[x])), mine: new Set(),
+  lang: pref('l', 'lang', 'all'), src: hashP.get('s') || 'all', q: hashP.get('q') || '', view: pref('v', 'view', 'cards'),
+  savedOnly: false, hideRead: LS.get('hideRead', false), shown: 60, boardMore: new Set(), jsonAt: 0, liveAt: 0, nextAt: 0, status: null, loading: false, fresh: new Set(), liveOk: null, liveWait: 0
 };
 if (![1,6,12,24,72,168].includes(S.win)) S.win = 24;
+if (!['all','hi','en'].includes(S.lang)) S.lang = 'all';
+if (!['cards','list','board'].includes(S.view)) S.view = 'cards';
+const READ = new Set(LS.get('read', []));
+let MINE = LS.get('mykw', []).filter(x => typeof x === 'string' && x.trim());
 const SAVED = new Map(Object.entries(LS.get('saved', {})));
+for (const it of SAVED.values()) { const old = it.topics; prepare(it); if (!it.topics.length) it.topics = (old || []).filter(x => TMAP[x]); }
 const prevVisit = LS.get('visit', Date.now()); LS.set('visit', Date.now());
 
 function addItems(list, mark) {
   let n = 0;
   for (const it of list) {
     if (!it || !it.title || !it.url) continue;
+    prepare(it); if (!it.topics.length) continue;
     const old = S.items.get(it.id);
     if (!old) { S.items.set(it.id, it); n++; if (mark) S.fresh.add(it.id); }
     else {
-      old.topics = [...new Set([...old.topics, ...it.topics])];
+      old.topics = [...new Set([...old.topics, ...it.topics])]; old.k = [...new Set([...old.k, ...it.k])];
       if (!old.img && it.img) old.img = it.img;
-      if (old.url.includes('news.google.') && !it.url.includes('news.google.')) old.url = it.url;
+      if (old.url.includes('news.google.') && !it.url.includes('news.google.')) { old.url = it.url; old.src = it.src; old.dom = it.dom; }
     }
   }
   const cut = Date.now() / 1000 - 8 * 86400;
@@ -449,14 +686,14 @@ const PROXIES = [u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent
 let pIdx = LS.get('proxy', 0) % PROXIES.length;
 async function viaProxy(url) {
   for (let k = 0; k < PROXIES.length; k++) {
-    const i = (pIdx + k) % PROXIES.length, ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
+    const i = (pIdx + k) % PROXIES.length, ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 7000);
     try { const r = await fetch(PROXIES[i](url), {signal: ctl.signal}); if (!r.ok) throw 0; const t = await r.text(); if (!/<(rss|feed|rdf)/i.test(t)) throw 0; pIdx = i; LS.set('proxy', i); return t; }
     catch (e) {} finally { clearTimeout(tm); }
   }
   throw new Error('proxy');
 }
-function gnUrl(q, lang) { const hi = lang === 'hi'; return 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:1d') + '&hl=' + (hi ? 'hi' : 'en-IN') + '&gl=IN&ceid=IN:' + (hi ? 'hi' : 'en'); }
-function parseGn(xml, topicId) {
+function gnUrl(q, lang, when) { const hi = lang === 'hi'; return 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:' + (when || '1d')) + '&hl=' + (hi ? 'hi' : 'en-IN') + '&gl=IN&ceid=IN:' + (hi ? 'hi' : 'en'); }
+function parseGn(xml) {
   const doc = new DOMParser().parseFromString(xml, 'text/xml'), out = [];
   for (const el of doc.querySelectorAll('item')) {
     const srcEl = el.querySelector('source'), srcName = srcEl ? srcEl.textContent.trim() : '';
@@ -466,32 +703,34 @@ function parseGn(xml, topicId) {
     if (srcName && title.endsWith(' - ' + srcName)) title = title.slice(0, -(srcName.length + 3));
     title = title.trim(); if (!title) continue;
     const ts = Math.floor((Date.parse((el.querySelector('pubDate') || {}).textContent || '') || Date.now()) / 1000);
-    const topics = [...new Set([topicId, ...classify(title)])];
-    out.push({id: idOf(title), title, url: (el.querySelector('link') || {}).textContent.trim(), src: CFG.sources[dom], dom, lang: isDeva(title) ? 'hi' : 'en', ts: Math.min(ts, Date.now() / 1000 | 0), topics, img: '', type: 'article'});
+    out.push({id: idOf(title), title, url: (el.querySelector('link') || {}).textContent.trim(), src: CFG.sources[dom], dom, lang: isDeva(title) ? 'hi' : 'en', ts: Math.min(ts, Date.now() / 1000 | 0), topics: [], img: '', type: 'article'});
   }
   return out;
 }
+let liveTurn = 0;
+/* बैकग्राउंड में, कुछ ही खोजें; पहली कोशिश विफल हो तो 30 मिनट रुकता है — डैशबोर्ड कभी अटकता नहीं */
 async function loadLive() {
-  const jobs = []; for (const t of TOPICS) { jobs.push([t.q_hi, 'hi', t.id]); jobs.push([t.q_en, 'en', t.id]); }
-  let ok = 0, n = 0, i = 0;
-  const worker = async () => { while (i < jobs.length) { const [q, l, id] = jobs[i++]; try { const x = await viaProxy(gnUrl(q, l)); n += addItems(parseGn(x, id), S.items.size > 0); ok++; } catch (e) {} } };
-  await Promise.all([worker(), worker(), worker(), worker()]);
-  S.liveOk = ok; if (ok) S.liveAt = Date.now();
-  return ok ? n : -1;
+  const all = []; for (const l of ['hi', 'en']) for (const t of TOPICS) for (const q of [].concat(t['q_' + l])) all.push([q, l, t.when]);
+  const jobs = Array.from({length: Math.min(6, all.length)}, () => all[liveTurn++ % all.length]);
+  let ok = 0;
+  const run = async ([q, l, w]) => { try { addItems(parseGn(await viaProxy(gnUrl(q, l, w))), S.items.size > 0); ok++; } catch (e) {} };
+  await run(jobs[0]); if (ok) await Promise.all(jobs.slice(1).map(run));
+  S.liveOk = ok; if (ok) S.liveAt = Date.now(); else S.liveWait = Date.now() + 30 * 60e3;
 }
 async function refresh(manual) {
   if (S.loading) return; S.loading = true;
   const b = $('#bRefresh'); b.classList.add('spin'); setLive('wait', 'अपडेट हो रहा है…');
-  const before = S.items.size;
-  const j = await loadJson(); render();
-  const useLive = LS.get('live', true) && (j < 0 || Date.now() - S.jsonAt > 20 * 60e3 || manual);
-  if (useLive) { await loadLive(); }
-  S.loading = false; b.classList.remove('spin');
-  S.nextAt = Date.now() + CFG.refreshMinutes * 60e3;
-  const added = S.items.size - before;
-  saveCache(); render(); renderHealth();
-  if (!S.jsonAt && !S.liveAt && !S.items.size) setLive('err', 'स्रोतों से जुड़ नहीं पाए'); else tickLive();
-  if (added > 0 && before > 0) { toast(nf.format(added) + ' नई ख़बरें आईं'); notify(added); }
+  const before = S.items.size, j = await loadJson();
+  const done = () => { const added = S.items.size - before; saveCache(); if (added || manual || !before) render(); renderHealth(); tickLive(); return added; };
+  S.loading = false; b.classList.remove('spin'); S.nextAt = Date.now() + CFG.refreshMinutes * 60e3;
+  let added = done();
+  if ((j < 0 || Date.now() - S.jsonAt > 45 * 60e3) && Date.now() > S.liveWait && !S.liveBusy) {
+    S.liveBusy = true; if (!S.items.size) { S.loading = true; renderFeed(); }
+    await loadLive(); S.liveBusy = false; S.loading = false; added = done(); if (!S.items.size) render();
+  }
+  if (!S.jsonAt && !S.liveAt) setLive('err', S.items.size ? 'ऑफ़लाइन — सहेजी हुई ख़बरें' : 'स्रोतों से जुड़ नहीं पाए');
+  if (added > 0 && before > 0) { toast(nf.format(added) + ' नई ख़बरें आईं', true); notify(added); }
+  else if (manual) toast(j < 0 ? 'अभी सर्वर से नई ख़बरें नहीं मिलीं' : 'सब अपडेट है — कोई नई ख़बर नहीं');
 }
 function saveCache() { const arr = [...S.items.values()].sort((a, b) => b.ts - a.ts).slice(0, 1200); LS.set('cache', {at: Math.max(S.jsonAt, S.liveAt), items: arr}); }
 
@@ -507,21 +746,61 @@ function ago(ms) {
 const BUCKETS = [[0, 1, 'पिछले 1 घंटे में'], [1, 6, '1 से 6 घंटे पहले'], [6, 12, '6 से 12 घंटे पहले'], [12, 24, '12 से 24 घंटे पहले'], [24, 72, '1 से 3 दिन पहले'], [72, 1e9, '3 दिन से पुरानी']];
 
 /* ---------- फ़िल्टर ---------- */
-function qRe() { if (!S.q.trim()) return null; return new RegExp(S.q.trim().split(/\s+/).map(reEsc).join('|'), 'i'); }
-function base(ignore) {
-  const from = Date.now() / 1000 - S.win * 3600, re = qRe();
+const SYN = new Map(); // खोज के पर्याय: हिंदी ↔ अंग्रेज़ी
+for (const g of [...TRK.map(t => [...t.hi, ...t.en]), ...(CFG.synonyms || [])]) { const ws = g.filter(w => !w.endsWith('*')), re = wordsRe(ws); for (const w of ws) if (!SYN.has(norm(w))) SYN.set(norm(w), re); }
+let QC = {q: null};
+function query() {
+  if (QC.q === S.q) return QC;
+  const term = raw => { const neg = raw[0] === '-' && raw.length > 1, w = norm(raw.replace(/^-/, '').replace(/["“”]/g, '')).trim(); return {neg, w, syn: SYN.get(w)}; };
+  const alts = S.q.split('|').map(p => { const whole = norm(p).trim(); if (SYN.has(whole)) return [{neg: false, w: whole, syn: SYN.get(whole)}]; return (p.match(/-?["“][^"“”]+["”]?|\S+/g) || []).map(term).filter(t => t.w); }).filter(a => a.length);
+  return QC = {q: S.q, alts};
+}
+const termHit = (t, it) => it._n.includes(t.w) || !!(t.syn && t.syn.test(it._n));
+const qHit = it => { const a = query().alts; return !a.length || a.some(ts => ts.every(t => termHit(t, it) !== t.neg)); };
+const mineRe = new Map(), mineHit = (w, it) => { let r = mineRe.get(w); if (!r) mineRe.set(w, r = SYN.get(norm(w).trim()) || new RegExp(pattern(w))); return r.test(it._n); };
+const kwHit = it => it.k.some(x => S.kws.has(x)) || [...S.mine].some(w => mineHit(w, it));
+function base(ignore, shift, win) {
+  const now = Date.now() / 1000, span = (win || S.win) * 3600, to = now - (shift || 0) * span, from = to - span;
   const pool = S.savedOnly ? [...SAVED.values()] : [...S.items.values()];
-  return pool.filter(it => (S.savedOnly || it.ts >= from)
+  return pool.filter(it => (S.savedOnly || (it.ts >= from && (!shift || it.ts < to)))
     && (ignore === 'topic' || !S.topics.size || it.topics.some(x => S.topics.has(x)))
+    && (ignore === 'kw' || !(S.kws.size + S.mine.size) || kwHit(it))
     && (ignore === 'lang' || S.lang === 'all' || it.lang === S.lang)
     && (ignore === 'src' || S.src === 'all' || it.src === S.src)
-    && (!re || re.test(it.title + ' ' + it.src))).sort((a, b) => b.ts - a.ts);
+    && qHit(it)).sort((a, b) => b.ts - a.ts);
+}
+
+/* ---------- एक ही ख़बर कई स्रोतों में: शीर्षकों की शब्द-समानता ---------- */
+let CL = {key: '', list: [], of: new Map()};
+function clusters(L) {
+  const key = L.length + ':' + (L[0] || {}).id + ':' + (L[L.length - 1] || {}).id;
+  if (CL.key === key) return CL;
+  const idx = new Map(), groups = [], of = new Map();
+  for (const it of [...L].reverse()) {
+    if (!it._w) Object.defineProperty(it, '_w', {value: [...new Set(norm(it.title).split(/[^a-z0-9\u0900-\u0963\u0966-\u097f]+/).filter(w => w.length > 2 && !STOPN.has(w)))], enumerable: false});
+    const c = new Map(); for (const w of it._w) for (const g of idx.get(w) || []) c.set(g, (c.get(g) || 0) + 1);
+    let best = null, bs = 0;
+    for (const [g, n] of c) { if (n < 4 || it.ts - g.seed.ts > 48 * 3600) continue; const s = n / (it._w.length + g.seed._w.length - n); if (s >= .5 && s > bs) { bs = s; best = g; } }
+    if (best) best.items.push(it);
+    else { best = {seed: it, items: [it]}; groups.push(best); for (const w of it._w) { const a = idx.get(w); a ? a.push(best) : idx.set(w, [best]); } }
+  }
+  const list = [];
+  for (const g of groups) { g.srcs = new Set(g.items.map(i => i.src)).size; if (g.srcs > 1) { g.items.reverse(); list.push(g); for (const i of g.items) of.set(i.id, g.srcs); } }
+  list.sort((a, b) => b.srcs - a.srcs || b.items[0].ts - a.items[0].ts);
+  return CL = {key, list, of};
 }
 
 /* ---------- रेंडर ---------- */
 const fav = d => 'https://www.google.com/s2/favicons?sz=32&domain=' + encodeURIComponent(d);
 const safeUrl = u => /^https?:\/\//i.test(u) ? u : '#';
-function tagsHtml(it) { return it.topics.filter(x => TMAP[x]).map(x => `<span class="tag" style="--c:${TMAP[x].color}">${esc(TMAP[x].name)}</span>`).join(''); }
+function tagsHtml(it) { return it.topics.filter(x => TMAP[x]).map(x => `<span class="tag" style="--c:${TMAP[x].color}" title="${esc(whyTopic(it, x))}">${esc(TMAP[x].name)}</span>`).join(''); }
+function hl(title) { // खोजे गए शब्द को रेखांकित करता है
+  const ws = query().alts.flat().filter(t => !t.neg).map(t => t.w).filter(w => w.length > 1); if (!ws.length) return esc(title);
+  const re = new RegExp(ws.map(w => [...w].map(c => reEsc(c === '\u0902' ? '\u0002' : c)).join('\\u093c?').replaceAll('\u0002', '[\\u0901\\u0902]')).join('|'), 'gi'), t = title.normalize('NFD').normalize('NFC');
+  let o = '', i = 0; for (const m of t.matchAll(re)) { if (!m[0]) continue; o += esc(t.slice(i, m.index)) + '<mark>' + esc(m[0]) + '</mark>'; i = m.index + m[0].length; } return o + esc(t.slice(i));
+}
+const multi = it => { const n = CL.of.get(it.id); return n ? `<span class="multi" title="यही ख़बर ${nf.format(n)} स्रोतों में">${nf.format(n)} स्रोत</span>` : ''; };
+const rd = it => READ.has(it.id) ? ' rd' : '';
 function isNew(it) { return S.fresh.has(it.id) || it.ts * 1000 > prevVisit; }
 function actsHtml(it, wide) {
   const sv = SAVED.has(it.id), share = encodeURIComponent(it.title + ' — ' + it.src + '\n' + it.url);
@@ -533,30 +812,32 @@ function actsHtml(it, wide) {
    ${wide ? '' : '<span class="grow"></span>'}<a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener" title="मूल स्रोत खोलें"><svg class="i"><use href="#i-ext"/></svg></a></div>`;
 }
 function metaHtml(it) {
-  return `<div class="meta"><img src="${fav(it.dom)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="src">${esc(it.src)}</span>·<time datetime="${new Date(it.ts * 1000).toISOString()}" title="${esc(fmtD.format(it.ts * 1000))}">${ago(it.ts * 1000)}</time>${it.lang === 'en' ? '· अंग्रेज़ी' : ''}${isNew(it) ? '<span class="new">नया</span>' : ''}</div>`;
+  return `<div class="meta"><img src="${fav(it.dom)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="src">${esc(it.src)}</span>·<time data-ts="${it.ts}" datetime="${new Date(it.ts * 1000).toISOString()}" title="${esc(fmtD.format(it.ts * 1000))}">${ago(it.ts * 1000)}</time>${it.lang === 'en' ? '· अंग्रेज़ी' : ''}${multi(it)}${isNew(it) ? '<span class="new">नया</span>' : ''}</div>`;
 }
 function cardHtml(it) {
   const img = it.img && /^https:\/\//.test(it.img) ? `<div class="thumb"><img src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${it.type === 'video' ? '<span class="play"><svg class="i"><use href="#i-play"/></svg>वीडियो</span>' : ''}</div>` : '';
-  return `<article class="card">${img}<div class="cb">${metaHtml(it)}<h3><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${esc(it.title)}</a></h3><div class="tags">${tagsHtml(it)}</div>${actsHtml(it)}</div></article>`;
+  return `<article class="card${rd(it)}" data-n="${esc(it.id)}">${img}<div class="cb">${metaHtml(it)}<h3><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${hl(it.title)}</a></h3><div class="tags">${tagsHtml(it)}</div>${actsHtml(it)}</div></article>`;
 }
 function liHtml(it) {
-  return `<article class="li"><time>${esc(fmtT.format(it.ts * 1000))}</time><div><h3><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${it.type === 'video' ? '▶ ' : ''}${esc(it.title)}</a></h3>${metaHtml(it)}<div class="tags" style="margin-top:5px">${tagsHtml(it)}</div></div>${actsHtml(it, true)}</article>`;
+  return `<article class="li${rd(it)}" data-n="${esc(it.id)}"><time>${esc(fmtT.format(it.ts * 1000))}</time><div><h3><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${it.type === 'video' ? '▶ ' : ''}${hl(it.title)}</a></h3>${metaHtml(it)}<div class="tags" style="margin-top:5px">${tagsHtml(it)}</div></div>${actsHtml(it, true)}</article>`;
 }
 let CUR = [];
 function renderFeed() {
-  const list = CUR = base(), feed = $('#feed');
+  CUR = base(); clusters(CUR); renderBig(); renderBar();
+  const list = S.hideRead && !S.savedOnly ? CUR.filter(it => !READ.has(it.id)) : CUR, feed = $('#feed');
   if (!list.length) {
-    const none = !S.items.size;
+    const none = !S.items.size, rdAll = CUR.length > 0;
     feed.innerHTML = S.savedOnly ? `<div class="empty"><h3>अभी कुछ सहेजा नहीं गया</h3><p>किसी भी ख़बर पर तारा (सहेजें) दबाएँ — वह यहाँ हमेशा उपलब्ध रहेगी, इसी ब्राउज़र में।</p></div>`
       : none ? (S.loading ? '<div class="cards"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>' : `<div class="empty"><h3>अभी कोई ख़बर नहीं मिली</h3><p>स्रोतों से जुड़ने में समस्या हुई। इंटरनेट जाँचें और दोबारा कोशिश करें।</p><button class="btn pri" data-act="retry">फिर से कोशिश करें</button></div>`)
-      : `<div class="empty"><h3>इस फ़िल्टर में कोई ख़बर नहीं</h3><p>समय-सीमा बढ़ाएँ या कुछ फ़िल्टर हटाएँ।</p><button class="btn pri" data-act="widen">समय-सीमा 3 दिन करें</button> <button class="btn" data-act="reset">सभी फ़िल्टर हटाएँ</button></div>`;
+      : rdAll ? '<div class="empty"><h3>सब पढ़ लिया</h3><p>इस दृश्य की सारी ख़बरें आप खोल चुके हैं। देखने के लिए ऊपर “पढ़ी हुई छिपाएँ” हटाएँ।</p></div>'
+      : `<div class="empty"><h3>इस फ़िल्टर में कोई ख़बर नहीं</h3><p>समय-सीमा बढ़ाएँ या कुछ फ़िल्टर हटाएँ।</p><button class="btn pri" data-act="widen">समय-सीमा 7 दिन करें</button> <button class="btn" data-act="reset">सभी फ़िल्टर हटाएँ</button></div>`;
     return;
   }
   if (S.view === 'board' && !S.savedOnly) {
     const ids = S.topics.size ? TOPICS.filter(t => S.topics.has(t.id)) : TOPICS;
     feed.innerHTML = '<div class="board">' + ids.map(t => {
       const arr = list.filter(it => it.topics.includes(t.id)), lim = S.boardMore.has(t.id) ? 30 : 7;
-      return `<section class="bcol" style="--c:${t.color}" id="b-${t.id}"><h3>${esc(t.name)}<small>${nf.format(arr.length)} ख़बरें</small></h3><ol>${arr.slice(0, lim).map(it => `<li><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${esc(it.title)}</a><small>${esc(it.src)} · ${ago(it.ts * 1000)}${isNew(it) ? ' · <b style="color:#a86206">नया</b>' : ''}</small></li>`).join('') || '<li><small>इस समय-सीमा में कोई ख़बर नहीं</small></li>'}</ol>${arr.length > lim ? `<button class="more" data-act="bmore" data-id="${t.id}">और ${nf.format(Math.min(arr.length, 30) - lim)} देखें</button>` : ''}</section>`;
+      return `<section class="bcol" style="--c:${t.color}" id="b-${t.id}"><h3>${esc(t.name)}<small>${nf.format(arr.length)} ख़बरें</small></h3><ol>${arr.slice(0, lim).map(it => `<li class="${rd(it)}" data-n="${esc(it.id)}"><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${hl(it.title)}</a><small>${esc(it.src)} · ${ago(it.ts * 1000)}${isNew(it) ? ' · <b style="color:#a86206">नया</b>' : ''}</small></li>`).join('') || '<li><small>इस समय-सीमा में कोई ख़बर नहीं</small></li>'}</ol>${arr.length > lim ? `<button class="more" data-act="bmore" data-id="${t.id}">और ${nf.format(Math.min(arr.length, 30) - lim)} देखें</button>` : ''}</section>`;
     }).join('') + '</div>';
     return;
   }
@@ -569,6 +850,30 @@ function renderFeed() {
   }
   if (list.length > S.shown) html += `<div class="moreRow"><button class="btn pri" data-act="more">और ख़बरें दिखाएँ (${nf.format(list.length - S.shown)} बाकी)</button></div>`;
   feed.innerHTML = html;
+}
+function renderBig() {
+  const el = $('#big'), top = S.savedOnly ? [] : CL.list.slice(0, 5); el.hidden = !top.length; if (!top.length) return;
+  const open = new Set([...el.querySelectorAll('details[open]')].map(d => d.dataset.g));
+  el.innerHTML = '<h2>सबसे ज़्यादा छपी ख़बरें</h2><p class="sub">एक ही ख़बर, अलग-अलग स्रोतों में — शीर्षकों की समानता से जोड़ी गई</p><ol>' + top.map(g => { const it = g.items[0], id = g.seed.id;
+    return `<li data-n="${esc(it.id)}"><div class="n">${nf.format(g.srcs)}<small>स्रोत</small></div><div><h3><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${hl(it.title)}</a></h3><details data-g="${esc(id)}"${open.has(id) ? ' open' : ''}><summary>सभी ${nf.format(g.items.length)} शीर्षक देखें</summary>${g.items.map(x => `<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener"><b>${esc(x.src)}</b> — ${esc(x.title)}</a>`).join('')}</details></div></li>`; }).join('') + '</ol>';
+}
+function renderBar() {
+  const f = []; const add = (k, v, n) => f.push(`<button class="fx" data-fx="${k}" data-fv="${esc(v)}" title="यह फ़िल्टर हटाएँ">${esc(n)}</button>`);
+  for (const t of S.topics) add('t', t, TMAP[t].name); for (const k of S.kws) add('k', k, KMAP[k].name); for (const w of S.mine) add('m', w, w);
+  if (S.lang !== 'all') add('l', '', S.lang === 'hi' ? 'हिंदी' : 'अंग्रेज़ी'); if (S.src !== 'all') add('s', '', S.src); if (S.q.trim()) add('q', '', 'खोज: ' + S.q.trim());
+  $('#fbar').innerHTML = `<span><b>${nf.format(CUR.length)}</b> ख़बरें · ${S.savedOnly ? 'सहेजी हुई' : winName()}</span>${f.join('')}${f.length > 1 ? '<button class="btn" style="min-height:32px;padding:0 11px;font-size:14px" data-act="reset">सब हटाएँ</button>' : ''}<span class="grow"></span><label><input type="checkbox" id="hr"${S.hideRead ? ' checked' : ''}>पढ़ी हुई छिपाएँ</label>`;
+}
+function renderTrk() {
+  const pool = base('kw', 0, 168), c = {}; for (const it of pool) for (const k of it.k) c[k] = (c[k] || 0) + 1;
+  const btn = (attr, id, name, n, on) => `<button class="kw${n ? '' : ' z'}" ${attr}="${esc(id)}" aria-pressed="${on}">${esc(name)} <small>${nf.format(n)}</small></button>`;
+  const gs = [...new Set(TRK.map(t => t.g))];
+  $('#trkBody').innerHTML = gs.map(g => `<div class="trk-g"><b>${esc(g)}</b><div class="kws">${TRK.filter(t => t.g === g).sort((a, b) => (c[b.id] || 0) - (c[a.id] || 0)).map(t => btn('data-k', t.id, t.name, c[t.id] || 0, S.kws.has(t.id))).join('')}</div></div>`).join('')
+    + `<div class="trk-g"><b>मेरे कीवर्ड</b><div class="kws">${MINE.map(w => btn('data-m', w, w, pool.filter(it => mineHit(w, it)).length, S.mine.has(w)) + `<button class="kwx" data-mx="${esc(w)}" aria-label="${esc(w)} हटाएँ" title="हटाएँ">×</button>`).join('') || '<span class="sub" style="margin:5px 0 0">अभी कोई नहीं। ऊपर जोड़ें — जैसे अपने ज़िले या संगठन का नाम। ये इसी ब्राउज़र में रहते हैं और सूचनाएँ चालू हों तो इन पर अलग सूचना मिलती है।</span>'}</div></div>`;
+}
+function renderDays() {
+  const p = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Kolkata'}).format(Date.now()).split('-').map(Number), t0 = Date.UTC(p[0], p[1] - 1, p[2]), f = new Intl.DateTimeFormat('hi-IN', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+  const L = (CFG.days || []).map(([md, y, t, k]) => { const [m, d] = md.split('-').map(Number); let at = Date.UTC(p[0], m - 1, d); if (at < t0) at = Date.UTC(p[0] + 1, m - 1, d); return {at, y, t, k, n: Math.round((at - t0) / 864e5)}; }).sort((a, b) => a.at - b.at);
+  $('#days').innerHTML = L.filter((x, i) => x.n === 0 || i < 5).map(x => `<li><time class="${x.n ? '' : 'now'}">${x.n ? esc(f.format(x.at)) : 'आज'}</time><div><button data-kday="${esc(x.k)}">${esc(x.t)}</button><small>${x.y} · ${x.n === 0 ? 'आज' : x.n === 1 ? 'कल' : nf.format(x.n) + ' दिन बाद'}</small></div></li>`).join('');
 }
 function renderChips() {
   const pool = base('topic'), cnt = {}; for (const it of pool) for (const t of it.topics) cnt[t] = (cnt[t] || 0) + 1;
@@ -585,7 +890,12 @@ function renderChips() {
 const winName = () => ({1: 'पिछले 1 घंटे', 6: 'पिछले 6 घंटे', 12: 'पिछले 12 घंटे', 24: 'पिछले 24 घंटे', 72: 'पिछले 3 दिन', 168: 'पिछले 7 दिन'})[S.win];
 function renderStats() {
   const L = S.savedOnly ? base() : CUR, now = Date.now() / 1000;
-  $('#kTotal').textContent = nf.format(L.length); $('#kTotalL').textContent = (S.savedOnly ? 'सहेजी गई' : winName() + ' की') + ' ख़बरें';
+  $('#kTotal').textContent = nf.format(L.length);
+  if (!S.savedOnly && S.win <= 72) { // तुलना तभी जब पिछली पूरी अवधि का डेटा मौजूद हो
+    let min = Infinity; for (const it of S.items.values()) if (it.ts < min) min = it.ts;
+    const pv = min <= now - 2 * S.win * 3600 + 3600 ? base('', 1).length : 0;
+    if (pv >= 10) { const d = Math.round((L.length - pv) / pv * 100); $('#kTotal').innerHTML += `<span class="delta" title="इससे पहले की इतनी ही अवधि में ${nf.format(pv)} ख़बरें">${d > 0 ? '▲' : d < 0 ? '▼' : '='} ${nf.format(Math.abs(d))}%</span>`; }
+  } $('#kTotalL').textContent = (S.savedOnly ? 'सहेजी गई' : winName() + ' की') + ' ख़बरें';
   $('#kHour').textContent = nf.format(L.filter(it => now - it.ts < 3600).length);
   const srcs = {}, tc = {}; for (const it of L) { srcs[it.src] = (srcs[it.src] || 0) + 1; for (const t of it.topics) tc[t] = (tc[t] || 0) + 1; }
   $('#kSrc').textContent = nf.format(Object.keys(srcs).length);
@@ -596,45 +906,50 @@ function renderStats() {
   const ss = Object.entries(srcs).sort((a, b) => b[1] - a[1]).slice(0, 8), dom = {}; for (const it of L) dom[it.src] = it.dom;
   $('#srcList').innerHTML = ss.map(([n, c]) => `<li><button data-src="${esc(n)}"><img src="${fav(dom[n])}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(n)}<span class="n">${nf.format(c)}</span></button></li>`).join('') || '<li class="sub">—</li>';
   renderWords(L); drawChart();
-  const tk = [...S.items.values()].sort((a, b) => b.ts - a.ts).slice(0, 18);
-  $('#tkRun').innerHTML = tk.map(it => `<a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener"><b>${esc(fmtT.format(it.ts * 1000))}</b>${esc(it.title)} <span style="opacity:.7">— ${esc(it.src)}</span></a>`).join('');
-  $('#tkRun').style.setProperty('--dur', Math.max(40, tk.length * 7) + 's');
+  const tk = [...S.items.values()].sort((a, b) => b.ts - a.ts).slice(0, 18), key = tk.map(i => i.id).join();
+  if (key !== S.tk) { S.tk = key; // बदलाव हो तभी, ताकि चलती पट्टी झटका न खाए
+    $('#tkRun').innerHTML = tk.map(it => `<a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener"><b>${esc(fmtT.format(it.ts * 1000))}</b>${esc(it.title)} <span style="opacity:.7">— ${esc(it.src)}</span></a>`).join('');
+    $('#tkRun').style.setProperty('--dur', Math.max(40, tk.length * 7) + 's'); }
 }
 const STOP = new Set(('के का की है में से और को पर ने यह वह भी नहीं लिए एक कि तो हैं था थी थे कर किया गया गई गए हो होने साथ बाद तक कहा ही इस उस अब जो या लेकर बीच दिया दी रहे रही रहा करने वाले वाली वाला क्या कैसे क्यों अपने अपनी उनके उनकी उन्होंने सकता सकते जा जाता जाती बड़ा बड़ी नई नए पहले कई सभी बात हुआ हुई हुए करें करेगी करेंगे मामले मामला दो तीन जब फिर एवं तथा द्वारा बताया लोग लोगों कोई कुछ बार अब तक ' +
   'the a an of to in on for and or is are was were be by with at from as that this it its after over into new says said say amid about against than more not his her their they he she we you will has have had up out how why what who when which all but can may also been being india indian news latest live updates').split(/\s+/));
+const STOPN = new Set([...STOP].map(norm));
 function renderWords(L) {
   const c = {};
-  for (const it of L.slice(0, 600)) { const seen = new Set(); for (let w of it.title.toLowerCase().split(/[^a-z0-9ऀ-ॿ]+/)) { if (w.length < (/[a-z]/.test(w) ? 4 : 3) || STOP.has(w) || /^\d+$/.test(w) || seen.has(w)) continue; seen.add(w); c[w] = (c[w] || 0) + 1; } }
+  for (const it of L.slice(0, 600)) { const seen = new Set(); for (let w of it.title.normalize('NFC').toLowerCase().split(/[^a-z0-9\u0900-\u0963\u0966-\u097f]+/)) { if (w.length < (/[a-z]/.test(w) ? 4 : 3) || STOP.has(w) || STOPN.has(norm(w)) || /^\d+$/.test(w) || seen.has(w)) continue; seen.add(w); c[w] = (c[w] || 0) + 1; } }
   const top = Object.entries(c).filter(e => e[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 26), mx = top.length ? top[0][1] : 1;
   $('#words').innerHTML = top.map(([w, n]) => `<button class="word" style="--w:${(n / mx).toFixed(2)}" data-w="${esc(w)}" title="${nf.format(n)} शीर्षकों में">${esc(w)}</button>`).join('') || '<span class="sub">पर्याप्त ख़बरें नहीं</span>';
 }
 
 /* ---------- चार्ट ---------- */
-const chart = $('#chart'), tip = $('#tip');
+const chart = $('#chart'), tip = $('#tip'), CT = [...TOPICS, {id: '_o', name: 'अन्य विषय', color: '#8b94a7'}];
 function drawChart() {
   const W = chart.clientWidth, H = chart.clientHeight; if (!W || !H) return;
   const win = S.win, nb = win <= 1 ? 12 : win <= 24 ? win : win <= 72 ? 24 : 28, span = win * HOUR, bw = span / nb, now = Date.now(), t0 = now - span;
   const L = S.savedOnly ? [] : CUR, bins = Array.from({length: nb}, () => ({}));
   for (const it of L) { const k = Math.floor((it.ts * 1000 - t0) / bw); if (k >= 0 && k < nb) { const t = it.topics.find(x => !S.topics.size || S.topics.has(x)) || it.topics[0]; if (t) bins[k][t] = (bins[k][t] || 0) + 1; } }
+  const sum = {}; for (const b of bins) for (const t in b) sum[t] = (sum[t] || 0) + b[t];
+  const keep = new Set(Object.keys(sum).sort((a, b) => sum[b] - sum[a]).slice(0, Object.keys(sum).length > 6 ? 5 : 6));
+  for (const b of bins) for (const t of Object.keys(b)) if (!keep.has(t)) { b._o = (b._o || 0) + b[t]; delete b[t]; }
   const tot = bins.map(b => Object.values(b).reduce((a, c) => a + c, 0)), mx = Math.max(4, ...tot);
   const pl = 30, pb = 22, pt = 8, iw = W - pl - 6, ih = H - pb - pt, gw = iw / nb, bwpx = Math.max(2, gw * .72);
   let s = '';
   const step = Math.max(1, Math.ceil(mx / 4)); for (let v = 0; v <= mx; v += step) { const y = pt + ih - v / mx * ih; s += `<line x1="${pl}" x2="${W - 6}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`; }
   bins.forEach((b, i) => {
     let y = pt + ih; const x = pl + i * gw + (gw - bwpx) / 2;
-    for (const t of TOPICS) { const v = b[t.id]; if (!v) continue; const h = v / mx * ih; y -= h; s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bwpx.toFixed(1)}" height="${Math.max(1, h - 1).toFixed(1)}" rx="2" fill="${t.color}"/>`; }
+    for (const t of CT) { const v = b[t.id]; if (!v) continue; const h = v / mx * ih; y -= h; s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bwpx.toFixed(1)}" height="${Math.max(1, h - 1).toFixed(1)}" rx="2" fill="${t.color}"/>`; }
     s += `<rect data-i="${i}" x="${pl + i * gw}" y="${pt}" width="${gw}" height="${ih}" fill="transparent"/>`;
   });
   const lab = W < 520 ? 3 : 6;
   for (let j = 0; j <= lab; j++) { const tt = t0 + span * j / lab, x = pl + iw * j / lab; s += `<text x="${x}" y="${H - 5}" text-anchor="${j === 0 ? 'start' : j === lab ? 'end' : 'middle'}" font-size="11" fill="var(--muted)">${j === lab ? 'अभी' : esc(win > 24 ? fmtD.format(tt).replace(/,.*/, '') + ' ' + fmtT.format(tt) : fmtT.format(tt))}</text>`; }
   chart.innerHTML = s; chart._bins = bins; chart._t0 = t0; chart._bw = bw;
-  $('#chartSub').textContent = 'विषय-वार, ' + winName() + ' — हर पट्टी ' + (bw >= HOUR ? nf.format(bw / HOUR) + ' घंटे' : nf.format(bw / 60e3) + ' मिनट') + ' की';
-  const used = TOPICS.filter(t => bins.some(b => b[t.id]));
+  $('#chartSub').textContent = 'विषय-वार, ' + winName() + ' — हर पट्टी ' + (bw >= HOUR ? nf.format(bw / HOUR) + ' घंटे' : nf.format(bw / 60e3) + ' मिनट') + ' की; हर ख़बर एक बार, अपने पहले विषय में';
+  const used = CT.filter(t => bins.some(b => b[t.id]));
   $('#legend').innerHTML = used.map(t => `<span style="--c:${t.color}"><i></i>${esc(t.name)}</span>`).join('');
 }
 chart.addEventListener('pointermove', e => {
   const i = e.target.dataset && e.target.dataset.i; if (i == null) { tip.classList.remove('on'); return; }
-  const b = chart._bins[i], a = chart._t0 + i * chart._bw, z = a + chart._bw, rows = TOPICS.filter(t => b[t.id]).map(t => `<div><span style="color:${t.color}">■</span> ${esc(t.name)}: ${nf.format(b[t.id])}</div>`).join('');
+  const b = chart._bins[i], a = chart._t0 + i * chart._bw, z = a + chart._bw, rows = CT.filter(t => b[t.id]).map(t => `<div><span style="color:${t.color}">■</span> ${esc(t.name)}: ${nf.format(b[t.id])}</div>`).join('');
   tip.innerHTML = `<b>${esc(fmtT.format(a))} – ${esc(fmtT.format(z))}</b>${rows || '<div>कोई ख़बर नहीं</div>'}`;
   tip.classList.add('on'); const x = Math.min(e.clientX + 14, innerWidth - 250); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px';
 });
@@ -649,8 +964,8 @@ function renderHealth() {
   if (S.liveOk === 0) parts.push('ब्राउज़र लाइव खोज अभी उपलब्ध नहीं');
   $('#hSub').textContent = (parts.join(' · ') || 'अभी जानकारी नहीं') + ' · कुल ' + nf.format(S.items.size) + ' ख़बरें संग्रहित';
   if (!st || !st.sources) { $('#hBody').innerHTML = ''; return; }
-  const ok = st.sources.filter(s => s.ok).length;
-  $('#hBody').innerHTML = `<details><summary>${nf.format(ok)} / ${nf.format(st.sources.length)} फ़ीड सक्रिय</summary><ul>${st.sources.map(s => `<li><span>${esc(s.name)}</span><span class="${s.ok ? 'ok' : 'bad'}">${s.ok ? '✓ ' + nf.format(s.count) : '✗ ' + esc(s.error || 'त्रुटि')}</span></li>`).join('')}</ul></details>`;
+  const run = st.sources.filter(s => !s.wait), ok = run.filter(s => s.ok).length, wt = st.sources.length - run.length;
+  $('#hBody').innerHTML = `<details><summary>पिछली बार ${nf.format(ok)} / ${nf.format(run.length)} स्रोत सफल${wt ? ' · ' + nf.format(wt) + ' खोजें कतार में' : ''}</summary><ul>${st.sources.map(s => `<li><span>${esc(s.name)}</span><span class="${s.wait ? '' : s.ok ? 'ok' : 'bad'}">${s.wait ? (s.last ? ago(s.last * 1000) : 'कतार में') : s.ok ? '✓ ' + nf.format(s.count) + (s.via ? ' · ' + esc(s.via) : '') : '✗ ' + esc(s.error || 'त्रुटि')}</span></li>`).join('')}</ul></details>`;
 }
 function setLive(cls, txt) { $('#dot').className = 'dot ' + cls; $('#liveTxt').textContent = txt; }
 function tickLive() {
@@ -660,20 +975,24 @@ function tickLive() {
   setLive(Date.now() - last > 45 * 60e3 ? 'wait' : '', 'लाइव · अपडेट ' + ago(last) + ' · अगला ' + m + ':' + String(s).padStart(2, '0'));
 }
 
-function render() { renderChips(); renderFeed(); renderStats(); syncHash(); }
+function render() { renderChips(); renderFeed(); renderStats(); renderTrk(); syncHash(); }
+function setWin(w) { S.win = w; S.shown = 60; S.savedOnly = false; render(); }
 function syncHash() {
-  const p = new URLSearchParams(); if (S.win !== 24) p.set('w', S.win); if (S.topics.size) p.set('t', [...S.topics].join(',')); if (S.lang !== 'all') p.set('l', S.lang);
+  const p = new URLSearchParams(); if (S.win !== 24 || S.topics.size || S.kws.size || S.q || S.src !== 'all' || S.lang !== 'all' || S.view !== 'cards') p.set('w', S.win); if (S.kws.size) p.set('k', [...S.kws].join(',')); if (S.topics.size) p.set('t', [...S.topics].join(',')); if (S.lang !== 'all') p.set('l', S.lang);
   if (S.src !== 'all') p.set('s', S.src); if (S.q) p.set('q', S.q); if (S.view !== 'cards') p.set('v', S.view);
   const h = p.toString(); history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
   LS.set('win', S.win); LS.set('topics', [...S.topics].join(',')); LS.set('lang', S.lang); LS.set('view', S.view);
 }
 
 /* ---------- कार्य ---------- */
-let toastT; function toast(t) { $('#toastTxt').textContent = t; $('#toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('#toast').classList.remove('on'), 6000); }
+let toastT; function toast(t, go) { $('#toastBtn').hidden = !go; $('#toastTxt').textContent = t; $('#toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('#toast').classList.remove('on'), 6000); }
 $('#toastBtn').onclick = () => { $('#toast').classList.remove('on'); $('#feed').scrollIntoView({behavior: 'smooth'}); };
+const NOTED = new Set();
 function notify(n) {
   if (!LS.get('notify', false) || !('Notification' in window) || Notification.permission !== 'granted' || !document.hidden) return;
   const top = [...S.items.values()].filter(it => S.fresh.has(it.id)).sort((a, b) => b.ts - a.ts)[0];
+  const fr = [...S.items.values()].filter(it => S.fresh.has(it.id) && !NOTED.has(it.id)), mine = fr.find(it => MINE.some(w => mineHit(w, it))); fr.forEach(it => NOTED.add(it.id));
+  if (mine) { try { new Notification('आपका कीवर्ड: ' + MINE.find(w => mineHit(w, mine)), {body: mine.title + ' — ' + mine.src, icon: 'icon.svg'}); } catch (e) {} return; }
   try { new Notification('न्याय दर्पण: ' + nf.format(n) + ' नई ख़बरें', {body: top ? top.title + ' — ' + top.src : '', icon: 'icon.svg'}); } catch (e) {}
 }
 function itemById(id) { return S.items.get(id) || SAVED.get(id); }
@@ -682,15 +1001,27 @@ let speaking = false;
 function speak(texts) {
   if (!('speechSynthesis' in window)) { toast('इस ब्राउज़र में सुनने की सुविधा नहीं है'); return; }
   speechSynthesis.cancel(); const v = speechSynthesis.getVoices().find(x => /^hi/i.test(x.lang));
-  texts.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'hi-IN'; if (v) u.voice = v; u.rate = .95; if (i === texts.length - 1) u.onend = () => setSpeak(false); speechSynthesis.speak(u); });
+  texts.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); if (isDeva(t) || !/[a-z]/i.test(t)) { u.lang = 'hi-IN'; if (v) u.voice = v; } else u.lang = 'en-IN'; u.rate = .95; if (i === texts.length - 1) u.onend = () => setSpeak(false); speechSynthesis.speak(u); });
   setSpeak(true);
 }
 function setSpeak(on) { speaking = on; const b = $('#bSpeak'); b.setAttribute('aria-pressed', on); b.querySelector('use').setAttribute('href', on ? '#i-stop' : '#i-sound'); b.querySelector('span').textContent = on ? 'रोकें' : 'सुनें'; }
 
+const markRead = e => { const a = e.target.closest('a[href]'), n = a && a.closest('[data-n]'); if (!n || a.closest('.acts') && !a.title.startsWith('मूल')) return; READ.add(n.dataset.n); LS.set('read', [...READ].slice(-2000)); document.querySelectorAll(`[data-n="${n.dataset.n}"]`).forEach(x => x.classList.add('rd')); };
+document.addEventListener('click', markRead); document.addEventListener('auxclick', e => { if (e.button === 1) markRead(e); });
+const tog = (set, v) => { set.has(v) ? set.delete(v) : set.add(v); S.shown = 60; S.savedOnly = false; render(); };
 document.addEventListener('click', e => {
+  const x = e.target.closest('[data-k],[data-m],[data-mx],[data-kday],[data-fx]');
+  if (x) {
+    const d = x.dataset;
+    if (d.k || d.m) { const [set, v] = d.k ? [S.kws, d.k] : [S.mine, d.m]; if (!set.has(v)) S.win = 168; tog(set, v); }
+    else if (d.mx) { MINE = MINE.filter(w => w !== d.mx); S.mine.delete(d.mx); LS.set('mykw', MINE); render(); }
+    else if (d.kday) { resetF(); S.kws.add(d.kday); setWin(168); $('#fbar').scrollIntoView({behavior: 'smooth'}); }
+    else if (d.fx) { if (d.fx === 't') S.topics.delete(d.fv); else if (d.fx === 'k') S.kws.delete(d.fv); else if (d.fx === 'm') S.mine.delete(d.fv); else if (d.fx === 'l') S.lang = 'all'; else if (d.fx === 's') S.src = 'all'; else { S.q = ''; $('#q').value = ''; } S.shown = 60; render(); }
+    return;
+  }
   const t = e.target.closest('[data-t],[data-w],[data-l],[data-v],[data-act],[data-src]'); if (!t) return;
-  if (t.matches('.chip[data-t],.bar[data-t]')) { const id = t.dataset.t; if (!id) S.topics.clear(); else if (t.classList.contains('bar')) { S.topics = new Set([id]); } else S.topics.has(id) ? S.topics.delete(id) : S.topics.add(id); S.shown = 60; S.savedOnly = false; render(); return; }
-  if (t.matches('#winSeg [data-w]')) { S.win = +t.dataset.w; S.shown = 60; S.savedOnly = false; render(); return; }
+  if (t.matches('.chip[data-t],.bar[data-t]')) { const id = t.dataset.t; if (!id) S.topics.clear(); else if (t.classList.contains('bar')) { S.topics = S.topics.size === 1 && S.topics.has(id) ? new Set() : new Set([id]); } else S.topics.has(id) ? S.topics.delete(id) : S.topics.add(id); S.shown = 60; S.savedOnly = false; render(); return; }
+  if (t.matches('#winSeg [data-w]')) { setWin(+t.dataset.w); return; }
   if (t.matches('.word[data-w]')) { S.q = t.dataset.w; $('#q').value = S.q; S.shown = 60; render(); $('#feed').scrollIntoView({behavior: 'smooth'}); return; }
   if (t.dataset.l) { S.lang = t.dataset.l; render(); return; }
   if (t.dataset.v) { S.view = t.dataset.v; render(); return; }
@@ -698,19 +1029,20 @@ document.addEventListener('click', e => {
   const a = t.dataset.act, it = itemById(t.dataset.id);
   if (a === 'save' && it) { SAVED.has(it.id) ? SAVED.delete(it.id) : SAVED.set(it.id, it); LS.set('saved', Object.fromEntries(SAVED)); render(); }
   else if (a === 'copy' && it) copy(it.title + '\n' + it.url, 'लिंक कॉपी हो गया');
-  else if (a === 'say' && it) speak([it.title + '। स्रोत: ' + it.src]);
+  else if (a === 'say' && it) speak([it.title, 'स्रोत: ' + it.src]);
   else if (a === 'more') { S.shown += 60; renderFeed(); }
   else if (a === 'bmore') { S.boardMore.add(t.dataset.id); renderFeed(); }
-  else if (a === 'widen') { S.win = 72; render(); }
+  else if (a === 'widen') { S.win = 168; render(); }
   else if (a === 'reset') resetAll();
   else if (a === 'retry') refresh(true);
 });
-function resetAll() { S.topics.clear(); S.lang = 'all'; S.src = 'all'; S.q = ''; $('#q').value = ''; S.savedOnly = false; S.shown = 60; render(); }
+function resetF() { S.topics.clear(); S.kws.clear(); S.mine.clear(); S.lang = 'all'; S.src = 'all'; S.q = ''; $('#q').value = ''; S.savedOnly = false; S.shown = 60; }
+function resetAll() { resetF(); render(); }
 $('#savedBtn').onclick = () => { S.savedOnly = !S.savedOnly; render(); };
 $('#srcSel').onchange = e => { S.src = e.target.value; S.shown = 60; render(); };
 let qt; $('#q').value = S.q; $('#q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; S.shown = 60; render(); }, 180); };
 $('#bRefresh').onclick = () => refresh(true);
-$('#bSpeak').onclick = () => { if (speaking) { speechSynthesis.cancel(); setSpeak(false); return; } const L = CUR.slice(0, 10); if (!L.length) return toast('सुनाने के लिए कोई ख़बर नहीं'); speak(['न्याय दर्पण की ताज़ा सुर्ख़ियाँ।', ...L.map((it, i) => (i + 1) + '. ' + it.title + '। ' + it.src + '।')]); };
+$('#bSpeak').onclick = () => { if (speaking) { speechSynthesis.cancel(); setSpeak(false); return; } const L = CUR.slice(0, 10); if (!L.length) return toast('सुनाने के लिए कोई ख़बर नहीं'); speak(['न्याय दर्पण की ताज़ा सुर्ख़ियाँ।', ...L.flatMap(it => [it.title, 'स्रोत: ' + it.src])]); };
 $('#bNotify').setAttribute('aria-pressed', LS.get('notify', false) && 'Notification' in window && Notification.permission === 'granted');
 $('#bNotify').onclick = async () => {
   if (!('Notification' in window)) return toast('यह ब्राउज़र सूचनाएँ नहीं दिखा सकता');
@@ -722,9 +1054,21 @@ const themes = ['', 'dark', 'light']; let th = LS.get('theme', ''); const applyT
 applyTh(); $('#bTheme').onclick = () => { th = themes[(themes.indexOf(th) + 1) % 3]; LS.set('theme', th); applyTh(); toast({'': 'थीम: सिस्टम के अनुसार', dark: 'थीम: गहरा', light: 'थीम: हल्का'}[th]); };
 $('#bLink').onclick = () => copy(location.href, 'इस दृश्य का लिंक कॉपी हो गया');
 $('#bReset').onclick = resetAll;
+$('#addKw').onsubmit = e => { e.preventDefault(); const w = $('#kwIn').value.replace(/[*"|]/g, '').trim(); if (norm(w).length < 2) return toast('कम से कम दो अक्षर लिखें'); if (MINE.some(x => norm(x) === norm(w))) return toast('यह कीवर्ड पहले से जुड़ा है'); if (MINE.length >= 30) return toast('अधिकतम 30 कीवर्ड रखे जा सकते हैं'); MINE.push(w); LS.set('mykw', MINE); $('#kwIn').value = ''; renderTrk(); };
+document.addEventListener('change', e => { if (e.target.id === 'hr') { S.hideRead = e.target.checked; LS.set('hideRead', S.hideRead); renderFeed(); } });
+function digest(n) {
+  const seen = new Set(), L = [];
+  for (const it of [...(S.savedOnly ? [] : CL.list.map(g => g.items[0])), ...CUR]) { const g = CL.list.find(g => g.items.includes(it)), k = g ? g.seed.id : it.id; if (seen.has(k)) continue; seen.add(k); L.push(it); if (L.length >= n) break; }
+  return L.length ? '*न्याय दर्पण — ' + (S.savedOnly ? 'सहेजी ख़बरें' : winName() + ' की प्रमुख ख़बरें') + '*\n' + fmtD.format(Date.now()) + '\n\n' + L.map((it, i) => (i + 1) + '. ' + it.title + ' — ' + it.src + '\n' + it.url).join('\n\n') : '';
+}
+$('#bDigest').onclick = () => { const t = digest(10); t ? copy(t, 'शीर्ष 10 ख़बरें कॉपी हो गईं') : toast('इस दृश्य में कोई ख़बर नहीं'); };
+$('#bShare').onclick = () => { const t = digest(5); if (!t) return toast('इस दृश्य में कोई ख़बर नहीं'); open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener'); };
+$('#up').onclick = () => scrollTo({top: 0, behavior: 'smooth'});
+addEventListener('scroll', () => $('#up').classList.toggle('on', scrollY > 1200), {passive: true});
 $('#bCsv').onclick = () => {
-  const rows = [['समय (IST)', 'शीर्षक', 'स्रोत', 'विषय', 'भाषा', 'लिंक']].concat(CUR.map(it => [fmtD.format(it.ts * 1000), it.title, it.src, it.topics.map(x => TMAP[x] ? TMAP[x].name : x).join('; '), it.lang === 'hi' ? 'हिंदी' : 'अंग्रेज़ी', it.url]));
-  const csv = '﻿' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  if (!CUR.length) return toast('इस दृश्य में कोई ख़बर नहीं');
+  const rows = [['समय (IST)', 'शीर्षक', 'स्रोत', 'विषय', 'बहुजन कीवर्ड', 'भाषा', 'लिंक']].concat(CUR.map(it => [fmtD.format(it.ts * 1000), it.title, it.src, it.topics.map(x => TMAP[x] ? TMAP[x].name : x).join('; '), it.k.map(x => KMAP[x] ? KMAP[x].name : x).join('; '), it.lang === 'hi' ? 'हिंदी' : 'अंग्रेज़ी', it.url]));
+  const csv = '﻿' + rows.map(r => r.map(c => '"' + String(c).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"').join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'})); a.download = 'nyay-darpan-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 };
 document.addEventListener('keydown', e => {
@@ -740,7 +1084,12 @@ if (cache && cache.items) { addItems(cache.items, false); S.jsonAt = 0; }
 render();
 refresh();
 setInterval(() => { if (Date.now() >= S.nextAt && !document.hidden) refresh(); else tickLive(); }, 1000);
-setInterval(() => { if (!S.loading) { renderFeed(); renderStats(); } }, 60e3);
+renderDays();
+setInterval(() => { // हर मिनट केवल समय बदलता है; पढ़ते समय पेज नहीं हिलता
+  if (document.hidden) return;
+  document.querySelectorAll('time[data-ts]').forEach(t => { if (t.closest('.meta')) t.textContent = ago(t.dataset.ts * 1000); });
+  renderDays();
+}, 60e3);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 window.__nd = S;
 }

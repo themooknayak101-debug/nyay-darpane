@@ -3,7 +3,7 @@ name: समाचार अपडेट
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"  # घंटे की शुरुआत की भीड़ से बचने के लिए
   workflow_dispatch:
   push:
     branches: [main]
