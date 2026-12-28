@@ -683,6 +683,10 @@ async function loadJson() {
     const d = await r.json();
     S.jsonAt = Date.parse(d.generated) || 0;
     const n = addItems(d.items || [], S.items.size > 0);
+    if ((d.items || []).length) { // सर्वर ने जो हटाया, वह यहाँ भी हटे; केवल ब्राउज़र की अपनी ताज़ा खोज वाली ख़बरें बचती हैं
+      const keep = new Set(d.items.map(i => i.id));
+      for (const [id, it] of S.items) if (!keep.has(id) && !(it.live && it.live > Date.now() - 864e5)) S.items.delete(id);
+    }
     fetch('data/status.json?_=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(s => { S.status = s; renderHealth(); }).catch(() => {});
     return n;
   } catch (e) { return -1; }
@@ -708,7 +712,7 @@ function parseGn(xml) {
     if (srcName && title.endsWith(' - ' + srcName)) title = title.slice(0, -(srcName.length + 3));
     title = title.trim(); if (!title) continue;
     const ts = Math.floor((Date.parse((el.querySelector('pubDate') || {}).textContent || '') || Date.now()) / 1000);
-    out.push({id: idOf(title), title, url: (el.querySelector('link') || {}).textContent.trim(), src: CFG.sources[dom], dom, lang: isDeva(title) ? 'hi' : 'en', ts: Math.min(ts, Date.now() / 1000 | 0), topics: [], img: '', type: 'article'});
+    out.push({id: idOf(title), title, url: (el.querySelector('link') || {}).textContent.trim(), src: CFG.sources[dom], dom, lang: isDeva(title) ? 'hi' : 'en', ts: Math.min(ts, Date.now() / 1000 | 0), topics: [], img: '', type: 'article', live: Date.now()});
   }
   return out;
 }
@@ -725,8 +729,8 @@ async function loadLive() {
 async function refresh(manual) {
   if (S.loading) return; S.loading = true;
   const b = $('#bRefresh'); b.classList.add('spin'); setLive('wait', 'अपडेट हो रहा है…');
-  const before = S.items.size, j = await loadJson();
-  const done = () => { const added = S.items.size - before; saveCache(); if (added || manual || !before) render(); renderHealth(); tickLive(); return added; };
+  const size0 = S.items.size, j = await loadJson(), before = j > 0 ? S.items.size - j : S.items.size;
+  const done = () => { const added = S.items.size - before; saveCache(); if (added || manual || S.items.size !== size0) render(); renderHealth(); tickLive(); return added; };
   S.loading = false; b.classList.remove('spin'); S.nextAt = Date.now() + CFG.refreshMinutes * 60e3;
   let added = done();
   if ((j < 0 || Date.now() - S.jsonAt > 45 * 60e3) && Date.now() > S.liveWait && !S.liveBusy) {
