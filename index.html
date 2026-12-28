@@ -683,8 +683,10 @@ async function loadJson() {
     const r = await fetch('data/news.json?_=' + Date.now(), {cache: 'no-store'});
     if (!r.ok) throw 0;
     const d = await r.json();
+    const first = !S.jsonAt, had = new Set(S.items.keys()); // पहली बार: पिछली यात्रा के बाद छपी ख़बरें ही "नई" हैं
     S.jsonAt = Date.parse(d.generated) || 0;
-    const n = addItems(d.items || [], S.items.size > 0);
+    let n = addItems(d.items || [], !first);
+    if (first) S.firstNew = had.size ? d.items.filter(i => !had.has(i.id) && i.ts * 1000 > prevVisit).length : 0; else S.firstNew = null;
     if ((d.items || []).length) { // सर्वर ने जो हटाया, वह यहाँ भी हटे; केवल ब्राउज़र की अपनी ताज़ा खोज वाली ख़बरें बचती हैं
       const keep = new Set(d.items.map(i => i.id));
       for (const [id, it] of S.items) if (!keep.has(id) && !(it.live && it.live > Date.now() - 864e5)) S.items.delete(id);
@@ -734,10 +736,10 @@ async function refresh(manual) {
   const size0 = S.items.size, j = await loadJson(), before = j > 0 ? S.items.size - j : S.items.size;
   const done = () => { const added = S.items.size - before; saveCache(); if (added || manual || S.items.size !== size0) render(); renderHealth(); tickLive(); return added; };
   S.loading = false; b.classList.remove('spin'); S.nextAt = Date.now() + CFG.refreshMinutes * 60e3;
-  let added = done();
+  let added = done(); if (S.firstNew != null) added = S.firstNew;
   if ((j < 0 || Date.now() - S.jsonAt > 45 * 60e3) && Date.now() > S.liveWait && !S.liveBusy) {
     S.liveBusy = true; if (!S.items.size) { S.loading = true; renderFeed(); }
-    await loadLive(); S.liveBusy = false; S.loading = false; added = done(); if (!S.items.size) render();
+    const b4 = S.items.size; await loadLive(); S.liveBusy = false; S.loading = false; done(); added = S.items.size - b4; if (!S.items.size) render();
   }
   if (!S.jsonAt && !S.liveAt) setLive('err', S.items.size ? 'ऑफ़लाइन — सहेजी हुई ख़बरें' : 'स्रोतों से जुड़ नहीं पाए');
   if (added > 0 && before > 0) { toast(nf.format(added) + ' नई ख़बरें आईं', true); notify(added); }
