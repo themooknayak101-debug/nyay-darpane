@@ -277,6 +277,11 @@
 @font-face{font-family:Mukta;font-weight:600;font-display:swap;src:url(fonts/mukta-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 @font-face{font-family:"Rozha One";font-display:swap;src:url(fonts/rozha-one-devanagari-400-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
 @font-face{font-family:"Rozha One";font-display:swap;src:url(fonts/rozha-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-200B,U+200E-206F,U+20AC,U+2122,U+2212}
+/* पोस्टर के फ़ॉन्ट (पोस्टर खोलने पर ही लोड होते हैं) */
+@font-face{font-family:Anek;font-weight:600 900;font-display:swap;src:url(fonts/anek-bold-devanagari.woff2) format("woff2");unicode-range:U+900-97F,U+200B-200D,U+20B9,U+25CC,U+A8E0-A8FF}
+@font-face{font-family:Anek;font-weight:600 900;font-display:swap;src:url(fonts/anek-bold-latin.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2000-200A,U+2010-206F,U+20AC,U+2212}
+@font-face{font-family:"Anek Headline";font-weight:800;font-display:swap;src:url(fonts/anek-disp-devanagari.woff2) format("woff2");unicode-range:U+900-97F,U+200B-200D,U+20B9,U+25CC,U+A8E0-A8FF}
+@font-face{font-family:"Anek Headline";font-weight:800;font-display:swap;src:url(fonts/anek-disp-latin.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2000-200A,U+2010-206F,U+20AC,U+2212}
 /* The Mooknayak के ब्रांड रंग: नेवी #304862 (मास्टहेड), लाल #a72822 (नेविगेशन, मुख्य बटन, "नया")।
    सहायक: सुनहरा --gold (नेवी पर लाल अक्षर पढ़े नहीं जाते, इसलिए वहाँ यही संकेत-रंग), --navy2 गहरा नेवी।
    एकमात्र सजावट 24 तीलियों का चक्र है और वह असली आँकड़ा है। */
@@ -489,6 +494,10 @@ body:has(#ib:not([hidden])) .up{display:none}
 .sh section{padding:16px 0 4px}.sh section+section{border-top:1px solid var(--line);margin-top:16px}.sh h3{font-weight:600;font-size:19px}.sh p{margin:4px 0 12px;color:var(--muted)}.sh ol{margin:6px 0 12px;padding-inline-start:24px}.sh li{padding:5px 0}
 .sh .chips{flex-wrap:wrap;margin:8px 0 14px;padding:0;overflow:visible}.sh .chip[aria-pressed=true]{background:var(--blue)}
 #dialT{display:none}
+#pos{border:0;padding:0;width:min(860px,96vw);max-width:none;max-height:92dvh;background:var(--bg);color:var(--ink);border-radius:14px;overscroll-behavior:contain}#pos::backdrop{background:#0b1420a6}
+.pg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;padding-top:16px;align-items:start}#pc{display:block;max-width:100%;max-height:64vh;margin:0 auto;border:1px solid var(--line)}
+.pg2 .lab{display:block;color:var(--muted);font-size:15px;margin:0 0 2px}.pg2 .seg{flex-wrap:wrap;margin-bottom:10px}.pg2 textarea,.pg2 input[type=text]{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:2px 0 10px}.pg2 textarea{min-height:104px;resize:vertical}
+#psN{margin:0 0 10px;font-size:15px;color:var(--ink)}#psN:empty{display:none}.pbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 18px;border:1px solid #ffffff66;border-radius:999px;background:none;color:#fff;font-weight:600}.pbtn:hover{background:#ffffff1f}
 button,a,select,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media(hover:none){.btn:active,.chip:active,.ib:active,.acts button:active,.acts a:active,.tabs button:active,.tile:active,.kw:active{opacity:.6}}
 @media(max-width:760px){
@@ -503,6 +512,8 @@ button,a,select,input,summary{touch-action:manipulation;-webkit-tap-highlight-co
  .li{grid-template-columns:minmax(0,1fr)}.moreRow .btn{width:100%;justify-content:center;min-height:50px}.word{min-height:40px}.words{gap:0 16px}
  .pg{padding-top:20px}.pg-h{margin-bottom:18px}.addkw{width:100%}.addkw input{flex:1;max-width:none}.tg{margin-bottom:32px}.tile{padding:14px 0 12px}.tools .btn{flex:1 1 45%;justify-content:center;padding-inline:10px}.fig{height:240px}.an{gap:36px}
  .bar2{bottom:calc(76px + env(safe-area-inset-bottom))}.up,.toast{bottom:calc(78px + env(safe-area-inset-bottom))}body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.pbtn{margin-top:10px;min-height:42px}.acts button,.acts a{width:35px}
+ #pos{margin:auto 0 0;width:100%;max-height:94dvh;border-radius:16px 16px 0 0}.pg2{grid-template-columns:minmax(0,1fr);gap:12px}.pg2 .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#pc{max-height:46dvh}.psB .btn{flex:1 1 28%;padding-inline:6px;font-size:15px}.psB{position:sticky;bottom:0;background:var(--bg);padding:8px 0;margin-top:0}
  #sheet{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0}.sh{padding:4px 18px calc(24px + env(safe-area-inset-bottom))}
 }
 @media(max-width:374px){.brand h1{font-size:22px}.logo img{height:29px}.acts button,.acts a{width:34px}}
@@ -522,6 +533,7 @@ button,a,select,input,summary{touch-action:manipulation;-webkit-tap-highlight-co
  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+ <symbol id="i-poster" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m4 16 4-4 4 4 3-3 5 5"/><circle cx="15" cy="8" r="1.6"/></symbol>
  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
@@ -615,9 +627,11 @@ button,a,select,input,summary{touch-action:manipulation;-webkit-tap-highlight-co
 </div></footer>
 <button class="up" id="up" aria-label="ऊपर जाएँ">↑</button>
 <div class="bar2" id="ib" role="region" aria-label="सुझाव" hidden><img src="icons/icon-192.png" alt="" width="44" height="44"><div><b></b><small></small></div><button class="btn pri" id="ibGo"></button><button class="x" id="ibX" aria-label="अभी नहीं">×</button></div>
+<dialog id="pos" aria-labelledby="psT"><div class="sh"><div class="sh-h"><h2 id="psT">पोस्टर बनाएँ</h2><button id="psX" aria-label="बंद करें">×</button></div><div id="psC"></div></div></dialog>
 <dialog id="sheet" aria-labelledby="shT"><div class="sh"><div class="sh-h"><h2 id="shT"></h2><button id="shX" aria-label="बंद करें">×</button></div><div id="shB"></div></div></dialog>
 <div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="toastBtn">देखें</button></div>
 
+<script src="poster.js"></script>
 <script>
 {
 const CFG = JSON.parse(document.getElementById('nd-config').textContent);
@@ -861,7 +875,7 @@ function isNew(it) { return S.fresh.has(it.id) || it.ts * 1000 > prevVisit; }
 function actsHtml(it) {
   const sv = SAVED.has(it.id), id = esc(it.id), share = encodeURIComponent(it.title + '\n' + it.src + '\n' + it.url);
   const b = (act, icon, t, x) => `<button data-act="${act}" data-id="${id}" title="${t}" aria-label="${t}"${x || ''}><svg class="i"><use href="#i-${icon}"/></svg></button>`;
-  return `<div class="acts">${b('save', 'star', sv ? 'सहेजे से हटाएँ' : 'सहेजें', ` class="${sv ? 'on' : ''}" aria-pressed="${sv}"`)}<a href="https://wa.me/?text=${share}" target="_blank" rel="noopener" title="व्हाट्सऐप पर भेजें" aria-label="व्हाट्सऐप पर भेजें"><svg class="i"><use href="#i-share"/></svg></a>${b('copy', 'copy', 'लिंक कॉपी करें')}${b('say', 'sound', 'शीर्षक सुनें')}${b('wrong', 'flag', 'गलत विषय में है, हटाएँ')}</div>`;
+  return `<div class="acts">${b('save', 'star', sv ? 'सहेजे से हटाएँ' : 'सहेजें', ` class="${sv ? 'on' : ''}" aria-pressed="${sv}"`)}<a href="https://wa.me/?text=${share}" target="_blank" rel="noopener" title="व्हाट्सऐप पर भेजें" aria-label="व्हाट्सऐप पर भेजें"><svg class="i"><use href="#i-share"/></svg></a>${b('poster', 'poster', 'पोस्टर बनाएँ')}${b('copy', 'copy', 'लिंक कॉपी करें')}${b('say', 'sound', 'शीर्षक सुनें')}${b('wrong', 'flag', 'गलत विषय में है, हटाएँ')}</div>`;
 }
 function metaHtml(it) {
   return `<div class="meta"><img src="${fav(it.dom)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="src">${esc(it.src)}</span><time data-ts="${it.ts}" datetime="${new Date(it.ts * 1000).toISOString()}" title="${esc(fmtD.format(it.ts * 1000))}">${ago(it.ts * 1000)}</time>${multi(it)}${isNew(it) ? '<span class="new">नया</span>' : ''}</div>`;
@@ -912,6 +926,7 @@ function renderLead() {
   const seen = new Set([it.src]), others = g ? g.items.filter(x => !seen.has(x.src) && seen.add(x.src)).slice(0, 3) : [];
   el.innerHTML = `<div data-n="${esc(it.id)}"><h2 class="${it.title.length > 75 ? 'long' : ''}"><a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">${esc(it.title)}</a></h2></div>
    <p class="by"><b>${esc(it.src)}</b>, <time data-ts="${it.ts}">${ago(it.ts * 1000)}</time>${g ? `। यह ख़बर ${nf.format(g.srcs)} स्रोतों ने छापी है।` : ''}</p>
+   <button class="pbtn" data-act="poster" data-id="${esc(it.id)}"><svg class="i"><use href="#i-poster"/></svg>पोस्टर बनाएँ</button>
    ${others.length ? '<ul class="how">' + others.map(x => `<li data-n="${esc(x.id)}"><b>${esc(x.src)}</b><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('') + '</ul>' : ''}`;
 }
 const hourFmt = new Intl.DateTimeFormat('en-GB', {hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Kolkata'});
@@ -1166,6 +1181,47 @@ $('#shB').onclick = async e => {
   if (k === 'what') NP.what = v; else if (k === 'topic') NP.topics = NP.topics.includes(v) ? NP.topics.filter(x => x !== v) : [...NP.topics, v];
   const y = $('#sheet').scrollTop; LS.set('np', NP); appSheet(); $('#sheet').scrollTop = y;
 };
+/* ---------- पोस्टर (poster.js): हिंदी, English, मराठी — लोगो उसी भाषा का ---------- */
+let PO = null;
+const poShow = r => { PO.h = r.h; PO.sub = r.sub; PO.how = r.how; $('#psH').value = r.h; $('#psU').value = r.sub; $('#psN').innerHTML = Poster.note(r.how, PO.it.title, PO.lang); poDraw(); };
+const poDraw = () => Poster.draw($('#pc'), {f: PO.f, st: PO.st, img: PO.img, lang: PO.lang, c: PO.c, h: PO.h.trim() || PO.it.title, sub: PO.sub, mook: true, hd: '@the_mooknayak'});
+const poKeep = () => { if (['wait', 'fail'].includes(PO.how) && PO.h === PO.it.title) return; PO.T[PO.lang] = {h: PO.h, sub: PO.sub, how: PO.T[PO.lang] ? PO.T[PO.lang].how : 'orig'}; };
+async function poText() {
+  const P = PO, l = P.lang, it = P.it; if (P.T[l]) return poShow(P.T[l]);
+  poShow({h: it.title, sub: Poster.credit(it.src, l), how: 'wait'});
+  const r = await Poster.text(l, it.title, it.src, P.alts); if (PO !== P || P.lang !== l) return;
+  if (P.h !== it.title) { P.how = 'orig'; $('#psN').textContent = ''; return; }
+  if (r.how !== 'fail') P.T[l] = r; poShow(r);
+}
+function posterOpen(it) {
+  const g = CL.list.find(g => g.items.some(x => x.id === it.id)), lang = LS.get('pl', 'hi'), t = it.topics.find(x => TMAP[x]);
+  PO = {it, lang: Poster.LANG[lang] ? lang : 'hi', f: LS.get('pf', 'post'), st: 'acc', img: null, h: it.title, sub: '', how: 'wait', T: {}, c: t ? TMAP[t].name : 'जाति व सामाजिक न्याय', alts: g ? g.items.filter(x => x.id !== it.id).map(x => ({l: x.lang, t: x.title, s: x.src})) : []};
+  if (!Poster.SZ[PO.f]) PO.f = 'post'; poPanel(); if (!$('#pos').open) $('#pos').showModal(); $('#pos').scrollTop = 0; poText();
+}
+function poPanel() {
+  const seg = (k, n, o) => `<p class="lab">${n}</p><div class="seg" role="group" aria-label="${n}">${Object.entries(o).map(([v, t]) => `<button data-ps="${k}" data-pv="${v}" aria-pressed="${PO[k] === v}">${t}</button>`).join('')}</div>`;
+  $('#psC').innerHTML = `<div class="pg2"><canvas id="pc" role="img" aria-label="पोस्टर की झलक"></canvas><div>
+   ${seg('lang', 'पोस्टर की भाषा', Poster.LANG)}${seg('f', 'आकार', Object.fromEntries(Object.entries(Poster.SZ).map(([k, v]) => [k, v[0]])))}${seg('st', 'रंग', Poster.ST)}
+   <p id="psN" role="status"></p><label class="lab" for="psH">बड़ी लाइन</label><textarea id="psH"></textarea><label class="lab" for="psU">छोटी लाइन</label><input type="text" id="psU">
+   <div class="tools psB"><button class="btn pri" data-ps="save">डाउनलोड</button><button class="btn" data-ps="share">शेयर करें</button><button class="btn" data-ps="img">फ़ोटो लगाएँ</button><input type="file" id="psF" accept="image/*" hidden></div>
+   <p class="sub" style="margin-top:12px">फ़ोटो आपके डिवाइस से बाहर नहीं जाती। दूसरी भाषा चुनने पर सिर्फ़ सुर्ख़ी अनुवाद-सेवा (MyMemory) को जाती है। पोस्ट करने से पहले मूल ख़बर खोलकर तथ्य जाँचें और पीड़ित की पहचान न दिखाएँ।</p></div></div>`;
+}
+const poFile = async () => { const b = await new Promise(r => $('#pc').toBlob(r, 'image/png')); return new File([b], `nyay-darpan-${PO.lang}-${PO.f}.png`, {type: 'image/png'}); };
+const poSave = f => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+const poSay = t => { $('#psN').textContent = t; };
+$('#psX').onclick = () => $('#pos').close(); $('#pos').onclose = () => { PO = null; $('#psC').innerHTML = ''; };
+$('#pos').onclick = e => { if (e.target === $('#pos')) $('#pos').close(); };
+$('#psC').onclick = async e => {
+  const t = e.target.closest('[data-ps]'); if (!t || !PO) return; const k = t.dataset.ps, v = t.dataset.pv;
+  if (k === 'save') { poSave(await poFile()); return poSay('PNG डाउनलोड हुआ।'); }
+  if (k === 'share') { const f = await poFile(); if (navigator.canShare && navigator.canShare({files: [f]})) try { await navigator.share({files: [f]}); return; } catch (x) { if (x.name === 'AbortError') return; } poSave(f); return poSay('यहाँ सीधे शेयर नहीं हो सकता, इसलिए PNG डाउनलोड किया।'); }
+  if (k === 'img') { if (!PO.img) return $('#psF').click(); PO.img = null; t.textContent = 'फ़ोटो लगाएँ'; return poDraw(); }
+  if (PO[k] === v && !(k === 'lang' && PO.how === 'fail')) return; if (k === 'lang') poKeep(); PO[k] = v;
+  for (const b of $('#psC').querySelectorAll(`[data-ps=${k}]`)) b.setAttribute('aria-pressed', b.dataset.pv === v);
+  if (k === 'f') LS.set('pf', v); if (k === 'lang') { LS.set('pl', v); poText(); } else poDraw();
+};
+$('#psC').oninput = e => { if (!PO) return; if (e.target.id === 'psH') PO.h = e.target.value; else if (e.target.id === 'psU') PO.sub = e.target.value; else return; poKeep(); poDraw(); };
+$('#psC').onchange = e => { if (e.target.id !== 'psF' || !e.target.files[0]) return; const P = PO; createImageBitmap(e.target.files[0]).then(b => { if (PO !== P) return; P.img = b; $('#psC [data-ps=img]').textContent = 'फ़ोटो हटाएँ'; poDraw(); }).catch(() => poSay('यह फ़ोटो नहीं खुल सकी।')); };
 $('#dialT').onclick = () => { const o = $('#hero').classList.toggle('dialon'); $('#dialT').setAttribute('aria-expanded', o); $('#dialT span').textContent = o ? 'चक्र छिपाएँ' : '24 घंटे का चक्र देखें'; };
 function itemById(id) { return S.items.get(id) || SAVED.get(id); }
 async function copy(t, msg) { try { await navigator.clipboard.writeText(t); toast(msg); } catch (e) { toast('कॉपी नहीं हो सका'); } }
@@ -1202,6 +1258,7 @@ document.addEventListener('click', e => {
   if (t.dataset.src) { S.src = t.dataset.src; toNews(); return; }
   const a = t.dataset.act, it = itemById(t.dataset.id);
   if (a === 'save' && it) { SAVED.has(it.id) ? SAVED.delete(it.id) : SAVED.set(it.id, it); LS.set('saved', Object.fromEntries(SAVED)); render(); }
+  else if (a === 'poster' && it) posterOpen(it);
   else if (a === 'copy' && it) copy(it.title + '\n' + it.url, 'लिंक कॉपी हो गया');
   else if (a === 'say' && it) speak([it.title, 'स्रोत: ' + it.src]);
   else if (a === 'wrong' && it) {
