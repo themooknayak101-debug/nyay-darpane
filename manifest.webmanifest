@@ -71,5 +71,21 @@
    "url": "https://themooknayak101-debug.github.io/nyay-darpane/manifest.webmanifest"
   }
  ],
- "prefer_related_applications": false
+ "prefer_related_applications": false,
+ "screenshots": [
+  {
+   "src": "icons/shot-1.jpg",
+   "sizes": "485x980",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "ताज़ा ख़बरें"
+  },
+  {
+   "src": "icons/wide-1.jpg",
+   "sizes": "1264x700",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "न्याय दर्पण"
+  }
+ ]
 }
