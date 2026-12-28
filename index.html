@@ -884,7 +884,7 @@ const hourName = h => { const p = h < 4 ? 'रात' : h < 12 ? 'सुबह' 
 function renderDial() {
   const half = 1800, top = Math.floor((Date.now() / 1000 + half) / 3600) * 3600 - half, L = S.savedOnly ? [] : base('', 0, 25), n = Array(24).fill(0); // IST घंटे :30 UTC पर शुरू होते हैं
   for (const it of L) { const k = Math.floor((top + 3600 - it.ts) / 3600 - 1e-9); if (k >= 0 && k < 24) n[k]++; }
-  const mx = Math.max(1, ...n), tot = n.reduce((a, b) => a + b, 0), r0 = 56, R1 = 158;
+  const mx = Math.max(1, ...n), tot = S.savedOnly ? 0 : base('', 0, 24).length, r0 = 56, R1 = 158;
   let h = '<circle r="166" fill="none" stroke="#fff" stroke-width="3"/><circle r="50" fill="#a72822" stroke="#fff" stroke-width="3"/>';
   for (let k = 0; k < 24; k++) {
     const at = top - k * 3600, hh = +hourFmt.format(at * 1000), len = n[k] ? Math.max(5, (R1 - r0) * n[k] / mx) : 0;
