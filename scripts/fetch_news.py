@@ -124,8 +124,15 @@ STATES = [(i, compile_words(w)) for i, _n, w in CFG.get("states", [])]
 
 def states_of(title):
     """शीर्षक में आए राज्यों/ज़िलों से राज्य; यह सिर्फ़ यहीं तय होता है, डैशबोर्ड it.st पढ़ता है।"""
-    t = norm(title)
-    return [i for i, rx in STATES if rx.search(t)]
+    t = norm(title).replace("\u093e\u0948", "\u094c")   # “नाैगांवा”: ौ की जगह ा+ै वाली ग़लत वर्तनी
+    got = [i for i, rx in STATES if rx.search(t)]
+    # UP/MP बड़े अक्षरों में: “up” (ऊपर) और MP (सांसद) से अलग पहचान
+    caps = title == title.upper() and not is_deva(title)
+    if "up" not in got and not caps and re.search(r"(?<![A-Za-z])UP(?= |:|$|-)", title):
+        got.append("up")
+    if "mp" not in got and re.search(r"^MP:|(?<![A-Za-z])MP (में|के|की|का|News|Govt|Police)", title):
+        got.append("mp")
+    return got
 
 
 def classify(text):
