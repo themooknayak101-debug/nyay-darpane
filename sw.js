@@ -1,12 +1,13 @@
 // न्याय दर्पण — सर्विस वर्कर: ऐप-शेल ऑफ़लाइन, डेटा हमेशा पहले नेटवर्क से
-const CACHE = 'nd-v6';
+const CACHE = 'nd-v7';
 const SHELL = ['./', 'index.html', 'poster.js', 'manifest.webmanifest', 'icon.svg', 'logo.svg', 'icons/icon-192.png', 'icons/badge-96.png', 'fonts/mukta-devanagari-400-normal.woff2', 'fonts/mukta-devanagari-600-normal.woff2', 'fonts/mukta-latin-400-normal.woff2', 'fonts/mukta-latin-600-normal.woff2', 'fonts/rozha-one-devanagari-400-normal.woff2', 'fonts/rozha-one-latin-400-normal.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
+// इसी पते पर दूसरे ऐप (trend-radar) भी हैं, इसलिए सिर्फ़ अपने 'nd-' वाले पुराने cache हटाते हैं
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('nd-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
