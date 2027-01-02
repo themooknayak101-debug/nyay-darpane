@@ -1172,7 +1172,7 @@ async function install() {
   const a = ask; ask = null; a.prompt(); const c = await a.userChoice; if (c && c.outcome !== 'accepted') LS.set('ibAt', Date.now()); if ($('#sheet').open) $('#sheet').close();
 }
 const instBtn = () => { $('#bInstall').hidden = framed || standalone() || !!LS.get('inst', 0); };
-function bar(k) { const n = k === 'note', u = k === 'up', e = $('#ib'); e.dataset.kind = k; e.querySelector('b').textContent = u ? 'ऐप का नया संस्करण आया है' : n ? 'नई ख़बर की सूचना' : 'न्याय दर्पण ऐप'; e.querySelector('small').textContent = u ? 'एक बार दबाते ही अपडेट हो जाएगा' : n ? 'नई ख़बर आते ही पता चले' : onPhone ? 'होम स्क्रीन से सीधे खुलेगा' : 'अपनी अलग विंडो में खुलेगा'; $('#ibGo').textContent = u ? 'अपडेट करें' : n ? 'चालू करें' : 'इंस्टॉल करें'; e.hidden = false; }
+function bar(k) { const n = k === 'note', u = k === 'up', e = $('#ib'); e.dataset.kind = k; e.querySelector('b').textContent = u ? 'नया संस्करण आया है' : n ? 'नई ख़बर की सूचना' : 'न्याय दर्पण ऐप'; e.querySelector('small').textContent = u ? 'एक क्लिक में अपडेट' : n ? 'नई ख़बर आते ही पता चले' : onPhone ? 'होम स्क्रीन से सीधे खुलेगा' : 'अपनी अलग विंडो में खुलेगा'; $('#ibGo').textContent = u ? 'अपडेट करें' : n ? 'चालू करें' : 'इंस्टॉल करें'; e.hidden = false; }
 const waited = k => Date.now() - LS.get(k, 0) > 3 * 864e5;
 function offerNote() { if (!framed && canNote() && Notification.permission === 'default' && $('#ib').hidden && !$('#sheet').open && waited('ibnAt') && !(isIOS && !standalone())) bar('note'); }
 async function offer() {
