@@ -25,8 +25,8 @@
 @आंबेडकर = अंबेडकर | आंबेडकर | अम्बेडकर | आम्बेडकर | बाबासाहेब | बाबा साहेब | ambedkar*
 
 [🚨 जातीय अत्याचार और हिंसा]
-@दलित + @हिंसा | @यौनहिंसा
-@आदिवासी + @हिंसा | @यौनहिंसा
+@दलित + @हिंसा | @यौनहिंसा ! आरक्षण से छेड़छाड़
+@आदिवासी + @हिंसा | @यौनहिंसा ! आरक्षण से छेड़छाड़
 जातिसूचक | जातिगत गाली | casteist slur* | casteist abuse*
 जातीय हिंसा | जातीय संघर्ष | जातिगत हिंसा | जाति के ताने | caste violence | caste clash* | caste crime* | caste killing* | caste atrocit*
 एससी-एसटी एक्ट | एससी/एसटी एक्ट | एससी एक्ट | sc-st एक्ट | sc/st एक्ट | अत्याचार निवारण | sc/st act | sc-st act | atrocities act
@@ -47,7 +47,7 @@
 महिला | women* | दहेज | dowry | पॉक्सो | pocso | दुष्कर्म | rape | तीन तलाक | गुजारा भत्ता | मातृत्व | maternity + @बड़ीअदालत
 
 [🎓 शिक्षा, छात्र और नौकरी]
-@वंचित | @आंबेडकर + छात्र | छात्रा | छात्रवृत्ति | स्कॉलरशिप | विश्वविद्यालय | यूनिवर्सिटी | कॉलेज | स्कूल | हॉस्टल | छात्रावास | आईआईटी | एम्स | जेएनयू | बीएचयू | आत्महत्या | फेलोशिप | फीस | भर्ती | नौकरी | student* | scholar* | universit* | college* | school* | hostel* | iit* | aiims | jnu | fellowship* | suicide* | recruitment | jobs ! क्विज | quiz | भ्रमण | दीक्षांत | convocation
+@वंचित | @आंबेडकर + छात्र | छात्रा | छात्रवृत्ति | स्कॉलरशिप | विश्वविद्यालय | यूनिवर्सिटी | कॉलेज | स्कूल | हॉस्टल | छात्रावास | आईआईटी | एम्स | जेएनयू | बीएचयू | आत्महत्या | फेलोशिप | फीस | भर्ती | नौकरी | student* | scholar* | universit* | college* | school* | hostel* | iit* | aiims | jnu | fellowship* | suicide* | recruitment | jobs ! क्विज | quiz | व्याख्यान | भ्रमण | दीक्षांत | convocation
 नॉट फाउंड सूटेबल | not found suitable | none found suitable | बैकलॉग | backlog vacanc* | रोस्टर | roster | लेटरल एंट्री | lateral entry | जाति प्रमाण पत्र | caste certificate* | यूजीसी | ugc
 रोहित वेमुला | पायल तड़वी | दर्शन सोलंकी | rohith vemula | rohith act | payal tadvi
 
@@ -66,8 +66,8 @@
 
 [♀️ महिला हिंसा: गंभीर मामले]
 गैंगरेप | सामूहिक दुष्कर्म | सामूहिक बलात्कार | gangrape* | gang-rape* | gang rape*
-@यौनहिंसा + @रसूखदार
-@यौनहिंसा + हत्या | मौत | आत्महत्या | जिंदा | प्रदर्शन | एनकाउंटर | फांसी | दोषमुक्त | murder* | killed | dies | death | suicide | protest* | acquit*
+@यौनहिंसा + @रसूखदार ! आरक्षण | संविधान | reservation | quota
+@यौनहिंसा + हत्या | मौत | आत्महत्या | जिंदा | प्रदर्शन | एनकाउंटर | फांसी | दोषमुक्त | murder* | killed | dies | death | suicide | protest* | acquit* ! आरक्षण | संविधान | reservation | quota
 
 [🏳️‍🌈 ट्रांसजेंडर और LGBTQ+]
 @ट्रांस + हत्या | हमला | अधिकार | भेदभाव | विधेयक | कानून | पहली | नौकरी | आरक्षण | आत्महत्या | बोर्ड | नीति | murder* | attack* | right* | discriminat* | bill | law | act | first | job* | quota | reservation | suicide* | policy | board | marriage
@@ -111,4 +111,4 @@
 [~♀️ महिला: अधिकार, दहेज और यौन हिंसा]
 महिला आरक्षण | महिला आयोग | women's commission | ncw | मातृत्व अवकाश | maternity leave | पॉश एक्ट | posh act | बाल विवाह | child marriage* | भ्रूण हत्या | menstrual leave | आशा कार्यकर्ता | आंगनबाड़ी | asha worker* | anganwadi*
 दहेज | dowry + हत्या | मौत | जहर | जलाया | death* | killed | dead | dies | dying
-@यौनहिंसा + नाबालिग | बच्ची | किशोरी | मासूम | minor | child
+@यौनहिंसा + नाबालिग | बच्ची | किशोरी | मासूम | minor | child ! आरक्षण | संविधान | reservation | quota
