@@ -27,8 +27,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime, parsedate_to_datetime
+from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -38,6 +39,7 @@ SEARCHES = int(os.environ.get("SEARCHES", "10"))
 GAP = float(os.environ.get("GAP", "2.5"))
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 NyayDarpan/1.0"
 NOW = time.time()
+IST = timezone(timedelta(hours=5, minutes=30))
 
 
 # ---------------------------------------------------------------- कॉन्फ़िग
@@ -115,6 +117,15 @@ def prep(text):
     if PLACE and not (CONTEXT and CONTEXT.search(t)):
         t = PLACE.sub(" | ", t)
     return t
+
+
+STATES = [(i, compile_words(w)) for i, _n, w in CFG.get("states", [])]
+
+
+def states_of(title):
+    """शीर्षक में आए राज्यों/ज़िलों से राज्य; यह सिर्फ़ यहीं तय होता है, डैशबोर्ड it.st पढ़ता है।"""
+    t = norm(title)
+    return [i for i, rx in STATES if rx.search(t)]
 
 
 def classify(text):
@@ -440,10 +451,10 @@ def load_previous(name):
         try:
             return json.loads(fetch(url.rsplit("/", 1)[0] + "/" + name, timeout=30, tries=3))
         except urllib.error.HTTPError as e:
-            if e.code != 404 and name == "news.json":
+            if e.code != 404 and name in ("news.json", "history.json"):
                 sys.exit(f"पिछला डेटा अभी नहीं मिला ({e.code}); 7 दिन का इतिहास बचाने के लिए यह अपडेट छोड़ा गया")
         except Exception as e:  # noqa: BLE001
-            if name == "news.json":
+            if name in ("news.json", "history.json"):
                 sys.exit(f"पिछला डेटा अभी नहीं मिला ({e}); 7 दिन का इतिहास बचाने के लिए यह अपडेट छोड़ा गया")
     try:
         with open(os.path.join(DATA, name), encoding="utf-8") as f:
@@ -464,6 +475,7 @@ def merge(prev, fresh):
             it["topics"], it["k"] = classify(it["title"])
         if not it["topics"]:
             continue
+        it["st"] = states_of(it["title"])
         old = out.get(it["id"])
         if not old:
             out[it["id"]] = it
@@ -498,6 +510,59 @@ def collapse(items):
     return out
 
 
+def day_of(ts):
+    return datetime.fromtimestamp(ts, IST).strftime("%Y-%m-%d")
+
+
+def record(items, had):
+    """हर दिन की गिनती, हमेशा के लिए। ख़बरें 7 दिन बाद हटती हैं, इसलिए पिछले 6 दिन ही दोबारा गिने जाते हैं; पुराने दिन जस के तस।
+    backup/history.json repo में हफ़्तेवार प्रति है, ताकि प्रकाशित फ़ाइल कभी खो जाए तो रिकॉर्ड बचा रहे।"""
+    days = {}
+    try:
+        with open(os.path.join(ROOT, "backup", "history.json"), encoding="utf-8") as f:
+            days.update(json.load(f).get("days", {}))
+    except (OSError, ValueError):
+        pass
+    live = load_previous("history.json").get("days", {})
+    if had and not live:
+        sys.exit("रिकॉर्ड (history.json) अभी नहीं मिला; उसे बचाने के लिए यह अपडेट छोड़ा गया")
+    days.update(live)
+    first = day_of(NOW - (KEEP_DAYS - 1) * 86400)
+    now = {}
+    for it in items:
+        d = day_of(it["ts"])
+        if d < first:
+            continue
+        row = now.setdefault(d, {"n": 0, "t": {}, "s": {}, "k": {}})
+        row["n"] += 1
+        for key, vals in (("t", it["topics"]), ("s", it.get("st", [])), ("k", it.get("k", []))):
+            for v in vals:
+                row[key][v] = row[key].get(v, 0) + 1
+    days.update(now)
+    return dict(sorted(days.items()))
+
+
+SITE = "https://" + "{}.github.io/{}/".format(*CFG["repo"].split("/"))
+
+
+def write_feeds(items, gen):
+    """RSS: सभी विषयों की data/feed.xml और हर विषय की data/feed-<id>.xml"""
+    def one(name, title, rows):
+        out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>', f"<title>{escape(title)}</title><link>{escape(SITE)}</link><language>hi</language>",
+               "<description>सामाजिक न्याय की ख़बरें, शीर्षक और मूल लेख का लिंक</description>", f"<lastBuildDate>{format_datetime(gen)}</lastBuildDate>"]
+        for it in rows[:60]:
+            when = format_datetime(datetime.fromtimestamp(it["ts"], timezone.utc))
+            out.append(f'<item><title>{escape(it["title"])}</title><link>{escape(it["url"])}</link><guid isPermaLink="false">{it["id"]}</guid><pubDate>{when}</pubDate>'
+                       f'<description>{escape("स्रोत: " + it["src"])}</description></item>')
+        out.append("</channel></rss>")
+        text = re.sub("[\x00-\x08\x0b\x0c\x0e-\x1f]", "", "\n".join(out))
+        with open(os.path.join(DATA, name), "w", encoding="utf-8") as f:
+            f.write(text)
+    one("feed.xml", "न्याय दर्पण", items)
+    for t in TOPICS:
+        one(f"feed-{t['id']}.xml", "न्याय दर्पण: " + t["name"], [i for i in items if t["id"] in i["topics"]])
+
+
 def self_test():
     try:
         import test_classify
@@ -516,7 +581,8 @@ def write_json(name, obj):
 
 
 def main():
-    prev = load_previous("news.json").get("items", [])
+    before = load_previous("news.json")
+    prev = before.get("items", [])
     last = {r["name"]: r.get("last", 0) for r in load_previous("status.json").get("sources", [])}
     print(f"पिछला डेटा: {len(prev)} ख़बरें")
     fresh, status = [], []
@@ -538,7 +604,10 @@ def main():
 
     items = collapse([i for i in merge(prev, fresh) if acceptable(i["title"], i["dom"], i.get("k", []), i["ts"])])
     gen = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    write_json("news.json", {"generated": gen, "count": len(items), "items": items})
+    days = record(items, before.get("rec"))
+    write_json("history.json", {"generated": gen, "days": days})
+    write_json("news.json", {"generated": gen, "count": len(items), "rec": 1, "items": items})
+    write_feeds(items, datetime.now(timezone.utc))
     status.sort(key=lambda s: (s["ok"], s["name"]))
     write_json("status.json", {"generated": gen, "sources": status, "quality": {**dict(QUALITY), "tests": self_test()}})
     ok = sum(s["ok"] and not s.get("wait") for s in status)

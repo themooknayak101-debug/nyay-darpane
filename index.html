@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#304862">
 <meta name="app-version" content="dev">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="न्याय दर्पण" href="data/feed.xml">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="न्याय दर्पण">
@@ -25,6 +26,8 @@
   - places/context: नायक के नाम के ठीक बाद जगह का शब्द हो (अंबेडकर चौक, बुद्ध सेतु) तो नाम नहीं गिना जाता,
             जब तक शीर्षक में context का शब्द न हो (अंबेडकर पार्क में प्रतिमा खंडित)
   - mask: भ्रामक वाक्यांश जिन्हें मिलान से पहले हटाया जाता है (जैसे "अंबेडकर नगर" ज़िला, "रेल आरक्षण")
+  - states: [id, नाम, [राज्य और ज़िलों के नाम]]; शीर्षक में नाम हो तो ख़बर उस राज्य की मानी जाती है।
+            दो अर्थ वाले नाम (गया, बस्ती, मंडी, कोटा, सागर) और दो राज्यों वाले ज़िले जानबूझकर नहीं रखे
   - days: ["माह-दिन", वर्ष, विवरण, tracker id]
   - sources: विश्वसनीय मीडिया डोमेन → हिंदी नाम (Google News के केवल इन्हीं स्रोतों की ख़बरें दिखेंगी)
   - feeds: सीधे RSS फ़ीड (इनसे चित्र भी मिलते हैं); type "video" = वीडियो
@@ -212,6 +215,32 @@
     {"name": "जनचौक", "url": "https://janchowk.com/feed/", "domain": "janchowk.com"},
     {"name": "मकतूब मीडिया", "url": "https://maktoobmedia.com/feed/", "domain": "maktoobmedia.com"},
     {"name": "अमर उजाला", "url": "https://www.amarujala.com/rss/india-news.xml", "domain": "amarujala.com"}
+  ],
+  "states": [
+    ["up", "उत्तर प्रदेश", ["यूपी", "उप्र", "उत्तर प्रदेश", "uttar pradesh", "up govt", "up police", "up election*", "लखनऊ", "lucknow", "कानपुर", "kanpur", "वाराणसी", "varanasi", "काशी", "आगरा", "agra", "मेरठ", "meerut", "प्रयागराज", "prayagraj", "इलाहाबाद", "allahabad", "गोरखपुर", "gorakhpur", "बरेली", "bareilly", "अलीगढ़", "aligarh", "मुरादाबाद", "moradabad", "सहारनपुर", "saharanpur", "गाजियाबाद", "ghaziabad", "नोएडा", "noida", "गौतमबुद्ध नगर", "झांसी", "jhansi", "मथुरा", "mathura", "अयोध्या", "ayodhya", "मुजफ्फरनगर", "muzaffarnagar", "उन्नाव", "unnao", "रायबरेली", "raebareli", "सुल्तानपुर", "sultanpur", "अमेठी", "amethi", "आजमगढ़", "azamgarh", "मऊ", "बलिया", "ballia", "गाजीपुर", "ghazipur", "जौनपुर", "jaunpur", "मिर्जापुर", "mirzapur", "सोनभद्र", "sonbhadra", "चंदौली", "भदोही", "कौशांबी", "फतेहपुर", "बांदा", "चित्रकूट", "महोबा", "जालौन", "ललितपुर", "इटावा", "etawah", "औरैया", "कन्नौज", "फर्रुखाबाद", "मैनपुरी", "फिरोजाबाद", "एटा", "कासगंज", "हाथरस", "hathras", "बुलंदशहर", "bulandshahr", "हापुड़", "बागपत", "शामली", "shamli", "बिजनौर", "bijnor", "अमरोहा", "संभल", "sambhal", "रामपुर", "rampur", "बदायूं", "badaun", "budaun", "पीलीभीत", "शाहजहांपुर", "लखीमपुर", "lakhimpur", "सीतापुर", "sitapur", "हरदोई", "hardoi", "बाराबंकी", "barabanki", "गोंडा", "बहराइच", "bahraich", "श्रावस्ती", "सिद्धार्थनगर", "संतकबीरनगर", "संत कबीर नगर", "महराजगंज", "कुशीनगर", "देवरिया", "deoria", "अंबेडकरनगर", "अंबेडकर नगर", "ambedkar nagar", "देवबंद", "deoband"]],
+    ["bihar", "बिहार", ["बिहार", "bihar", "पटना", "patna", "बोधगया", "bodh gaya", "गयाजी", "मुजफ्फरपुर", "muzaffarpur", "भागलपुर", "bhagalpur", "दरभंगा", "darbhanga", "पूर्णिया", "purnia", "बेगूसराय", "begusarai", "समस्तीपुर", "samastipur", "नालंदा", "nalanda", "नवादा", "nawada", "रोहतास", "सासाराम", "कैमूर", "भोजपुर", "बक्सर", "buxar", "सारण", "छपरा", "सिवान", "siwan", "गोपालगंज", "gopalganj", "चंपारण", "champaran", "सीतामढ़ी", "मधुबनी", "madhubani", "सुपौल", "सहरसा", "मधेपुरा", "अररिया", "araria", "किशनगंज", "kishanganj", "कटिहार", "katihar", "खगड़िया", "मुंगेर", "munger", "लखीसराय", "शेखपुरा", "जमुई", "jamui", "जहानाबाद", "अरवल", "वैशाली", "vaishali"]],
+    ["mp", "मध्य प्रदेश", ["मध्य प्रदेश", "मध्यप्रदेश", "एमपी", "मप्र", "madhya pradesh", "mp news", "भोपाल", "bhopal", "इंदौर", "indore", "जबलपुर", "jabalpur", "ग्वालियर", "gwalior", "उज्जैन", "ujjain", "रीवा", "rewa", "सतना", "satna", "छिंदवाड़ा", "chhindwara", "बालाघाट", "balaghat", "मंडला", "डिंडोरी", "शहडोल", "shahdol", "अनूपपुर", "उमरिया", "सिंगरौली", "singrauli", "कटनी", "दमोह", "damoh", "छतरपुर", "chhatarpur", "टीकमगढ़", "शिवपुरी", "shivpuri", "अशोकनगर", "विदिशा", "vidisha", "रायसेन", "सीहोर", "बैतूल", "betul", "होशंगाबाद", "नर्मदापुरम", "खंडवा", "khandwa", "बुरहानपुर", "burhanpur", "खरगोन", "khargone", "बड़वानी", "barwani", "झाबुआ", "jhabua", "अलीराजपुर", "रतलाम", "ratlam", "मंदसौर", "mandsaur", "नीमच", "देवास", "मुरैना", "morena", "भिंड", "श्योपुर", "sheopur", "दतिया"]],
+    ["cg", "छत्तीसगढ़", ["छत्तीसगढ़", "chhattisgarh", "रायपुर", "raipur", "बिलासपुर", "bilaspur", "दुर्ग", "भिलाई", "bhilai", "बस्तर", "bastar", "जगदलपुर", "jagdalpur", "दंतेवाड़ा", "dantewada", "सुकमा", "sukma", "बीजापुर", "bijapur", "नारायणपुर", "कांकेर", "kanker", "कोंडागांव", "कोरबा", "korba", "रायगढ़", "raigarh", "सरगुजा", "surguja", "अंबिकापुर", "जशपुर", "jashpur", "सूरजपुर", "राजनांदगांव", "कवर्धा", "धमतरी", "महासमुंद", "जांजगीर"]],
+    ["jh", "झारखंड", ["झारखंड", "jharkhand", "रांची", "ranchi", "जमशेदपुर", "jamshedpur", "धनबाद", "dhanbad", "बोकारो", "bokaro", "देवघर", "deoghar", "दुमका", "dumka", "गिरिडीह", "giridih", "हजारीबाग", "hazaribagh", "पलामू", "palamu", "गढ़वा", "लातेहार", "latehar", "चतरा", "खूंटी", "khunti", "गुमला", "gumla", "सिमडेगा", "लोहरदगा", "सिंहभूम", "singhbhum", "चाईबासा", "सरायकेला", "पाकुड़", "गोड्डा", "godda", "साहिबगंज"]],
+    ["rj", "राजस्थान", ["राजस्थान", "rajasthan", "जयपुर", "jaipur", "जोधपुर", "jodhpur", "उदयपुर", "udaipur", "बीकानेर", "bikaner", "अजमेर", "ajmer", "अलवर", "alwar", "भरतपुर", "bharatpur", "सीकर", "sikar", "नीमकाथाना", "झुंझुनूं", "jhunjhunu", "चूरू", "churu", "नागौर", "nagaur", "बाड़मेर", "barmer", "जैसलमेर", "jaisalmer", "जालोर", "jalore", "सिरोही", "डूंगरपुर", "dungarpur", "बांसवाड़ा", "banswara", "चित्तौड़गढ़", "chittorgarh", "भीलवाड़ा", "bhilwara", "टोंक", "दौसा", "dausa", "सवाई माधोपुर", "करौली", "karauli", "धौलपुर", "झालावाड़", "श्रीगंगानगर", "हनुमानगढ़"]],
+    ["hr", "हरियाणा", ["हरियाणा", "haryana", "गुरुग्राम", "gurugram", "फरीदाबाद", "faridabad", "हिसार", "hisar", "हांसी", "रोहतक", "rohtak", "करनाल", "karnal", "पानीपत", "panipat", "सोनीपत", "sonipat", "अंबाला", "ambala", "कुरुक्षेत्र", "kurukshetra", "कैथल", "kaithal", "जींद", "सिरसा", "sirsa", "फतेहाबाद", "भिवानी", "bhiwani", "झज्जर", "jhajjar", "रेवाड़ी", "rewari", "महेंद्रगढ़", "नूंह", "nuh", "पलवल", "palwal", "यमुनानगर", "पंचकूला"]],
+    ["pb", "पंजाब", ["पंजाब", "punjab", "लुधियाना", "ludhiana", "अमृतसर", "amritsar", "जालंधर", "jalandhar", "पटियाला", "patiala", "बठिंडा", "bathinda", "मोगा", "फिरोजपुर", "ferozepur", "होशियारपुर", "hoshiarpur", "गुरदासपुर", "gurdaspur", "पठानकोट", "pathankot", "तरनतारन", "tarn taran", "संगरूर", "sangrur", "बरनाला", "barnala", "मानसा", "फाजिल्का", "कपूरथला", "दोआबा", "नवांशहर", "मालेरकोटला", "malerkotla"]],
+    ["dl", "दिल्ली", ["दिल्ली", "delhi", "जेएनयू", "jnu"]],
+    ["uk", "उत्तराखंड", ["उत्तराखंड", "uttarakhand", "देहरादून", "dehradun", "हरिद्वार", "haridwar", "नैनीताल", "nainital", "हल्द्वानी", "haldwani", "ऊधमसिंह नगर", "ऊधम सिंह नगर", "रुद्रपुर", "अल्मोड़ा", "almora", "पिथौरागढ़", "चमोली", "टिहरी", "पौड़ी", "रुड़की"]],
+    ["hp", "हिमाचल प्रदेश", ["हिमाचल", "himachal", "शिमला", "shimla", "कांगड़ा", "kangra", "धर्मशाला", "सोलन", "सिरमौर", "sirmaur", "किन्नौर", "kinnaur"]],
+    ["jk", "जम्मू-कश्मीर", ["जम्मू", "कश्मीर", "jammu", "kashmir", "श्रीनगर", "srinagar", "अनंतनाग", "राजौरी", "पुंछ", "कठुआ", "महबूबा मुफ्ती"]],
+    ["mh", "महाराष्ट्र", ["महाराष्ट्र", "maharashtra", "मुंबई", "mumbai", "पुणे", "pune", "नागपुर", "nagpur", "नासिक", "nashik", "कोल्हापुर", "kolhapur", "सोलापुर", "solapur", "बीड", "परभणी", "parbhani", "जालना", "लातूर", "latur", "नांदेड़", "nanded", "अमरावती", "amravati", "गढ़चिरौली", "gadchiroli", "यवतमाल", "कोरेगांव भीमा", "भीमा कोरेगांव", "koregaon", "मराठवाड़ा", "marathwada", "विदर्भ", "ठाणे", "thane"]],
+    ["gj", "गुजरात", ["गुजरात", "gujarat", "अहमदाबाद", "ahmedabad", "सूरत", "surat", "वडोदरा", "vadodara", "राजकोट", "rajkot", "भावनगर", "जामनगर", "जूनागढ़", "junagadh", "गांधीनगर", "gandhinagar", "बनासकांठा", "मेहसाणा", "नर्मदा जिला", "दाहोद", "dahod"]],
+    ["wb", "पश्चिम बंगाल", ["पश्चिम बंगाल", "बंगाल", "west bengal", "bengal", "कोलकाता", "kolkata", "मुर्शिदाबाद", "murshidabad", "मालदा", "malda", "सिलीगुड़ी", "siliguri", "पुरुलिया", "purulia", "संदेशखाली"]],
+    ["od", "ओडिशा", ["ओडिशा", "उड़ीसा", "odisha", "orissa", "भुवनेश्वर", "bhubaneswar", "कटक", "cuttack", "कंधमाल", "kandhamal", "मलकानगिरी", "malkangiri", "कोरापुट", "koraput", "रायगड़ा", "rayagada", "मयूरभंज", "mayurbhanj", "सुंदरगढ़", "कालाहांडी", "kalahandi", "बालासोर", "balasore"]],
+    ["as", "असम", ["असम", "assam", "गुवाहाटी", "guwahati", "धुबरी", "dhubri", "बोडोलैंड", "bodoland", "सिलचर", "silchar"]],
+    ["ne", "पूर्वोत्तर के राज्य", ["मणिपुर", "manipur", "मेघालय", "meghalaya", "मिजोरम", "mizoram", "नागालैंड", "nagaland", "त्रिपुरा", "tripura", "अरुणाचल", "arunachal", "सिक्किम", "sikkim", "पूर्वोत्तर", "इंफाल", "imphal", "शिलांग", "shillong"]],
+    ["tn", "तमिलनाडु", ["तमिलनाडु", "tamil nadu", "चेन्नई", "chennai", "मदुरै", "madurai", "कोयंबटूर", "coimbatore", "तिरुनेलवेली", "tirunelveli", "वेंगईवयल", "vengaivayal", "थूथुकुडी", "thoothukudi", "tiruchy", "tiruchirappalli", "villupuram", "dharmapuri"]],
+    ["ka", "कर्नाटक", ["कर्नाटक", "karnataka", "बेंगलुरु", "बेंगलूरु", "bengaluru", "bangalore", "मैसूर", "mysuru", "mysore", "कलबुर्गी", "kalaburagi", "बेलगावी", "belagavi", "हुबली", "hubballi", "गदग", "gadag", "रायचूर", "raichur", "कोप्पल", "koppal", "mangaluru", "udupi"]],
+    ["kl", "केरल", ["केरल", "kerala", "तिरुवनंतपुरम", "thiruvananthapuram", "कोच्चि", "kochi", "वायनाड", "wayanad", "कोझिकोड", "kozhikode", "पलक्कड़", "palakkad", "अट्टापडी", "attappadi", "idukki", "sabarimala", "सबरीमाला"]],
+    ["tg", "तेलंगाना", ["तेलंगाना", "telangana", "हैदराबाद", "hyderabad", "वारंगल", "warangal", "आदिलाबाद", "adilabad", "खम्मम", "khammam", "निजामाबाद", "nizamabad"]],
+    ["ap", "आंध्र प्रदेश", ["आंध्र", "andhra", "विजयवाड़ा", "vijayawada", "विशाखापत्तनम", "visakhapatnam", "तिरुपति", "tirupati", "गुंटूर", "guntur", "ongole", "ओंगोल", "kurnool", "nellore"]],
+    ["goa", "गोवा", ["गोवा", "goa", "पणजी", "panaji"]]
   ],
   "places": ["पार्क", "चौक", "चौराहा", "चौराहे", "तिराहा", "तिराहे", "सर्किल", "कॉलोनी", "नगर", "मार्ग", "रोड", "पथ", "सेतु", "पुल", "एयरपोर्ट", "हवाई अड्डा", "स्टेडियम", "मेट्रो", "स्टेशन", "अस्पताल", "विश्वविद्यालय", "यूनिवर्सिटी", "कॉलेज", "महाविद्यालय", "विद्यालय", "स्कूल", "हाउस", "थाना", "बस्ती", "मोहल्ला", "वार्ड", "टर्मिनल", "जेल", "चिड़ियाघर", "उद्यान", "वाटिका", "गेट", "भवन",
     "मेडिकल कॉलेज", "मेडिकल", "इंजीनियरिंग", "इंस्टीट्यूट", "संस्थान", "medical college", "medical", "engineering", "institute",
@@ -471,6 +500,8 @@ aside .kws{margin-top:12px}aside .lnk{border:0;background:none;color:var(--link)
 .bar{display:grid;grid-template-columns:10em minmax(0,1fr) 3em;gap:12px;align-items:center;background:none;border:0;min-height:36px;padding:0;text-align:left;font-size:15.5px}.bar:hover span:first-child{text-decoration:underline}
 .bar .t{height:12px;background:var(--tint)}.bar .t i{display:block;height:100%;background:var(--c);border-radius:0 4px 4px 0}
 .bar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.bars.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}#stBars .bar{--c:light-dark(#304862,#8fb4d9);grid-template-columns:8.6em minmax(0,1fr) 2.6em}
+.recT{display:flex;gap:8px;margin-top:12px}.fig.rec{height:auto}.rb{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--rule)}.rb i{flex:1 1 0;max-width:46px;background:var(--c)}.rl{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px;margin-top:6px}
 .scr{overflow-x:auto}.heat{border-collapse:separate;border-spacing:2px;width:100%;margin-top:10px;font-size:14.5px;font-variant-numeric:tabular-nums}
 .heat th{font-weight:400;color:var(--muted);text-align:center;padding:4px;white-space:nowrap}.heat th:first-child{text-align:left;color:var(--ink);padding-right:12px}
 .heat td{text-align:center;height:36px;min-width:46px;background:color-mix(in srgb,light-dark(#304862,#8fb4d9) calc(var(--v)*100%),var(--tint))}.heat td.d{color:light-dark(#fff,#131d29)}
@@ -531,7 +562,7 @@ button,a,select,input,summary{touch-action:manipulation;-webkit-tap-highlight-co
  .li{grid-template-columns:minmax(0,1fr);gap:4px}.li>time{display:none}.li .acts{justify-self:end}
  .moreRow .btn{width:100%;justify-content:center;min-height:50px}.word{min-height:42px}.words{gap:0 16px}aside{display:flex}
  .pg{padding-top:20px}.pg-h{margin-bottom:18px}.addkw{width:100%}.addkw input{flex:1;max-width:none}.tg{margin-bottom:32px}.tile{padding:14px 0 12px}.tile .nm{font-size:24px}.tools .btn{flex:1 1 45%;justify-content:center;padding-inline:10px}.fig{height:240px}.an{gap:36px}
- .kpis{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:32px}.kpi{padding:12px 14px}.kpi:nth-child(odd){padding-left:0;border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}.bar{grid-template-columns:8.4em minmax(0,1fr) 2.4em}
+ .bars.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:32px}.kpi{padding:12px 14px}.kpi:nth-child(odd){padding-left:0;border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}.bar{grid-template-columns:8.4em minmax(0,1fr) 2.4em}
  .bar2{bottom:calc(var(--tab) + 10px)}.up,.toast{bottom:calc(var(--tab) + 14px)}.up{right:14px}body:has(#ib:not([hidden])) .toast{bottom:calc(var(--tab) + 98px)}
  #pos{margin:auto 0 0;width:100%;max-height:94dvh;border-radius:16px 16px 0 0}.pg2{grid-template-columns:minmax(0,1fr);gap:12px}.pg2 .seg{flex-wrap:nowrap;overflow-x:auto}#pc{max-height:46dvh}.psB .btn{flex:1 1 28%;padding-inline:6px;font-size:15px}.psB{position:sticky;bottom:0;background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin-top:0}
  #sheet{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0}.sh{padding:4px 18px calc(24px + env(safe-area-inset-bottom))}
@@ -558,6 +589,8 @@ button,a,select,input,summary{touch-action:manipulation;-webkit-tap-highlight-co
  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
  <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 5.5h.01M12 12h.01M12 18.5h.01" stroke-width="3.2"/></symbol>
+ <symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14M6 18h.01"/></symbol>
+ <symbol id="i-reel" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M9 5l-2 5M15 5l-2 5M10.5 12.8v3.6l3-1.8z"/></symbol>
  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></symbol>
@@ -605,6 +638,7 @@ button,a,select,input,summary{touch-action:manipulation;-webkit-tap-highlight-co
    <div class="fg fgw"><span class="flab">समय</span><div class="seg" id="winSeg" role="group" aria-label="समय-सीमा"><button data-w="1">1 घंटा</button><button data-w="6">6 घंटे</button><button data-w="12">12 घंटे</button><button data-w="24">24 घंटे</button><button data-w="72">3 दिन</button><button data-w="168">7 दिन</button></div></div>
    <div class="fg"><span class="flab">भाषा</span><div class="seg" id="langSeg" role="group" aria-label="भाषा"><button data-l="all">दोनों</button><button data-l="hi">हिंदी</button><button data-l="en">अंग्रेज़ी</button></div></div>
    <div class="fg"><span class="flab">दृश्य</span><div class="seg" id="viewSeg" role="group" aria-label="दृश्य"><button data-v="cards">कार्ड</button><button data-v="list">सूची</button><button data-v="board">विषय-पट</button></div></div>
+   <label class="fg"><span class="flab">राज्य</span><select class="sel" id="stSel"></select></label>
    <label class="fg"><span class="flab">स्रोत</span><select class="sel" id="srcSel"></select></label>
   </div>
   <div class="layout">
@@ -619,7 +653,7 @@ button,a,select,input,summary{touch-action:manipulation;-webkit-tap-highlight-co
     <section><h2>चर्चित शब्द</h2><div class="words" id="words"></div></section>
     <section><h2>सबसे सक्रिय स्रोत</h2><ul class="srcs" id="srcList"></ul></section>
     <section><h2>साझा करें</h2><p class="sub">जो ख़बरें अभी चुनी हैं, वही जाएँगी।</p>
-     <div class="tools"><button class="btn" id="bShare"><svg class="i"><use href="#i-share"/></svg>व्हाट्सऐप सारांश</button><button class="btn" id="bDigest"><svg class="i"><use href="#i-copy"/></svg>शीर्ष 10 कॉपी करें</button><button class="btn" id="bLink"><svg class="i"><use href="#i-link"/></svg>दृश्य का लिंक</button><button class="btn" id="bCsv"><svg class="i"><use href="#i-down"/></svg>CSV डाउनलोड करें</button></div></section>
+     <div class="tools"><button class="btn" id="bShare"><svg class="i"><use href="#i-share"/></svg>व्हाट्सऐप सारांश</button><button class="btn" id="bDigest"><svg class="i"><use href="#i-copy"/></svg>शीर्ष 10 कॉपी करें</button><button class="btn" id="bLink"><svg class="i"><use href="#i-link"/></svg>दृश्य का लिंक</button><button class="btn" id="bRss"><svg class="i"><use href="#i-rss"/></svg>RSS फ़ीड</button><button class="btn" id="bCsv"><svg class="i"><use href="#i-down"/></svg>CSV डाउनलोड करें</button></div></section>
    </aside>
   </div>
  </div>
@@ -637,6 +671,8 @@ button,a,select,input,summary{touch-action:manipulation;-webkit-tap-highlight-co
   <div class="an">
    <section id="timeline"><h2>समय के साथ ख़बरें</h2><p class="sub" id="chartSub"></p><div class="fig" id="fig"><svg id="chart" role="img" aria-label="समय के अनुसार ख़बरों की संख्या"></svg></div><div class="legend" id="legend"></div></section>
    <section><h2>किस विषय पर कितनी</h2><p class="sub">एक ख़बर कई विषयों में हो सकती है।</p><div class="bars" id="topicBars"></div></section>
+   <section id="stSec"><h2>किस राज्य से कितनी</h2><p class="sub" id="stSub"></p><div class="bars two" id="stBars"></div></section>
+   <section id="rec" hidden><h2>महीनों का रिकॉर्ड</h2><p class="sub" id="recSub"></p><div class="recT"><select class="sel" id="recT" aria-label="विषय"></select><button class="btn" id="recC"><svg class="i"><use href="#i-down"/></svg>CSV</button></div><div class="fig rec" id="recF"></div></section>
    <section><h2>सात दिन का नक़्शा</h2><p class="sub">गहरा रंग यानी ज़्यादा ख़बरें। दिन भारतीय समय से।</p><div class="scr" id="heat"></div></section>
    <section class="health" id="health"><h2>डेटा की गुणवत्ता</h2><p class="sub" id="hSub"></p><div id="hBody"></div></section>
   </div>
@@ -663,6 +699,7 @@ const LS = {get(k,d){try{const v=localStorage.getItem('nd:'+k);return v==null?d:
             set(k,v){try{localStorage.setItem('nd:'+k,JSON.stringify(v))}catch(e){}}};
 const nf = new Intl.NumberFormat('hi-IN');
 const TOPICS = CFG.topics, TMAP = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+const STATES = CFG.states || [], SMAP = Object.fromEntries(STATES.map(s => [s[0], s[1]]));
 const HOUR = 3600e3;
 
 /* ---------- वर्गीकरण (fetch_news.py में हूबहू यही तर्क है; बदलें तो दोनों जगह बदलें) ---------- */
@@ -721,7 +758,7 @@ function readView() {
   const shared = [...p.keys()].length > 0, pref = (h, k, d) => p.get(h) || (shared ? d : LS.get(k, d)), ok = (v, list) => list.includes(v) ? v : list[0];
   const v = {
     win: ok(+pref('w', 'win', 24), [24, 1, 6, 12, 72, 168]), topics: new Set(pref('t', 'topics', '').split(',').filter(x => TMAP[x])), kws: new Set((p.get('k') || '').split(',').filter(x => KMAP[x])),
-    lang: ok(pref('l', 'lang', 'all'), ['all', 'hi', 'en']), src: p.get('s') || 'all', q: p.get('q') || '', view: ok(pref('v', 'view', 'cards'), ['cards', 'list', 'board']), tab: ok(p.get('tab'), ['news', 'ideas', 'stats'])
+    st: SMAP[p.get('st')] ? p.get('st') : 'all', lang: ok(pref('l', 'lang', 'all'), ['all', 'hi', 'en']), src: p.get('s') || 'all', q: p.get('q') || '', view: ok(pref('v', 'view', 'cards'), ['cards', 'list', 'board']), tab: ok(p.get('tab'), ['news', 'ideas', 'stats'])
   };
   return {v, ids, linked: shared ? prefsOf(v) : {}};
 }
@@ -750,7 +787,7 @@ function addItems(list, mark) {
     if (!old) { S.items.set(it.id, it); n++; if (mark) S.fresh.add(it.id); }
     else {
       old.topics = [...new Set([...old.topics, ...it.topics])]; old.k = [...new Set([...old.k, ...it.k])];
-      if (!old.img && it.img) old.img = it.img;
+      if (!old.img && it.img) old.img = it.img; if (it.st) old.st = it.st;
       if (old.url.includes('news.google.') && !it.url.includes('news.google.')) { old.url = it.url; old.src = it.src; old.dom = it.dom; }
     }
   }
@@ -864,6 +901,7 @@ function base(ignore, shift, win) {
     && (ignore === 'topic' || !S.topics.size || it.topics.some(x => S.topics.has(x)))
     && (ignore === 'kw' || !(S.kws.size + S.mine.size) || kwHit(it))
     && (ignore === 'lang' || S.lang === 'all' || it.lang === S.lang)
+    && (ignore === 'st' || S.st === 'all' || (it.st || []).includes(S.st))
     && (ignore === 'src' || S.src === 'all' || it.src === S.src)
     && qHit(it)).sort((a, b) => b.ts - a.ts);
 }
@@ -903,7 +941,7 @@ function isNew(it) { return S.fresh.has(it.id) || it.ts * 1000 > prevVisit; }
 function actsHtml(it) {
   const sv = SAVED.has(it.id), id = esc(it.id), share = encodeURIComponent(it.title + '\n' + it.src + '\n' + it.url);
   const b = (act, icon, t, x) => `<button data-act="${act}" data-id="${id}" title="${t}" aria-label="${t}"${x || ''}><svg class="i"><use href="#i-${icon}"/></svg></button>`, m = (act, icon, t) => `<button data-act="${act}" data-id="${id}"><svg class="i"><use href="#i-${icon}"/></svg>${t}</button>`;
-  return `<div class="acts">${b('save', 'star', sv ? 'सहेजे से हटाएँ' : 'सहेजें', ` class="${sv ? 'on' : ''}" aria-pressed="${sv}"`)}<a href="https://wa.me/?text=${share}" target="_blank" rel="noopener" title="व्हाट्सऐप पर भेजें" aria-label="व्हाट्सऐप पर भेजें"><svg class="i"><use href="#i-share"/></svg></a>${b('poster', 'poster', 'पोस्टर बनाएँ')}<details class="am"><summary title="और" aria-label="और विकल्प"><svg class="i"><use href="#i-more"/></svg></summary><div class="amx">${m('copy', 'copy', 'लिंक कॉपी करें')}${m('say', 'sound', 'शीर्षक सुनें')}${m('wrong', 'flag', 'गलत विषय में है, हटाएँ')}</div></details></div>`;
+  return `<div class="acts">${b('save', 'star', sv ? 'सहेजे से हटाएँ' : 'सहेजें', ` class="${sv ? 'on' : ''}" aria-pressed="${sv}"`)}<a href="https://wa.me/?text=${share}" target="_blank" rel="noopener" title="व्हाट्सऐप पर भेजें" aria-label="व्हाट्सऐप पर भेजें"><svg class="i"><use href="#i-share"/></svg></a>${b('poster', 'poster', 'पोस्टर बनाएँ')}<details class="am"><summary title="और" aria-label="और विकल्प"><svg class="i"><use href="#i-more"/></svg></summary><div class="amx">${m('reel', 'reel', 'रील की स्क्रिप्ट बनाएँ')}${m('copy', 'copy', 'लिंक कॉपी करें')}${m('say', 'sound', 'शीर्षक सुनें')}${m('wrong', 'flag', 'गलत विषय में है, हटाएँ')}</div></details></div>`;
 }
 function metaHtml(it) {
   return `<div class="meta"><img src="${fav(it.dom)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="src">${esc(it.src)}</span><time data-ts="${it.ts}" datetime="${new Date(it.ts * 1000).toISOString()}" title="${esc(fmtD.format(it.ts * 1000))}">${ago(it.ts * 1000)}</time>${multi(it)}${isNew(it) ? '<span class="new">नया</span>' : ''}</div>`;
@@ -989,7 +1027,7 @@ function renderBar() {
   const f = []; const add = (k, v, n) => f.push(`<button class="fx" data-fx="${k}" data-fv="${esc(v)}" title="यह फ़िल्टर हटाएँ">${esc(n)}</button>`);
   for (const t of S.topics) add('t', t, TMAP[t].name); for (const k of S.kws) add('k', k, KMAP[k].name); for (const w of S.mine) add('m', w, w);
   if (S.newIds && !S.savedOnly) add('n', '', 'सिर्फ़ नई ख़बरें');
-  if (S.hr) add('h', '', hourName(+hourFmt.format(S.hr * 1000)) + ' बजे'); if (S.lang !== 'all') add('l', '', S.lang === 'hi' ? 'हिंदी' : 'अंग्रेज़ी'); if (S.src !== 'all') add('s', '', S.src); if (S.q.trim()) add('q', '', 'खोज: ' + S.q.trim());
+  if (S.hr) add('h', '', hourName(+hourFmt.format(S.hr * 1000)) + ' बजे'); if (S.lang !== 'all') add('l', '', S.lang === 'hi' ? 'हिंदी' : 'अंग्रेज़ी'); if (S.src !== 'all') add('s', '', S.src); if (S.st !== 'all') add('st', '', SMAP[S.st]); if (S.q.trim()) add('q', '', 'खोज: ' + S.q.trim());
   if (S.savedOnly) f.length = 0;
   $('#fbar').innerHTML = `<span><b>${nf.format(CUR.length)}</b> ${S.savedOnly ? 'सहेजी हुई ख़बरें' : 'ख़बरें, ' + (S.newIds ? 'अभी आईं' : S.hr ? 'चुने हुए घंटे में' : winName() + ' में')}</span>${f.join('')}${f.length > 1 ? '<button class="fx" data-act="reset">सब हटाएँ</button>' : ''}<span class="grow"></span>${S.savedOnly ? '' : `<label><input type="checkbox" id="mo"${S.multiOnly ? ' checked' : ''}>केवल कई स्रोतों वाली</label><label><input type="checkbox" id="hr"${S.hideRead ? ' checked' : ''}>पढ़ी हुई छिपाएँ</label>`}`;
 }
@@ -1019,6 +1057,8 @@ function renderChips() {
   $('#topicChips').innerHTML = `<button class="chip all" aria-pressed="${!S.topics.size}" data-t="">सभी विषय <small>${nf.format(pool.length)}</small></button>` +
     TOPICS.map(t => `<button class="chip" style="--c:${t.color}" aria-pressed="${S.topics.has(t.id)}" data-t="${t.id}"><i></i>${esc(t.name)} <small>${nf.format(cnt[t.id] || 0)}</small></button>`).join('');
   const sp = base('src'), sc = {}; for (const it of sp) sc[it.src] = (sc[it.src] || 0) + 1;
+  const tp = base('st'), stc = {}; for (const it of tp) for (const x of it.st || []) stc[x] = (stc[x] || 0) + 1;
+  $('#stSel').innerHTML = `<option value="all">सभी राज्य</option>` + STATES.filter(s => stc[s[0]] || s[0] === S.st).sort((a, b) => (stc[b[0]] || 0) - (stc[a[0]] || 0)).map(s => `<option value="${s[0]}"${s[0] === S.st ? ' selected' : ''}>${esc(s[1])} (${nf.format(stc[s[0]] || 0)})</option>`).join('');
   const names = Object.keys(sc).sort((a, b) => sc[b] - sc[a]); if (S.src !== 'all' && !sc[S.src]) names.unshift(S.src);
   $('#srcSel').innerHTML = `<option value="all">सभी स्रोत (${nf.format(names.length)})</option>` + names.map(n => `<option value="${esc(n)}"${n === S.src ? ' selected' : ''}>${esc(n)} (${nf.format(sc[n] || 0)})</option>`).join('');
   for (const b of document.querySelectorAll('#winSeg button')) b.setAttribute('aria-pressed', +b.dataset.w === S.win);
@@ -1046,7 +1086,21 @@ function renderStats() {
   const ss = Object.entries(srcs).sort((a, b) => b[1] - a[1]).slice(0, 8), dom = {}; for (const it of L) dom[it.src] = it.dom;
   $('#srcList').innerHTML = ss.map(([n, c]) => `<li><button data-src="${esc(n)}"><img src="${fav(dom[n])}" alt="" loading="lazy" referrerpolicy="no-referrer">${esc(n)}<span class="n">${nf.format(c)}</span></button></li>`).join('') || '<li class="sub">—</li>';
   $('#anSub').textContent = 'चुने हुए फ़िल्टर पर आधारित: ' + (S.savedOnly ? 'सहेजी ख़बरें' : winName()) + (S.topics.size ? ', ' + [...S.topics].map(t => TMAP[t].name).join(', ') : '') + '।';
-  renderWords(L); if (S.tab === 'stats') { drawChart(); renderHeat(); }
+  renderWords(L); if (S.tab === 'stats') { drawChart(); renderHeat(); renderRec(); }
+  const SP = S.savedOnly ? L : base('st'), sc = {}; let known = 0; for (const it of SP) { const a = it.st || []; if (a.length) known++; for (const x of a) sc[x] = (sc[x] || 0) + 1; }
+  const SL = STATES.filter(s => sc[s[0]]).sort((a, b) => sc[b[0]] - sc[a[0]]), sm = SL.length ? sc[SL[0][0]] : 1; $('#stSec').hidden = !SL.length;
+  $('#stSub').textContent = `${nf.format(SP.length)} में से ${nf.format(known)} ख़बरों के शीर्षक में राज्य या ज़िले का नाम मिला। ज़्यादा ख़बरें यानी ज़्यादा कवरेज, ज़रूरी नहीं कि ज़्यादा घटनाएँ। राज्य दबाकर उसकी ख़बरें पढ़ें।`;
+  $('#stBars').innerHTML = SL.slice(0, 16).map(s => `<button class="bar" data-st="${s[0]}" aria-pressed="${S.st === s[0]}"><span>${esc(s[1])}</span><span class="t"><i style="width:${(sc[s[0]] / sm * 100).toFixed(1)}%"></i></span><span class="n">${nf.format(sc[s[0]])}</span></button>`).join('');
+}
+/* महीनों का रिकॉर्ड: data/history.json में हर दिन की गिनती; 7 दिन के बाद ख़बरें हटती हैं, गिनती नहीं */
+let REC = null, recAt = 0;
+async function loadRec() { if (Date.now() - recAt < 36e5 || location.protocol === 'file:') return; recAt = Date.now(); try { const r = await fetch('data/history.json?_=' + Date.now(), {cache: 'no-store'}); if (r.ok) { REC = (await r.json()).days || null; renderRec(); } } catch (e) {} }
+function renderRec() {
+  loadRec(); const K = REC ? Object.keys(REC).sort() : []; $('#rec').hidden = K.length < 2; if (K.length < 2) return;
+  const sel = $('#recT'); if (!sel.options.length) sel.innerHTML = '<option value="">सभी विषय</option>' + TOPICS.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('');
+  const id = sel.value, V = K.slice(-120).map(k => [k, id ? (REC[k].t || {})[id] || 0 : REC[k].n]), mx = Math.max(1, ...V.map(v => v[1])), f = new Intl.DateTimeFormat('hi-IN', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}), nm = k => f.format(Date.parse(k));
+  $('#recSub').textContent = `${nm(K[0])} से हर दिन की गिनती, ${nf.format(K.length)} दिन जमा। यह रिकॉर्ड मिटता नहीं, हर दिन बढ़ता है।`;
+  $('#recF').innerHTML = `<div class="rb" role="img" aria-label="रोज़ की ख़बरें, सबसे ज़्यादा ${nf.format(mx)}">${V.map(([k, v]) => `<i style="height:${Math.max(1, v / mx * 100).toFixed(1)}%;--c:${id ? TMAP[id].color : 'var(--link)'}" title="${esc(nm(k))}: ${nf.format(v)}"></i>`).join('')}</div><div class="rl"><span>${esc(nm(V[0][0]))}</span><span>सबसे ज़्यादा ${nf.format(mx)}</span><span>${esc(nm(V[V.length - 1][0]))}</span></div>`;
 }
 const STOP = new Set(('के का की है में से और को पर ने यह वह भी नहीं लिए एक कि तो हैं था थी थे कर किया गया गई गए हो होने साथ बाद तक कहा ही इस उस अब जो या लेकर बीच दिया दी रहे रही रहा करने वाले वाली वाला क्या कैसे क्यों अपने अपनी उनके उनकी उन्होंने सकता सकते जा जाता जाती बड़ा बड़ी नई नए पहले कई सभी बात हुआ हुई हुए करें करेगी करेंगे मामले मामला दो तीन जब फिर एवं तथा द्वारा बताया लोग लोगों कोई कुछ बार अब तक ' +
   'the a an of to in on for and or is are was were be by with at from as that this it its after over into new says said say amid about against than more not his her their they he she we you will has have had up out how why what who when which all but can may also been being india indian news latest live updates').split(/\s+/));
@@ -1129,8 +1183,8 @@ const toList = () => { const y = listY(); if (scrollY > y) scrollTo({top: y}); }
 function toNews() { S.tab = 'news'; S.savedOnly = false; S.shown = PAGE; render(); scrollTo({top: listY(), behavior: 'smooth'}); }
 function setWin(w) { S.newIds = null; S.win = w; S.hr = 0; S.shown = PAGE; S.savedOnly = false; render(); }
 function syncHash() {
-  const p = new URLSearchParams(); if (['ideas', 'stats'].includes(S.tab)) p.set('tab', S.tab); if (S.win !== 24 || S.topics.size || S.kws.size || S.q || S.src !== 'all' || S.lang !== 'all' || S.view !== 'cards') p.set('w', S.win); if (S.kws.size) p.set('k', [...S.kws].join(',')); if (S.topics.size) p.set('t', [...S.topics].join(',')); if (S.lang !== 'all') p.set('l', S.lang);
-  if (S.src !== 'all') p.set('s', S.src); if (S.q) p.set('q', S.q); if (S.view !== 'cards') p.set('v', S.view);
+  const p = new URLSearchParams(); if (['ideas', 'stats'].includes(S.tab)) p.set('tab', S.tab); if (S.win !== 24 || S.topics.size || S.kws.size || S.q || S.src !== 'all' || S.st !== 'all' || S.lang !== 'all' || S.view !== 'cards') p.set('w', S.win); if (S.kws.size) p.set('k', [...S.kws].join(',')); if (S.topics.size) p.set('t', [...S.topics].join(',')); if (S.lang !== 'all') p.set('l', S.lang);
+  if (S.src !== 'all') p.set('s', S.src); if (S.st !== 'all') p.set('st', S.st); if (S.q) p.set('q', S.q); if (S.view !== 'cards') p.set('v', S.view);
   const h = p.toString(); history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
   for (const [k, v] of Object.entries(prefsOf(S))) if (LINKED[k] !== v) { delete LINKED[k]; LS.set(k, v); }
 }
@@ -1300,6 +1354,7 @@ const markRead = e => { const a = e.target.closest('a[href]'), n = a && a.closes
 document.addEventListener('click', markRead); document.addEventListener('auxclick', e => { if (e.button === 1) markRead(e); });
 const tog = (set, v) => { set.has(v) ? set.delete(v) : set.add(v); S.shown = PAGE; S.savedOnly = false; render(); };
 document.addEventListener('click', e => {
+  const sb = e.target.closest('[data-st]'); if (sb) { resetF(); S.st = sb.dataset.st; S.win = Math.max(S.win, 24); toNews(); return; }
   const x = e.target.closest('[data-k],[data-m],[data-mx],[data-kday],[data-fx],[data-tab],[data-go],[data-hr]');
   if (x) {
     const d = x.dataset;
@@ -1308,7 +1363,7 @@ document.addEventListener('click', e => {
     if (d.k || d.m) { const [set, v] = d.k ? [S.kws, d.k] : [S.mine, d.m]; S.hr = 0; if (S.tab === 'ideas') { resetF(); set.add(v); S.win = 168; toNews(); } else { if (!set.has(v)) S.win = 168; tog(set, v); } }
     else if (d.mx) { MINE = MINE.filter(w => w !== d.mx); S.mine.delete(d.mx); LS.set('mykw', MINE); render(); }
     else if (d.kday) { resetF(); S.kws.add(d.kday); S.win = 168; toNews(); }
-    else if (d.fx) { if (d.fx === 't') S.topics.delete(d.fv); else if (d.fx === 'k') S.kws.delete(d.fv); else if (d.fx === 'm') S.mine.delete(d.fv); else if (d.fx === 'h') S.hr = 0; else if (d.fx === 'n') S.newIds = null; else if (d.fx === 'l') S.lang = 'all'; else if (d.fx === 's') S.src = 'all'; else { S.q = ''; $('#q').value = ''; } S.shown = PAGE; render(); }
+    else if (d.fx) { if (d.fx === 't') S.topics.delete(d.fv); else if (d.fx === 'k') S.kws.delete(d.fv); else if (d.fx === 'm') S.mine.delete(d.fv); else if (d.fx === 'h') S.hr = 0; else if (d.fx === 'n') S.newIds = null; else if (d.fx === 'l') S.lang = 'all'; else if (d.fx === 's') S.src = 'all'; else if (d.fx === 'st') S.st = 'all'; else { S.q = ''; $('#q').value = ''; } S.shown = PAGE; render(); }
     return;
   }
   const t = e.target.closest('[data-t],[data-w],[data-l],[data-v],[data-act],[data-src]'); if (!t) return;
@@ -1321,6 +1376,7 @@ document.addEventListener('click', e => {
   const a = t.dataset.act, it = itemById(t.dataset.id);
   if (a === 'save' && it) { SAVED.has(it.id) ? SAVED.delete(it.id) : SAVED.set(it.id, it); LS.set('saved', Object.fromEntries(SAVED)); render(); }
   else if (a === 'poster' && it) posterOpen(it);
+  else if (a === 'reel' && it) open('../trend-radar/?sm=m&st=' + encodeURIComponent(it.title) + '&su=' + encodeURIComponent(it.url), '_blank', 'noopener');
   else if (a === 'copy' && it) copy(it.title + '\n' + it.url, 'लिंक कॉपी हो गया');
   else if (a === 'say' && it) speak([it.title, 'स्रोत: ' + it.src]);
   else if (a === 'wrong' && it) {
@@ -1336,9 +1392,10 @@ document.addEventListener('click', e => {
   else if (a === 'reset') resetAll();
   else if (a === 'retry') refresh(true);
 });
-function resetF() { S.newIds = null; S.topics.clear(); S.kws.clear(); S.mine.clear(); S.hr = 0; S.multiOnly = false; S.lang = 'all'; S.src = 'all'; S.q = ''; $('#q').value = ''; S.savedOnly = false; S.shown = PAGE; }
+function resetF() { S.newIds = null; S.topics.clear(); S.kws.clear(); S.mine.clear(); S.hr = 0; S.multiOnly = false; S.lang = 'all'; S.src = 'all'; S.st = 'all'; S.q = ''; $('#q').value = ''; S.savedOnly = false; S.shown = PAGE; }
 function resetAll() { resetF(); render(); }
 $('#fbtn').onclick = () => { const o = $('#filters').classList.toggle('open'); $('#fbtn').setAttribute('aria-expanded', o); if (S.tab !== 'news') toNews(); else if (o) scrollTo({top: listY(), behavior: 'smooth'}); };
+$('#stSel').onchange = e => { S.st = e.target.value; S.shown = PAGE; render(); toList(); };
 $('#srcSel').onchange = e => { S.src = e.target.value; S.shown = PAGE; render(); };
 let qt; $('#q').value = S.q; $('#q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; S.shown = PAGE; if (S.tab !== 'news' && S.q) { S.tab = 'news'; S.savedOnly = false; } render(); const y = listY(); if (S.q && scrollY < y) scrollTo({top: y, behavior: 'smooth'}); }, 220); };
 $('#bRefresh').onclick = () => refresh(true);
@@ -1365,6 +1422,10 @@ $('#bDigest').onclick = () => { const t = digest(10); t ? copy(t, 'शीर्�
 $('#bShare').onclick = () => { const t = digest(5); if (!t) return toast('इस दृश्य में कोई ख़बर नहीं'); open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener'); };
 $('#up').onclick = () => scrollTo({top: 0, behavior: 'smooth'});
 addEventListener('scroll', () => $('#up').classList.toggle('on', scrollY > 1200), {passive: true});
+$('#recT').onchange = renderRec;
+const saveCsv = (rows, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(c => '"' + String(c).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"').join(',')).join('\r\n')], {type: 'text/csv;charset=utf-8'})); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+$('#recC').onclick = () => { if (REC) saveCsv([['तारीख़', 'कुल', ...TOPICS.map(t => t.name), ...STATES.map(s => s[1])], ...Object.keys(REC).sort().map(k => [k, REC[k].n, ...TOPICS.map(t => (REC[k].t || {})[t.id] || 0), ...STATES.map(s => (REC[k].s || {})[s[0]] || 0)])], 'nyay-darpan-record.csv'); };
+$('#bRss').onclick = () => { const one = S.topics.size === 1 ? [...S.topics][0] : ''; copy(new URL('data/' + (one ? 'feed-' + one : 'feed') + '.xml', location.href.split('#')[0]).href, (one ? TMAP[one].name + ' की' : 'सभी विषयों की') + ' RSS फ़ीड का लिंक कॉपी हुआ'); };
 $('#bCsv').onclick = () => {
   if (!CUR.length) return toast('इस दृश्य में कोई ख़बर नहीं');
   const rows = [['समय (IST)', 'शीर्षक', 'स्रोत', 'विषय', 'बहुजन कीवर्ड', 'भाषा', 'लिंक']].concat(CUR.map(it => [fmtD.format(it.ts * 1000), it.title, it.src, it.topics.map(x => TMAP[x] ? TMAP[x].name : x).join('; '), it.k.map(x => KMAP[x] ? KMAP[x].name : x).join('; '), it.lang === 'hi' ? 'हिंदी' : 'अंग्रेज़ी', it.url]));

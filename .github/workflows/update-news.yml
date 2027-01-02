@@ -62,17 +62,19 @@ jobs:
         with:
           path: .
 
-      # GitHub 60 दिन तक कोई गतिविधि न होने पर निर्धारित (scheduled) workflow बंद कर देता है।
-      # यह चरण हर ~25 दिन में एक खाली commit करके डैशबोर्ड को अनिश्चितकाल तक चालू रखता है।
-      - name: सक्रियता बनाए रखें
+      # महीनों के रिकॉर्ड की हफ़्तेवार प्रति repo में। इसी commit से workflow चालू भी रहता है
+      # (GitHub 60 दिन तक कोई गतिविधि न होने पर निर्धारित workflow बंद कर देता है)।
+      - name: रिकॉर्ड की हफ़्तेवार प्रति
+        if: steps.fresh.outputs.go == 'true'
         run: |
-          last=$(git log -1 --format=%ct)
-          now=$(date +%s)
-          if [ $((now - last)) -gt 2160000 ]; then
+          old=$(python3 -c "import json;print(max(json.load(open('backup/history.json'))['days']))" 2>/dev/null || echo 2000-01-01)
+          if [ $(( ($(date +%s) - $(date -d "$old" +%s)) / 86400 )) -ge 7 ]; then
+            mkdir -p backup && cp data/history.json backup/history.json
             git config user.name "github-actions[bot]"
             git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-            git commit --allow-empty -m "keepalive: scheduled updates चालू रखें [skip ci]"
-            git push
+            git add backup/history.json
+            git commit -m "रिकॉर्ड की हफ़्तेवार प्रति [skip ci]"
+            git push || echo "::warning::प्रति अभी नहीं भेजी जा सकी; अगली बार फिर कोशिश होगी"
           fi
 
   deploy:
