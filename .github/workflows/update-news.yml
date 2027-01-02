@@ -24,10 +24,10 @@ jobs:
     outputs:
       go: ${{ steps.fresh.outputs.go }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       # निर्धारित बारी में डेटा 12 मिनट से नया हो तो कुछ नहीं करते (स्रोतों पर बेवजह बोझ नहीं)
       - id: fresh
@@ -41,7 +41,7 @@ jobs:
           fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.fresh.outputs.go == 'true'
         with:
           python-version: "3.12"
@@ -52,7 +52,7 @@ jobs:
           PREV_URL: ${{ steps.pages.outputs.base_url }}/data/news.json
         run: python scripts/fetch_news.py
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: steps.fresh.outputs.go == 'true'
         with:
           path: .
@@ -83,4 +83,4 @@ jobs:
         run: sleep 20
 
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

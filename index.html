@@ -693,19 +693,24 @@ const credible = h => { for (const d of SRC_KEYS) if (h === d || h.endsWith('.' 
 const isDeva = s => (s.match(/[ऀ-ॿ]/g) || []).length > s.replace(/\s/g, '').length * 0.3;
 
 /* ---------- स्थिति ---------- */
-const hashP = new URLSearchParams(location.hash.slice(1));
-const fromNote = (hashP.get('new') || '').split(',').filter(x => /^[\w-]+$/.test(x)); hashP.delete('new'); // सूचना से आए
+/* पते के # वाले हिस्से से दृश्य पढ़ता है; वहाँ कुछ न हो तो पाठक की अपनी सहेजी पसंद */
+function readView() {
+  const p = new URLSearchParams(location.hash.slice(1)), ids = (p.get('new') || '').split(',').filter(x => /^[\w-]+$/.test(x)); p.delete('new'); // सूचना से आए
+  const shared = [...p.keys()].length > 0, pref = (h, k, d) => p.get(h) || (shared ? d : LS.get(k, d)), ok = (v, list) => list.includes(v) ? v : list[0];
+  const v = {
+    win: ok(+pref('w', 'win', 24), [24, 1, 6, 12, 72, 168]), topics: new Set(pref('t', 'topics', '').split(',').filter(x => TMAP[x])), kws: new Set((p.get('k') || '').split(',').filter(x => KMAP[x])),
+    lang: ok(pref('l', 'lang', 'all'), ['all', 'hi', 'en']), src: p.get('s') || 'all', q: p.get('q') || '', view: ok(pref('v', 'view', 'cards'), ['cards', 'list', 'board']), tab: ok(p.get('tab'), ['news', 'ideas', 'stats'])
+  };
+  return {v, ids, linked: shared ? prefsOf(v) : {}};
+}
+const prefsOf = v => ({win: v.win, topics: [...v.topics].join(','), lang: v.lang, view: v.view});
+const V0 = readView(), fromNote = V0.ids;
+let LINKED = V0.linked; // लिंक से आए मान: पाठक ख़ुद न बदले तो उसकी पसंद में नहीं सहेजे जाते
 const phone = matchMedia('(max-width:760px)'), PAGE = phone.matches ? 24 : 60;
-const shared = [...hashP.keys()].length > 0, pref = (h, k, d) => hashP.get(h) || (shared ? d : LS.get(k, d));
 const S = {
-  items: new Map(), win: +pref('w', 'win', 24), topics: new Set(pref('t', 'topics', '').split(',').filter(x => TMAP[x])), kws: new Set((hashP.get('k') || '').split(',').filter(x => KMAP[x])), mine: new Set(),
-  lang: pref('l', 'lang', 'all'), src: hashP.get('s') || 'all', q: hashP.get('q') || '', view: pref('v', 'view', 'cards'),
-  tab: ['ideas', 'stats'].includes(hashP.get('tab')) ? hashP.get('tab') : 'news', hr: 0, multiOnly: false,
+  items: new Map(), ...V0.v, mine: new Set(), hr: 0, multiOnly: false,
   savedOnly: false, hideRead: LS.get('hideRead', false), shown: PAGE, newIds: null, boardMore: new Set(), jsonAt: 0, liveAt: 0, nextAt: 0, status: null, loading: false, fresh: new Set(), liveOk: null, liveWait: 0
 };
-if (![1,6,12,24,72,168].includes(S.win)) S.win = 24;
-if (!['all','hi','en'].includes(S.lang)) S.lang = 'all';
-if (!['cards','list','board'].includes(S.view)) S.view = 'cards';
 const READ = new Set(LS.get('read', []));
 const HID = new Set(LS.get('hid', []));
 let MINE = LS.get('mykw', []).filter(x => typeof x === 'string' && x.trim());
@@ -830,9 +835,9 @@ const mineRe = new Map(), mineHit = (w, it) => { let r = mineRe.get(w); if (!r) 
 const kwHit = it => it.k.some(x => S.kws.has(x)) || [...S.mine].some(w => mineHit(w, it));
 function base(ignore, shift, win) {
   const now = Date.now() / 1000, span = (win || S.win) * 3600, to = now - (shift || 0) * span, from = to - span;
-  const pool = S.savedOnly ? [...SAVED.values()] : [...S.items.values()];
-  return pool.filter(it => (S.savedOnly || !S.newIds || win || shift || S.newIds.has(it.id)) && (S.savedOnly || S.newIds && !win && !shift || (it.ts >= from && (!shift || it.ts < to)))
-    && !HID.has(it.id) && (S.savedOnly || !S.hr || win || shift || (it.ts >= S.hr && it.ts < S.hr + 3600))
+  if (S.savedOnly) return [...SAVED.values()].filter(it => !HID.has(it.id)).sort((a, b) => b.ts - a.ts); // इस टैब में फ़िल्टर दिखते नहीं, इसलिए लगते भी नहीं
+  return [...S.items.values()].filter(it => (!S.newIds || win || shift || S.newIds.has(it.id)) && (S.newIds && !win && !shift || (it.ts >= from && (!shift || it.ts < to)))
+    && !HID.has(it.id) && (!S.hr || win || shift || (it.ts >= S.hr && it.ts < S.hr + 3600))
     && (ignore === 'topic' || !S.topics.size || it.topics.some(x => S.topics.has(x)))
     && (ignore === 'kw' || !(S.kws.size + S.mine.size) || kwHit(it))
     && (ignore === 'lang' || S.lang === 'all' || it.lang === S.lang)
@@ -960,6 +965,7 @@ function renderBar() {
   for (const t of S.topics) add('t', t, TMAP[t].name); for (const k of S.kws) add('k', k, KMAP[k].name); for (const w of S.mine) add('m', w, w);
   if (S.newIds && !S.savedOnly) add('n', '', 'सिर्फ़ नई ख़बरें');
   if (S.hr) add('h', '', hourName(+hourFmt.format(S.hr * 1000)) + ' बजे'); if (S.lang !== 'all') add('l', '', S.lang === 'hi' ? 'हिंदी' : 'अंग्रेज़ी'); if (S.src !== 'all') add('s', '', S.src); if (S.q.trim()) add('q', '', 'खोज: ' + S.q.trim());
+  if (S.savedOnly) f.length = 0;
   $('#fbar').innerHTML = `<span><b>${nf.format(CUR.length)}</b> ${S.savedOnly ? 'सहेजी हुई ख़बरें' : 'ख़बरें, ' + (S.newIds ? 'अभी आईं' : S.hr ? 'चुने हुए घंटे में' : winName() + ' में')}</span>${f.join('')}${f.length > 1 ? '<button class="fx" data-act="reset">सब हटाएँ</button>' : ''}<span class="grow"></span>${S.savedOnly ? '' : `<label><input type="checkbox" id="mo"${S.multiOnly ? ' checked' : ''}>केवल कई स्रोतों वाली</label><label><input type="checkbox" id="hr"${S.hideRead ? ' checked' : ''}>पढ़ी हुई छिपाएँ</label>`}`;
 }
 function renderTrk() {
@@ -1098,8 +1104,13 @@ function syncHash() {
   const p = new URLSearchParams(); if (['ideas', 'stats'].includes(S.tab)) p.set('tab', S.tab); if (S.win !== 24 || S.topics.size || S.kws.size || S.q || S.src !== 'all' || S.lang !== 'all' || S.view !== 'cards') p.set('w', S.win); if (S.kws.size) p.set('k', [...S.kws].join(',')); if (S.topics.size) p.set('t', [...S.topics].join(',')); if (S.lang !== 'all') p.set('l', S.lang);
   if (S.src !== 'all') p.set('s', S.src); if (S.q) p.set('q', S.q); if (S.view !== 'cards') p.set('v', S.view);
   const h = p.toString(); history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
-  LS.set('win', S.win); LS.set('topics', [...S.topics].join(',')); LS.set('lang', S.lang); LS.set('view', S.view);
+  for (const [k, v] of Object.entries(prefsOf(S))) if (LINKED[k] !== v) { delete LINKED[k]; LS.set(k, v); }
 }
+/* खुले पेज पर दूसरा लिंक चिपकाने या Back दबाने पर (syncHash का replaceState यह घटना नहीं चलाता) */
+addEventListener('hashchange', () => {
+  const r = readView(); LINKED = r.linked; if (r.ids.length) return showNew(r.ids);
+  resetF(); Object.assign(S, r.v); $('#q').value = S.q; render();
+});
 
 /* ---------- कार्य ---------- */
 let toastT, toastF; const toNewsTop = () => { S.tab === 'news' || go('news'); $('#feed').scrollIntoView({behavior: 'smooth'}); };
