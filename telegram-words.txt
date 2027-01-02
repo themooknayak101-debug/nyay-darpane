@@ -22,6 +22,7 @@
 @यौनहिंसा = दुष्कर्म | बलात्कार | रेप | गैंगरेप | यौन उत्पीड़न | यौन शोषण | छेड़छाड़ | दरिंदगी | rape* | gangrape* | gang-rape* | sexual assault* | sexual harass* | sexually assault* | molest*
 @बड़ीअदालत = सुप्रीम कोर्ट | हाईकोर्ट | हाई कोर्ट | supreme court | high court | hc
 @रसूखदार = पुलिसकर्मी | थानेदार | दरोगा | सिपाही | इंस्पेक्टर | विधायक | सांसद | मंत्री | महामंत्री | नेता | प्रधान | भाजपा | बीजेपी | कांग्रेस | सपा | अफसर | शिक्षक | टीचर | प्रोफेसर | प्रिंसिपल | डॉक्टर | पुजारी | मौलाना | बाबा | कोच | constable | inspector | cop | cops | mla | mp | minister | leader | bjp | officer | teacher | professor | principal | doctor | priest | godman | coach
+@आंबेडकर = अंबेडकर | आंबेडकर | अम्बेडकर | आम्बेडकर | बाबासाहेब | बाबा साहेब | ambedkar*
 
 [🚨 जातीय अत्याचार और हिंसा]
 @दलित + @हिंसा | @यौनहिंसा
@@ -46,7 +47,7 @@
 महिला | women* | दहेज | dowry | पॉक्सो | pocso | दुष्कर्म | rape | तीन तलाक | गुजारा भत्ता | मातृत्व | maternity + @बड़ीअदालत
 
 [🎓 शिक्षा, छात्र और नौकरी]
-@वंचित | अंबेडकर + छात्र | छात्रा | छात्रवृत्ति | स्कॉलरशिप | विश्वविद्यालय | यूनिवर्सिटी | कॉलेज | स्कूल | हॉस्टल | छात्रावास | आईआईटी | एम्स | जेएनयू | बीएचयू | आत्महत्या | फेलोशिप | फीस | भर्ती | नौकरी | student* | scholar* | universit* | college* | school* | hostel* | iit* | aiims | jnu | fellowship* | suicide* | recruitment | jobs ! क्विज | quiz | भ्रमण | दीक्षांत | convocation
+@वंचित | @आंबेडकर + छात्र | छात्रा | छात्रवृत्ति | स्कॉलरशिप | विश्वविद्यालय | यूनिवर्सिटी | कॉलेज | स्कूल | हॉस्टल | छात्रावास | आईआईटी | एम्स | जेएनयू | बीएचयू | आत्महत्या | फेलोशिप | फीस | भर्ती | नौकरी | student* | scholar* | universit* | college* | school* | hostel* | iit* | aiims | jnu | fellowship* | suicide* | recruitment | jobs ! क्विज | quiz | भ्रमण | दीक्षांत | convocation
 नॉट फाउंड सूटेबल | not found suitable | none found suitable | बैकलॉग | backlog vacanc* | रोस्टर | roster | लेटरल एंट्री | lateral entry | जाति प्रमाण पत्र | caste certificate* | यूजीसी | ugc
 रोहित वेमुला | पायल तड़वी | दर्शन सोलंकी | rohith vemula | rohith act | payal tadvi
 
@@ -72,7 +73,7 @@
 @ट्रांस + हत्या | हमला | अधिकार | भेदभाव | विधेयक | कानून | पहली | नौकरी | आरक्षण | आत्महत्या | बोर्ड | नीति | murder* | attack* | right* | discriminat* | bill | law | act | first | job* | quota | reservation | suicide* | policy | board | marriage
 
 [✊ आंदोलन, प्रतिमा और संविधान]
-अंबेडकर | बाबासाहेब | ambedkar* | फुले | phule | पेरियार | periyar | बिरसा मुंडा | birsa munda | रविदास | ravidas | बुद्ध | buddha + तोड़* | तोड़ी | खंडित | क्षतिग्रस्त | अपमान | विवाद | टिप्पणी | हंगामा | गिरी | हटवाई | हटाई | तनाव | vandal* | desecrat* | damag* | insult* | remark* | row
+@आंबेडकर | फुले | phule | पेरियार | periyar | बिरसा मुंडा | birsa munda | रविदास | ravidas | बुद्ध | buddha + तोड़* | तोड़ी | खंडित | क्षतिग्रस्त | अपमान | विवाद | टिप्पणी | हंगामा | गिरी | हटवाई | हटाई | तनाव | vandal* | desecrat* | damag* | insult* | remark* | row
 @दलित | @आदिवासी | @ओबीसी | आरक्षण + प्रदर्शन | धरना | धरने | आंदोलन | महापंचायत | भारत बंद | नाकेबंदी | घेराव | हड़ताल | पदयात्रा | protest* | strike | bandh | dharna
 भीमा कोरेगांव | bhima koregaon | एल्गार परिषद | elgar parishad | मनुस्मृति | manusmriti
 
@@ -86,16 +87,19 @@
 
 [~🏛️ बहुजन राजनीति]
 मायावती | mayawati | आकाश आनंद | akash anand | बसपा | bsp | भीम आर्मी | bhim army | आजाद समाज पार्टी | azad samaj party | आसपा | चंद्रशेखर आजाद | chandrashekhar azad
-प्रकाश अंबेडकर | prakash ambedkar | वंचित बहुजन | vanchit bahujan | तिरुमावलवन | thirumavalavan | vck | जिग्नेश मेवाणी | jignesh mevani | बामसेफ | bamcef | वामन मेश्राम | पीडीए | pda | dalit-muslim
+प्रकाश अंबेडकर | प्रकाश आंबेडकर | prakash ambedkar | वंचित बहुजन | vanchit bahujan | तिरुमावलवन | thirumavalavan | vck | जिग्नेश मेवाणी | jignesh mevani | बामसेफ | bamcef | वामन मेश्राम | पीडीए | pda | dalit-muslim
 
-[~🧾 दलित और आदिवासी: बाक़ी ख़बरें]
-@दलित | @आदिवासी
+[~🧾 दलित: बाक़ी ख़बरें]
+@दलित
+
+[~🧾 आदिवासी: बाक़ी ख़बरें]
+@आदिवासी
 
 [~🧾 ओबीसी: बाक़ी ख़बरें]
 @ओबीसी
 
 [~✊ नायक, संविधान और बौद्ध विरासत]
-संविधान | constitution | अंबेडकर | ambedkar* | फुले | phule | फातिमा शेख | fatima sheikh | कांशीराम | kanshi ram | kanshiram | कर्पूरी ठाकुर | karpoori thakur | रविदास | ravidas | बिरसा मुंडा | birsa munda | पेरियार | periyar | महाबोधि | mahabodhi | बोधगया ! अंबेडकर नगर | ambedkar nagar
+संविधान | constitution | @आंबेडकर | फुले | phule | फातिमा शेख | fatima sheikh | कांशीराम | kanshi ram | kanshiram | कर्पूरी ठाकुर | karpoori thakur | रविदास | ravidas | बिरसा मुंडा | birsa munda | पेरियार | periyar | महाबोधि | mahabodhi | बोधगया ! अंबेडकर नगर | अंबेडकरनगर | ambedkar nagar
 
 [~🏳️‍🌈 ट्रांसजेंडर: बाक़ी ख़बरें]
 @ट्रांस
@@ -106,5 +110,5 @@
 
 [~♀️ महिला: अधिकार, दहेज और यौन हिंसा]
 महिला आरक्षण | महिला आयोग | women's commission | ncw | मातृत्व अवकाश | maternity leave | पॉश एक्ट | posh act | बाल विवाह | child marriage* | भ्रूण हत्या | menstrual leave | आशा कार्यकर्ता | आंगनबाड़ी | asha worker* | anganwadi*
-दहेज + हत्या | मौत | dowry death* | dowry + death | killed | dead | dies
-@यौनहिंसा + नाबालिग | बच्ची | मासूम | minor | child
+दहेज | dowry + हत्या | मौत | जहर | जलाया | death* | killed | dead | dies | dying
+@यौनहिंसा + नाबालिग | बच्ची | किशोरी | मासूम | minor | child
