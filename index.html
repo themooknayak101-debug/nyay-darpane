@@ -1217,12 +1217,16 @@ const cleanCase = c => c && c.id && c.name && Array.isArray(c.kw) ? {id: String(
 const CASES = (LS.get('cases', []) || []).map(cleanCase).filter(Boolean);
 const keepCases = () => LS.set('cases', CASES);
 /* बहुत आम शब्द अकेले किसी मामले को नहीं पहचानते */
-const GEN = new Set('जातिसूचक हमला हमले पिटाई पीटा गाली गालियां टिप्पणी धमकी विवाद विरोध प्रदर्शन धरना जांच कार्रवाई घटना दुष्कर्म रेप बलात्कार हत्या आरोप आरोपी आरोपित पुलिस गिरफ्तार गिरफ्तारी मुकदमा केस दर्ज मामला मामले कोर्ट अदालत महिला महिलाओं युवक युवती किशोरी नाबालिग छात्रा पति पत्नी दहेज मौत मारपीट शिकायत मांग सरकार समाज जिला जिले गांव थाना तहसील नेता बैठक कार्यक्रम आयोजन video news वीडियो दलित आदिवासी मुस्लिम ओबीसी आरक्षण पिछड़ा संविधान महिलाएं साल लोग परिवार dalit tribal muslim women reservation police court case accused arrested man woman girl death killed'.split(' ').map(norm));
+const GEN = new Set('शब्द शब्दों कहने कहकर तोड़ने student students dies family देने दिया देकर दी लेने लिया करने किया करके कराया होने हुआ हुई हुए रहे रही बताया कहा बोले बोलीं मिला मिली मिले लगाया लगाए लगे गया गई गए बाद पहले साथ खिलाफ लेकर तीन चार पांच कई सभी अपने उनके इसके क्यों कैसे says said after over against with from into जातिसूचक हमला हमले पिटाई पीटा गाली गालियां टिप्पणी धमकी विवाद विरोध प्रदर्शन धरना जांच कार्रवाई घटना दुष्कर्म रेप बलात्कार हत्या आरोप आरोपी आरोपित पुलिस गिरफ्तार गिरफ्तारी मुकदमा केस दर्ज मामला मामले कोर्ट अदालत महिला महिलाओं युवक युवती किशोरी नाबालिग छात्रा पति पत्नी दहेज मौत मारपीट शिकायत मांग सरकार समाज जिला जिले गांव थाना तहसील नेता बैठक कार्यक्रम आयोजन video news वीडियो दलित आदिवासी मुस्लिम ओबीसी आरक्षण पिछड़ा संविधान महिलाएं साल लोग परिवार dalit tribal muslim women reservation police court case accused arrested man woman girl death killed'.split(' ').map(norm));
 const wordsOf = s => s.split(/[^A-Za-z0-9\u0900-\u0963\u0966-\u097f]+/).filter(w => w.length > 2 && !/^\d+$/.test(w));
 function autoKeys(it) { // शीर्षक के सबसे ख़ास शब्द: जगह के नाम पहले, फिर जो बाक़ी ख़बरों में कम आते हैं
   const df = {}, all = [...S.items.values()]; for (const x of all) for (const w of new Set(wordsOf(x.title).map(norm))) df[w] = (df[w] || 0) + 1;
   const place = w => STATES.some(s => s[2].some(p => norm(p) === w)), seen = new Set();
   const C = wordsOf(it.title).map((w, i) => ({w, i, n: norm(w)})).filter(x => !seen.has(x.n) && seen.add(x.n) && !GEN.has(x.n) && !STOPN.has(x.n) && (df[x.n] || 0) <= Math.max(8, all.length * .03));
+  if (C.length < 2) { // अकेली जगह का नाम बहुत चौड़ा है: घटना का शब्द साथ जोड़ें
+    const ev = /^(दुष्कर्म|रेप|बलात्कार|हत्या|हमला|पिटाई|मारपीट|किशोरी|नाबालिग|छात्रा|दहेज|rape|murder|killed|death)$/;
+    wordsOf(it.title).forEach((w, i) => { const n = norm(w); if (C.length < 3 && ev.test(n) && !C.some(x => x.n === n)) C.push({w, i, n}); });
+  }
   return C.sort((a, b) => place(b.n) - place(a.n) || (df[a.n] || 0) - (df[b.n] || 0)).slice(0, 4).sort((a, b) => a.i - b.i).map(x => x.w);
 }
 const caseNeed = c => Math.min(2, c.kw.length), caseHit = (c, it) => c.kw.length > 0 && !c.no.includes(it.id) && c.kw.filter(w => mineHit(w, it)).length >= caseNeed(c);
