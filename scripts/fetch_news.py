@@ -15,6 +15,7 @@ index.html के <script id="nd-config"> ब्लॉक से विषय, �
   KEEP_DAYS  कितने दिन की ख़बरें रखें (डिफ़ॉल्ट 7)
   SEARCHES   एक बार में कितनी खोजें चलें (डिफ़ॉल्ट 10; बाकी अगली बार)
 """
+import base64
 import concurrent.futures as cf
 import html
 import json
@@ -26,6 +27,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime, parsedate_to_datetime
@@ -521,6 +523,34 @@ def day_of(ts):
     return datetime.fromtimestamp(ts, IST).strftime("%Y-%m-%d")
 
 
+FILL = frozenset("का की के को में से पर ने और है हैं था थी थे हो हुआ हुई हुए कर किया गया गई गए नहीं भी यह वह एक इस उस साथ बाद लिए the and for with from that this has have are was were after over into says said".split())
+
+
+def top_stories(rows, most=5):
+    """दिन की सबसे ज़्यादा छपी ख़बरें: डैशबोर्ड के clusters() जैसा, शीर्षक की आधी से ज़्यादा समानता पर एक ख़बर।"""
+    groups, idx = [], {}
+    for it in sorted(rows, key=lambda i: i["ts"]):
+        w = frozenset(x for x in re.split("[^a-z0-9" + DEV + "]+", norm(it["title"])) if len(x) > 2 and x not in FILL)
+        hit = {}
+        for x in w:
+            for g in idx.get(x, ()):
+                hit[g] = hit.get(g, 0) + 1
+        best = max(((n / len(w | groups[g][0]), g) for g, n in hit.items() if n >= 4), default=(0, 0))
+        if best[0] >= .5:
+            groups[best[1]][1].append(it)
+            continue
+        for x in w:
+            idx.setdefault(x, []).append(len(groups))
+        groups.append((w, [it]))
+    out = []
+    for _w, its in groups:
+        n = len({i["src"] for i in its})
+        if n > 1:
+            a = next((i for i in its if "news.google." not in i["url"]), its[0])
+            out.append({"t": a["title"][:200], "u": a["url"], "s": a["src"], "n": n})
+    return sorted(out, key=lambda g: -g["n"])[:most]
+
+
 def record(items, had):
     """हर दिन की गिनती, हमेशा के लिए। ख़बरें 7 दिन बाद हटती हैं, इसलिए पिछले 6 दिन ही दोबारा गिने जाते हैं; पुराने दिन जस के तस।
     backup/history.json repo में हफ़्तेवार प्रति है, ताकि प्रकाशित फ़ाइल कभी खो जाए तो रिकॉर्ड बचा रहे।"""
@@ -535,16 +565,19 @@ def record(items, had):
         sys.exit("रिकॉर्ड (history.json) अभी नहीं मिला; उसे बचाने के लिए यह अपडेट छोड़ा गया")
     days.update(live)
     first = day_of(NOW - (KEEP_DAYS - 1) * 86400)
-    now = {}
+    now, rows = {}, {}
     for it in items:
         d = day_of(it["ts"])
         if d < first:
             continue
         row = now.setdefault(d, {"n": 0, "t": {}, "s": {}, "k": {}})
         row["n"] += 1
+        rows.setdefault(d, []).append(it)
         for key, vals in (("t", it["topics"]), ("s", it.get("st", [])), ("k", it.get("k", []))):
             for v in vals:
                 row[key][v] = row[key].get(v, 0) + 1
+    for d in now:
+        now[d]["top"] = top_stories(rows[d])
     days.update(now)
     return dict(sorted(days.items()))
 
@@ -587,6 +620,23 @@ def write_json(name, obj):
     os.replace(tmp, os.path.join(DATA, name))
 
 
+def pass_new(items, prev):
+    """इसी बार पहली बार दिखी ख़बरें अगले job (टेलीग्राम) के लिए। पिछला डेटा न हो तो कुछ नहीं, ताकि एक साथ सैकड़ों अलर्ट न जाएँ।"""
+    path = os.environ.get("GITHUB_OUTPUT")
+    if not path or not prev:
+        return
+    ids, titles = {i["id"] for i in prev}, {norm_title(i["title"]) for i in prev}
+    new = [{"title": i["title"], "url": i["url"], "src": i["src"]} for i in items
+           if i["id"] not in ids and norm_title(i["title"]) not in titles and NOW - i["ts"] < 2 * 86400][:200]
+    while new:
+        out = base64.b64encode(zlib.compress(json.dumps(new, ensure_ascii=False).encode(), 9)).decode()
+        if len(out) < 100000:  # env की सीमा 128 KB
+            with open(path, "a", encoding="utf-8") as f:
+                f.write(f"new={out}\n")
+            return
+        new = new[:len(new) * 3 // 4]
+
+
 def main():
     before = load_previous("news.json")
     prev = before.get("items", [])
@@ -615,6 +665,7 @@ def main():
     write_json("history.json", {"generated": gen, "days": days})
     write_json("news.json", {"generated": gen, "count": len(items), "rec": 1, "items": items})
     write_feeds(items, datetime.now(timezone.utc))
+    pass_new(items, prev)
     status.sort(key=lambda s: (s["ok"], s["name"]))
     write_json("status.json", {"generated": gen, "sources": status, "quality": {**dict(QUALITY), "tests": self_test()}})
     ok = sum(s["ok"] and not s.get("wait") for s in status)

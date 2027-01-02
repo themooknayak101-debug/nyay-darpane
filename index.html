@@ -501,10 +501,12 @@ aside .kws{margin-top:12px}aside .lnk{border:0;background:none;color:var(--link)
 .bar .t{height:12px;background:var(--tint)}.bar .t i{display:block;height:100%;background:var(--c);border-radius:0 4px 4px 0}
 .bar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
 .bars.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}#stBars .bar{--c:light-dark(#304862,#8fb4d9);grid-template-columns:8.6em minmax(0,1fr) 2.6em}
+.repN{margin:14px 0 0;font-size:18px}#rep{grid-column:1/-1}#rep h3{font-weight:600;font-size:19px;margin-top:22px}.repT{margin:6px 0 0;padding-left:28px}.repT li{padding:7px 0;border-bottom:1px solid var(--line);line-height:1.45}.repT a{text-decoration:none;font-weight:600}.repT a:hover{text-decoration:underline}.repT small{color:var(--muted);font-size:14px}.repG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 44px}#rep .bar{cursor:default;grid-template-columns:8.6em minmax(0,1fr) 6.2em}#rep .bar .n small{color:var(--muted);font-weight:400}
 .recT{display:flex;gap:8px;margin-top:12px}.fig.rec{height:auto}.rb{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--rule)}.rb i{flex:1 1 0;max-width:46px;background:var(--c)}.rl{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px;margin-top:6px}
 .cs{margin-bottom:44px}.cs h3{font-family:var(--disp);font-size:26px;line-height:1.3;max-width:34ch}.tlc{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--rule)}.tlc li{display:grid;grid-template-columns:4.6em minmax(0,1fr) 44px;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}.tlc time{color:var(--muted);font-variant-numeric:tabular-nums}.tlc a{text-decoration:none;font-weight:600;line-height:1.42}.tlc a:hover{text-decoration:underline}.tlc small{display:block;color:var(--muted);font-size:14px;margin-top:2px}.tlc li.un time{color:var(--bad);font-weight:600}.tlc button{border:0;background:none;color:var(--muted);width:44px;height:40px;font-size:19px;border-radius:50%}.tlc button:hover{color:var(--bad);background:var(--tint)}
 .stg{display:inline-block;background:var(--navy);color:#fff;border-radius:4px;padding:0 8px;font-size:14px;margin-right:8px}.bk{border-top:1px solid var(--rule);padding-top:20px;margin-top:20px}.bk h3{font-weight:600;font-size:19px}
 #wkB .lab{display:block;color:var(--muted);font-size:15px;margin:14px 0 2px}#wkB input[type=text],#wkB textarea{display:block;width:100%;font-size:16px;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px}#wkB textarea{min-height:min(46vh,420px);line-height:1.6;margin-top:12px;font-family:inherit;resize:vertical}.pv{margin:0;padding-left:20px;color:var(--muted);font-size:15.5px}.pv li{padding:3px 0}.sh .warn{border-left:4px solid var(--red);padding:6px 12px;color:var(--ink);background:var(--tint)}
+.tgw{white-space:pre-wrap;background:var(--tint);border-radius:8px;padding:10px 12px;margin:6px 0 0;max-height:160px;overflow:auto;font-family:inherit}#shB ol{padding-left:22px;margin:8px 0 0}#shB li{padding:4px 0}#shB summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 .scr{overflow-x:auto}.heat{border-collapse:separate;border-spacing:2px;width:100%;margin-top:10px;font-size:14.5px;font-variant-numeric:tabular-nums}
 .heat th{font-weight:400;color:var(--muted);text-align:center;padding:4px;white-space:nowrap}.heat th:first-child{text-align:left;color:var(--ink);padding-right:12px}
 .heat td{text-align:center;height:36px;min-width:46px;background:color-mix(in srgb,light-dark(#304862,#8fb4d9) calc(var(--v)*100%),var(--tint))}.heat td.d{color:light-dark(#fff,#131d29)}
@@ -572,7 +574,7 @@ button,a,select,input,summary{touch-action:manipulation;-webkit-tap-highlight-co
 }
 @media(max-width:374px){.brand{gap:0 9px}.brand h1{font-size:20px}.logo{padding-right:9px}.logo img{height:26px}.live{font-size:12px}.dot{display:none}.pbtn,.pbtn.ph{padding:0 7px;font-size:14px}.card .tags{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{.nav,.front,.mtools,.filters,.acts,aside,.up,.toast,.dial{display:none!important}.mast{background:none;color:#000}.card,.li{content-visibility:visible;break-inside:avoid}}
+@media print{.prt header,.prt footer,.prt .pg-h,.prt .kpis,.prt .an>section:not(#rep),.prt #rep .tools,.prt #rep .recT,.prt .moreRow,.prt .skip{display:none!important}.prt #rep h2::after{content:" न्याय दर्पण";font-size:.6em}#rep .bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}.repT li,.bar{break-inside:avoid}.nav,.front,.mtools,.filters,.acts,aside,.up,.toast,.dial{display:none!important}.mast{background:none;color:#000}.card,.li{content-visibility:visible;break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -682,6 +684,7 @@ button,a,select,input,summary{touch-action:manipulation;-webkit-tap-highlight-co
    <section id="timeline"><h2>समय के साथ ख़बरें</h2><p class="sub" id="chartSub"></p><div class="fig" id="fig"><svg id="chart" role="img" aria-label="समय के अनुसार ख़बरों की संख्या"></svg></div><div class="legend" id="legend"></div></section>
    <section><h2>किस विषय पर कितनी</h2><p class="sub">एक ख़बर कई विषयों में हो सकती है।</p><div class="bars" id="topicBars"></div></section>
    <section id="stSec"><h2>किस राज्य से कितनी</h2><p class="sub" id="stSub"></p><div class="bars two" id="stBars"></div></section>
+   <section id="rep" hidden><h2>रिपोर्ट</h2><p class="sub" id="repSub"></p><div class="recT"><select class="sel" id="repP" aria-label="रिपोर्ट की अवधि"></select></div><div id="repB"></div><div class="tools"><button class="btn pri" id="repC"><svg class="i"><use href="#i-copy"/></svg>कॉपी करें</button><button class="btn" id="repW">व्हाट्सऐप पर भेजें</button><button class="btn" id="repX">PDF / प्रिंट</button></div></section>
    <section id="rec" hidden><h2>महीनों का रिकॉर्ड</h2><p class="sub" id="recSub"></p><div class="recT"><select class="sel" id="recT" aria-label="विषय"></select><button class="btn" id="recC"><svg class="i"><use href="#i-down"/></svg>CSV</button></div><div class="fig rec" id="recF"></div></section>
    <section><h2>सात दिन का नक़्शा</h2><p class="sub">गहरा रंग यानी ज़्यादा ख़बरें। दिन भारतीय समय से।</p><div class="scr" id="heat"></div></section>
    <section class="health" id="health"><h2>डेटा की गुणवत्ता</h2><p class="sub" id="hSub"></p><div id="hBody"></div></section>
@@ -1108,11 +1111,43 @@ function renderStats() {
 let REC = null, recAt = 0;
 async function loadRec() { if (Date.now() - recAt < 36e5 || location.protocol === 'file:') return; recAt = Date.now(); try { const r = await fetch('data/history.json?_=' + Date.now(), {cache: 'no-store'}); if (r.ok) { REC = (await r.json()).days || null; renderRec(); } } catch (e) {} }
 function renderRec() {
-  loadRec(); const K = REC ? Object.keys(REC).sort() : []; $('#rec').hidden = K.length < 2; if (K.length < 2) return;
+  loadRec(); renderRep(); const K = REC ? Object.keys(REC).sort() : []; $('#rec').hidden = K.length < 2; if (K.length < 2) return;
   const sel = $('#recT'); if (!sel.options.length) sel.innerHTML = '<option value="">सभी विषय</option>' + TOPICS.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('');
   const id = sel.value, V = K.slice(-120).map(k => [k, id ? (REC[k].t || {})[id] || 0 : REC[k].n]), mx = Math.max(1, ...V.map(v => v[1])), f = new Intl.DateTimeFormat('hi-IN', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}), nm = k => f.format(Date.parse(k));
   $('#recSub').textContent = `${nm(K[0])} से हर दिन की गिनती, ${nf.format(K.length)} दिन जमा। यह रिकॉर्ड मिटता नहीं, हर दिन बढ़ता है।`;
   $('#recF').innerHTML = `<div class="rb" role="img" aria-label="रोज़ की ख़बरें, सबसे ज़्यादा ${nf.format(mx)}">${V.map(([k, v]) => `<i style="height:${Math.max(1, v / mx * 100).toFixed(1)}%;--c:${id ? TMAP[id].color : 'var(--link)'}" title="${esc(nm(k))}: ${nf.format(v)}"></i>`).join('')}</div><div class="rl"><span>${esc(nm(V[0][0]))}</span><span>सबसे ज़्यादा ${nf.format(mx)}</span><span>${esc(nm(V[V.length - 1][0]))}</span></div>`;
+}
+/* ---------- रिपोर्ट: उसी रिकॉर्ड से महीने या पिछले दिनों का सार; आज का अधूरा दिन नहीं गिना जाता ---------- */
+const dShift = (k, n) => new Date(Date.parse(k) + n * 864e5).toISOString().slice(0, 10), dRange = (a, b) => { const o = []; for (let k = a; k <= b; k = dShift(k, 1)) o.push(k); return o; };
+const mName = new Intl.DateTimeFormat('hi-IN', {month: 'long', year: 'numeric', timeZone: 'UTC'}), dName = new Intl.DateTimeFormat('hi-IN', {day: 'numeric', month: 'long', timeZone: 'UTC'});
+function repData(v) {
+  const last = dShift(new Date(Date.now() + 198e5).toISOString().slice(0, 10), -1); let days, prev, name;
+  if (v[0] === 'd') { const n = +v.slice(1); days = dRange(dShift(last, 1 - n), last); prev = dRange(dShift(last, 1 - 2 * n), dShift(last, -n)); name = 'पिछले ' + nf.format(n) + ' दिन'; }
+  else { const a = v + '-01', e = dShift(new Date(Date.UTC(+v.slice(0, 4), +v.slice(5), 1)).toISOString().slice(0, 10), -1), pe = dShift(a, -1); days = dRange(a, e < last ? e : last); prev = dRange(pe.slice(0, 8) + '01', pe); name = mName.format(Date.parse(a)); }
+  const sum = D => { const r = {d: D.filter(k => REC[k]), n: 0, t: {}, s: {}, k: {}, top: []}; for (const k of r.d) { const x = REC[k]; r.n += x.n; for (const f of ['t', 's', 'k']) for (const i in x[f] || {}) r[f][i] = (r[f][i] || 0) + x[f][i]; for (const g of x.top || []) if (g && g.t && /^https?:/.test(g.u)) r.top.push({...g, k}); } return r; };
+  const A = sum(days), B = sum(prev), W = t => new Set(norm(t).split(/[^a-z0-9\u0900-\u0963\u0966-\u097f]+/).filter(w => w.length > 2 && !STOPN.has(w))), top = [];
+  for (const g of A.top.sort((a, b) => b.n - a.n)) { const w = W(g.t); if (!top.some(o => { let c = 0; for (const x of w) if (o.w.has(x)) c++; return c / (w.size + o.w.size - c || 1) >= .4; })) top.push({...g, w}); if (top.length === 10) break; }
+  A.top = top; const cmp = B.d.length >= prev.length * .8 && A.d.length >= 5;
+  return {name, days, A, B, cmp, chg: (a, b) => { if (!cmp) return null; const x = a / A.d.length, y = b / B.d.length; return y * B.d.length >= 20 ? Math.round((x - y) / y * 100) : null; }, busy: A.d.reduce((m, k) => !m || REC[k].n > REC[m].n ? k : m, null)};
+}
+const pct = c => c == null ? '' : c === 0 ? 'बराबर' : (c > 0 ? '▲ ' : '▼ ') + nf.format(Math.abs(c)) + '%', rank = (o, n) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n), repV = () => $('#repP').value;
+function renderRep() {
+  const K = REC ? Object.keys(REC).sort() : [], sel = $('#repP'); $('#rep').hidden = K.length < 3; if (K.length < 3) return;
+  const M = [...new Set(K.map(k => k.slice(0, 7)))].reverse().filter(m => repData(m).A.d.length), O = [['d7', 'पिछले 7 दिन'], ...(K.length > 8 ? [['d30', 'पिछले 30 दिन']] : []), ...M.map(m => [m, mName.format(Date.parse(m + '-01'))])], cur = sel.value;
+  sel.innerHTML = O.map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join(''); if (O.some(o => o[0] === cur)) sel.value = cur;
+  const R = repData(sel.value), A = R.A; if (!A.d.length) { $('#repSub').textContent = ''; $('#repB').innerHTML = '<p class="sub">इस अवधि का रिकॉर्ड नहीं है।</p>'; return; }
+  $('#repSub').textContent = `${dName.format(Date.parse(A.d[0]))} से ${dName.format(Date.parse(A.d[A.d.length - 1]))}` + (A.d.length < R.days.length ? `। ${nf.format(R.days.length)} में से ${nf.format(A.d.length)} दिन का रिकॉर्ड उपलब्ध है` : '') + '। आज का दिन शामिल नहीं।' + (R.cmp ? ' तुलना पिछली अवधि के रोज़ के औसत से।' : '');
+  const bars = (L, c) => { const mx = L.length ? L[0][1] : 1; return '<div class="bars">' + L.map(([n, v, col, d]) => `<div class="bar" style="--c:${col || c}"><span>${esc(n)}</span><span class="t"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span><span class="n">${nf.format(v)}${d ? ` <small>${d}</small>` : ''}</span></div>`).join('') + '</div>'; };
+  const T = rank(A.t, 12).filter(x => TMAP[x[0]]).map(([i, v]) => [TMAP[i].name, v, TMAP[i].color, pct(R.chg(v, R.B.t[i] || 0))]), S2 = rank(A.s, 10).filter(x => SMAP[x[0]]).map(([i, v]) => [SMAP[i], v]), H = rank(A.k, 8).map(([i, v]) => [(TRK.find(t => t.id === i) || {}).name, v]).filter(x => x[0]);
+  $('#repB').innerHTML = `<p class="repN"><b>${nf.format(A.n)}</b> ख़बरें, रोज़ औसतन <b>${nf.format(Math.round(A.n / A.d.length))}</b>${R.cmp ? ' ' + pct(R.chg(A.n, R.B.n)) : ''}। सबसे ज़्यादा ${esc(dName.format(Date.parse(R.busy)))} को: ${nf.format(REC[R.busy].n)}।</p>
+   ${A.top.length ? `<h3>सबसे ज़्यादा छपी ख़बरें</h3><ol class="repT">${A.top.map(g => `<li><a href="${esc(safeUrl(g.u))}" target="_blank" rel="noopener">${esc(g.t)}</a> <small>${esc(g.s)}, ${nf.format(g.n)} स्रोतों में, ${esc(dName.format(Date.parse(g.k)))}</small></li>`).join('')}</ol>` : ''}
+   <div class="repG"><div><h3>विषय</h3>${bars(T)}</div>${S2.length ? `<div><h3>राज्य</h3>${bars(S2, 'light-dark(#304862,#8fb4d9)')}</div>` : ''}${H.length ? `<div><h3>नायक और आंदोलन</h3>${bars(H, 'var(--red)')}</div>` : ''}</div><p class="sub">गिनती शीर्षकों के शब्दों से है। ज़्यादा ख़बरें यानी ज़्यादा कवरेज, ज़रूरी नहीं कि ज़्यादा घटनाएँ। राज्य उन्हीं ख़बरों के हैं जिनके शीर्षक में जगह का नाम था।</p>`;
+}
+function repText() {
+  const R = repData(repV()), A = R.A, l = (o, n, f) => rank(o, n).map(([i, v]) => [f(i), v]).filter(x => x[0]).map(x => x[0] + ' ' + nf.format(x[1])).join(', ');
+  return `न्याय दर्पण रिपोर्ट: ${R.name}\n${$('#repSub').textContent}\n\nकुल ख़बरें: ${nf.format(A.n)}, रोज़ औसतन ${nf.format(Math.round(A.n / A.d.length))} ${pct(R.chg(A.n, R.B.n))}`.trim()
+    + `\n\nविषय: ${l(A.t, 10, i => (TMAP[i] || {}).name)}` + (Object.keys(A.s).length ? `\n\nराज्य: ${l(A.s, 8, i => SMAP[i])}` : '') + (Object.keys(A.k).length ? `\n\nनायक और आंदोलन: ${l(A.k, 6, i => (TRK.find(t => t.id === i) || {}).name)}` : '')
+    + (A.top.length ? '\n\nसबसे ज़्यादा छपी ख़बरें:\n' + A.top.slice(0, 7).map((g, i) => `${nf.format(i + 1)}. ${g.t} (${nf.format(g.n)} स्रोत)`).join('\n') : '') + '\n\nगिनती मीडिया कवरेज की है, घटनाओं की नहीं।';
 }
 const STOP = new Set(('के का की है में से और को पर ने यह वह भी नहीं लिए एक कि तो हैं था थी थे कर किया गया गई गए हो होने साथ बाद तक कहा ही इस उस अब जो या लेकर बीच दिया दी रहे रही रहा करने वाले वाली वाला क्या कैसे क्यों अपने अपनी उनके उनकी उन्होंने सकता सकते जा जाता जाती बड़ा बड़ी नई नए पहले कई सभी बात हुआ हुई हुए करें करेगी करेंगे मामले मामला दो तीन जब फिर एवं तथा द्वारा बताया लोग लोगों कोई कुछ बार अब तक ' +
   'the a an of to in on for and or is are was were be by with at from as that this it its after over into new says said say amid about against than more not his her their they he she we you will has have had up out how why what who when which all but can may also been being india indian news latest live updates').split(/\s+/));
@@ -1330,8 +1365,12 @@ function appSheet(msg) {
    ${on ? `<div class="seg">${b('what', 'all', NP.what === 'all', 'नई ख़बरें')}${b('what', 'mine', NP.what === 'mine', 'सिर्फ़ मेरे कीवर्ड')}</div>` + (NP.what === 'mine' ? `<p>${MINE.length ? 'आपके कीवर्ड: ' + MINE.map(esc).join(', ') : 'अभी कोई कीवर्ड नहीं है, इसलिए सूचना नहीं आएगी।'} <button class="btn" data-np="kw" style="margin-top:8px">कीवर्ड जोड़ें या बदलें</button></p>` : `<p style="margin:10px 0 0">किन विषयों की? कुछ न चुनें तो सभी की।</p><div class="chips">${TOPICS.map(t => `<button class="chip" style="--c:${t.color}" data-np="topic" data-nv="${t.id}" aria-pressed="${NP.topics.includes(t.id)}"><i></i>${esc(t.name)}</button>`).join('')}</div>`) : ''}
    ${perm === 'none' || perm === 'denied' ? '' : `<div class="tools">${on ? '<button class="btn" data-np="test">नमूना देखें</button><button class="btn" data-np="off">सूचना बंद करें</button>' : '<button class="btn pri" data-np="on">सूचना चालू करें</button>'}</div>`}</section>
    <section><h3>ऐप</h3>${standalone() ? '<p>आप इसे ऐप में ही देख रहे हैं।</p>' : `<p>होम स्क्रीन या डेस्कटॉप से सीधे खुलेगा और इंटरनेट न हो तो पिछली ख़बरें दिखाएगा।</p>${ask ? '<button class="btn pri" data-np="install">इंस्टॉल करें</button>' : steps()}`}</section>`;
+  const W = tgWords(), gh = 'https://github.com/' + CFG.repo;
+  $('#shB').insertAdjacentHTML('beforeend', `<section><h3>टेलीग्राम पर अलर्ट</h3><p>ऐप बंद हो तब भी आपके शब्दों वाली नई ख़बर टेलीग्राम पर आएगी। मुफ़्त है; चालू सिर्फ़ इस साइट का मालिक कर सकता है।</p><details><summary>चालू करने के क़दम</summary><ol><li>टेलीग्राम में <b>@BotFather</b> खोलें, <b>/newbot</b> भेजें और नाम दें। वह एक token देगा। इसे किसी को न दें।</li><li>अपना नया bot खोलकर <b>Start</b> दबाएँ।</li><li><a href="${gh}/settings/secrets/actions" target="_blank" rel="noopener">GitHub के Secrets</a> में <b>New repository secret</b> से <b>TELEGRAM_TOKEN</b> बनाएँ और token चिपकाएँ।</li><li><a href="${gh}/actions/workflows/telegram.yml" target="_blank" rel="noopener">टेलीग्राम जाँच</a> में <b>Run workflow</b> दबाएँ। bot आपको चैट नंबर भेजेगा; उसे <b>TELEGRAM_CHAT</b> नाम के secret में डालें।</li><li>नीचे से शब्द कॉपी करके <b>TELEGRAM_WORDS</b> नाम के secret में डालें और जाँच एक बार फिर चलाएँ।</li></ol></details>
+   <p style="margin-top:10px">${W ? 'आपके कीवर्ड और मामलों से बने नियम (एक लाइन, एक नियम):' : 'अभी कोई कीवर्ड या मामला नहीं है। पहले “बहुजन विचार” में अपने कीवर्ड जोड़ें, या शब्द सीधे GitHub में लिखें।'}</p>${W ? `<pre class="tgw">${esc(W)}</pre><div class="tools"><button class="btn" data-np="tg">शब्द कॉपी करें</button></div><p>यहाँ कीवर्ड या मामला बदलें तो TELEGRAM_WORDS में भी दोबारा चिपकाना होगा।</p>` : ''}</section>`);
   if (!$('#sheet').open) $('#sheet').showModal();
 }
+const tgWords = () => [...new Set([...MINE, ...CASES.map(c => c.kw.join(', '))])].filter(Boolean).join('\n');
 async function install() {
   $('#ib').hidden = true; if (!ask) { appSheet(); $('#shB section:last-child').scrollIntoView(); return; }
   const a = ask; ask = null; a.prompt(); const c = await a.userChoice; if (c && c.outcome !== 'accepted') LS.set('ibAt', Date.now()); if ($('#sheet').open) $('#sheet').close();
@@ -1377,6 +1416,7 @@ $('#ibX').onclick = () => { if ($('#ib').dataset.kind === 'up') { upSkip = upV; 
 $('#shX').onclick = () => $('#sheet').close(); $('#sheet').onclick = e => { if (e.target === $('#sheet')) $('#sheet').close(); };
 $('#shB').onclick = async e => {
   const t = e.target.closest('[data-np]'); if (!t) return; const k = t.dataset.np, v = t.dataset.nv;
+  if (k === 'tg') return copy(tgWords(), 'शब्द कॉपी हो गए');
   if (k === 'on' || k === 'off') return noteSet(k === 'on'); if (k === 'install') return install();
   if (k === 'kw') { $('#sheet').close(); go('ideas'); $('#kwIn').focus(); return; }
   if (k === 'test') { if (!await sysNote('सूचना ऐसी दिखेगी', {tag: 'test', body: 'आवाज़ या पट्टी न आए तो फ़ोन/कंप्यूटर की सेटिंग में इस ब्राउज़र की सूचना चालू करें।'})) toast('सूचना नहीं दिख सकी'); return; }
@@ -1513,7 +1553,8 @@ $('#bDigest').onclick = () => { const t = digest(10); t ? copy(t, 'शीर्�
 $('#bShare').onclick = () => { const t = digest(5); if (!t) return toast('इस दृश्य में कोई ख़बर नहीं'); open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener'); };
 $('#up').onclick = () => scrollTo({top: 0, behavior: 'smooth'});
 addEventListener('scroll', () => $('#up').classList.toggle('on', scrollY > 1200), {passive: true});
-$('#recT').onchange = renderRec;
+$('#recT').onchange = renderRec; $('#repP').onchange = renderRep; $('#repC').onclick = () => copy(repText(), 'रिपोर्ट कॉपी हो गई'); $('#repW').onclick = () => open('https://wa.me/?text=' + encodeURIComponent(repText()), '_blank', 'noopener');
+$('#repX').onclick = () => { const t = document.title; document.title = 'न्याय दर्पण रिपोर्ट ' + repV(); document.body.classList.add('prt'); addEventListener('afterprint', () => { document.body.classList.remove('prt'); document.title = t; }, {once: true}); print(); };
 const saveCsv = (rows, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(c => '"' + String(c).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"').join(',')).join('\r\n')], {type: 'text/csv;charset=utf-8'})); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
 $('#recC').onclick = () => { if (REC) saveCsv([['तारीख़', 'कुल', ...TOPICS.map(t => t.name), ...STATES.map(s => s[1])], ...Object.keys(REC).sort().map(k => [k, REC[k].n, ...TOPICS.map(t => (REC[k].t || {})[t.id] || 0), ...STATES.map(s => (REC[k].s || {})[s[0]] || 0)])], 'nyay-darpan-record.csv'); };
 $('#bRss').onclick = () => { const one = S.topics.size === 1 ? [...S.topics][0] : ''; copy(new URL('data/' + (one ? 'feed-' + one : 'feed') + '.xml', location.href.split('#')[0]).href, (one ? TMAP[one].name + ' की' : 'सभी विषयों की') + ' RSS फ़ीड का लिंक कॉपी हुआ'); };

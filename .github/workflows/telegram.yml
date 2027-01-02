@@ -1,0 +1,25 @@
+# हाथ से चलाएँ: पहली बार चैट नंबर पाने के लिए, और बाद में यह देखने के लिए कि सब जुड़ा है या नहीं।
+# असली अलर्ट "समाचार अपडेट" हर बार ख़ुद भेजता है।
+name: टेलीग्राम जाँच
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: जाँच
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+          TELEGRAM_WORDS: ${{ secrets.TELEGRAM_WORDS }}
+        run: python scripts/telegram.py --check
