@@ -526,8 +526,8 @@ def day_of(ts):
 FILL = frozenset("का की के को में से पर ने और है हैं था थी थे हो हुआ हुई हुए कर किया गया गई गए नहीं भी यह वह एक इस उस साथ बाद लिए the and for with from that this has have are was were after over into says said".split())
 
 
-def top_stories(rows, most=5):
-    """दिन की सबसे ज़्यादा छपी ख़बरें: डैशबोर्ड के clusters() जैसा, शीर्षक की आधी से ज़्यादा समानता पर एक ख़बर।"""
+def stories(rows):
+    """एक ही ख़बर के अलग-अलग शीर्षक साथ: डैशबोर्ड के clusters() जैसा, शीर्षक की आधी से ज़्यादा समानता पर एक ख़बर।"""
     groups, idx = [], {}
     for it in sorted(rows, key=lambda i: i["ts"]):
         w = frozenset(x for x in re.split("[^a-z0-9" + DEV + "]+", norm(it["title"])) if len(x) > 2 and x not in FILL)
@@ -542,8 +542,13 @@ def top_stories(rows, most=5):
         for x in w:
             idx.setdefault(x, []).append(len(groups))
         groups.append((w, [it]))
+    return [g[1] for g in groups]
+
+
+def top_stories(rows, most=5):
+    """दिन की सबसे ज़्यादा छपी ख़बरें"""
     out = []
-    for _w, its in groups:
+    for its in stories(rows):
         n = len({i["src"] for i in its})
         if n > 1:
             a = next((i for i in its if "news.google." not in i["url"]), its[0])
@@ -620,16 +625,53 @@ def write_json(name, obj):
     os.replace(tmp, os.path.join(DATA, name))
 
 
-def pass_new(items, prev):
-    """इसी बार पहली बार दिखी ख़बरें अगले job (टेलीग्राम) के लिए। पिछला डेटा न हो तो कुछ नहीं, ताकि एक साथ सैकड़ों अलर्ट न जाएँ।"""
-    path = os.environ.get("GITHUB_OUTPUT")
+def coming_days(since):
+    """रोज़ सुबह 8 बजे के बाद पहली बारी में: आज, कल और 7 दिन बाद की बहुजन तिथियाँ।"""
+    now = datetime.fromtimestamp(NOW, IST)
+    eight = now.replace(hour=8, minute=0, second=0, microsecond=0)
+    if not since < eight.timestamp() <= NOW:
+        return []
+    out = []
+    for gap, word in ((0, "आज"), (1, "कल"), (7, "7 दिन बाद")):
+        d = now + timedelta(days=gap)
+        out += [f"{word} ({d.day}/{d.month}): {row[2]}, {d.year - row[1]} साल" for row in CFG.get("days", []) if row[0] == d.strftime("%m-%d") and d.year > row[1]]
+    return out
+
+
+def digest_hours(since):
+    """सुबह 9 और शाम 6 के बाद पहली बारी में: पिछले सार से अब तक के घंटे, नहीं तो 0।"""
+    now = datetime.fromtimestamp(NOW, IST)
+    for hour, span in ((9, 15), (18, 9)):
+        if since < now.replace(hour=hour, minute=0, second=0, microsecond=0).timestamp() <= NOW:
+            return span
+    return 0
+
+
+def pass_new(items, before):
+    """इसी बार पहली बार दिखी ख़बरें अगले job (टेलीग्राम) के लिए। पिछला डेटा न हो तो कुछ नहीं, ताकि एक साथ सैकड़ों अलर्ट न जाएँ।
+    n = कितने स्रोतों में; old/was = यही ख़बर पहले किस शीर्षक से और कितने स्रोतों में आ चुकी थी।"""
+    path, prev = os.environ.get("GITHUB_OUTPUT"), before.get("items", [])
     if not path or not prev:
         return
-    ids, titles = {i["id"] for i in prev}, {norm_title(i["title"]) for i in prev}
-    new = [{"title": i["title"], "url": i["url"], "src": i["src"]} for i in items
-           if i["id"] not in ids and norm_title(i["title"]) not in titles and NOW - i["ts"] < 2 * 86400][:200]
-    while new:
-        out = base64.b64encode(zlib.compress(json.dumps(new, ensure_ascii=False).encode(), 9)).decode()
+    ids, titles, new = {i["id"] for i in prev}, {norm_title(i["title"]) for i in prev}, []
+    known = lambda i: i["id"] in ids or norm_title(i["title"]) in titles  # noqa: E731
+    for g in stories(items):
+        fresh, had = [i for i in g if not known(i)], [i for i in g if known(i)]
+        if not fresh or NOW - fresh[-1]["ts"] > 2 * 86400:
+            continue
+        a = next((i for i in fresh if "news.google." not in i["url"]), fresh[0])
+        row = {"title": a["title"], "url": a["url"], "src": a["src"], "n": len({i["src"] for i in g})}
+        if had:
+            row.update(old=had[0]["title"], was=len({i["src"] for i in had}))
+        new.append(row)
+    try:
+        since = datetime.fromisoformat(before["generated"]).timestamp()
+        days, hours = coming_days(since), digest_hours(since)
+    except (KeyError, ValueError):
+        days, hours = [], 0
+    new = new[:200]
+    while new or days or hours:
+        out = base64.b64encode(zlib.compress(json.dumps({"items": new, "days": days, "digest": hours}, ensure_ascii=False).encode(), 9)).decode()
         if len(out) < 100000:  # env की सीमा 128 KB
             with open(path, "a", encoding="utf-8") as f:
                 f.write(f"new={out}\n")
@@ -665,7 +707,7 @@ def main():
     write_json("history.json", {"generated": gen, "days": days})
     write_json("news.json", {"generated": gen, "count": len(items), "rec": 1, "items": items})
     write_feeds(items, datetime.now(timezone.utc))
-    pass_new(items, prev)
+    pass_new(items, before)
     status.sort(key=lambda s: (s["ok"], s["name"]))
     write_json("status.json", {"generated": gen, "sources": status, "quality": {**dict(QUALITY), "tests": self_test()}})
     ok = sum(s["ok"] and not s.get("wait") for s in status)

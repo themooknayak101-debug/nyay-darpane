@@ -4,12 +4,31 @@ name: टेलीग्राम जाँच
 
 on:
   workflow_dispatch:
+    inputs:
+      kaam:
+        description: क्या करना है
+        type: choice
+        options: [नमूना संदेश भेजें, सूची परखें]
+        default: नमूना संदेश भेजें
 
 permissions:
   contents: read
 
 jobs:
+  # secrets यहाँ नहीं दिए जाते, ताकि सार्वजनिक log में निजी शब्दों का कोई निशान न आए
+  count:
+    if: inputs.kaam == 'सूची परखें'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python scripts/telegram.py --count
+
   check:
+    if: inputs.kaam != 'सूची परखें'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -55,10 +55,10 @@ jobs:
           PREV_URL: ${{ steps.pages.outputs.base_url }}/data/news.json
         run: python scripts/fetch_news.py
 
-      # टेलीग्राम के तीनों secret हों तभी अलर्ट वाला job चलता है
+      # टेलीग्राम के token और चैट वाले secret हों तभी अलर्ट वाला job चलता है
       - id: tg
         env:
-          ON: ${{ secrets.TELEGRAM_TOKEN != '' && secrets.TELEGRAM_CHAT != '' && secrets.TELEGRAM_WORDS != '' }}
+          ON: ${{ secrets.TELEGRAM_TOKEN != '' && secrets.TELEGRAM_CHAT != '' }}
         run: echo "on=$ON" >> "$GITHUB_OUTPUT"
 
       # कोड बदले तभी छाप बदलती है (ख़बरें बदलने से नहीं); इंस्टॉल ऐप इसी से जानता है कि नया संस्करण आया
