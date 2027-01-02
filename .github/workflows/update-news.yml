@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 12
     outputs:
       go: ${{ steps.fresh.outputs.go }}
+      tg: ${{ steps.tg.outputs.on }}
+      new: ${{ steps.news.outputs.new }}
     steps:
       - uses: actions/checkout@v6
 
@@ -47,10 +49,17 @@ jobs:
           python-version: "3.12"
 
       - name: ख़बरें लाएँ
+        id: news
         if: steps.fresh.outputs.go == 'true'
         env:
           PREV_URL: ${{ steps.pages.outputs.base_url }}/data/news.json
         run: python scripts/fetch_news.py
+
+      # टेलीग्राम के तीनों secret हों तभी अलर्ट वाला job चलता है
+      - id: tg
+        env:
+          ON: ${{ secrets.TELEGRAM_TOKEN != '' && secrets.TELEGRAM_CHAT != '' && secrets.TELEGRAM_WORDS != '' }}
+        run: echo "on=$ON" >> "$GITHUB_OUTPUT"
 
       # कोड बदले तभी छाप बदलती है (ख़बरें बदलने से नहीं); इंस्टॉल ऐप इसी से जानता है कि नया संस्करण आया
       - name: संस्करण की छाप
@@ -91,3 +100,23 @@ jobs:
 
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  # प्रकाशन के बाद ही, ताकि प्रकाशन रुके तो अगली बारी वही ख़बर दोबारा न भेजे
+  telegram:
+    needs: [update, deploy]
+    if: needs.update.outputs.tg == 'true' && needs.update.outputs.new != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: अलर्ट भेजें
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+          TELEGRAM_WORDS: ${{ secrets.TELEGRAM_WORDS }}
+          NEW: ${{ needs.update.outputs.new }}
+        run: python scripts/telegram.py
