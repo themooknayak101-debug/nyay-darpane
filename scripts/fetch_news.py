@@ -638,6 +638,15 @@ def coming_days(since):
     return out
 
 
+def digest_hours(since):
+    """सुबह 9 और शाम 6 के बाद पहली बारी में: पिछले सार से अब तक के घंटे, नहीं तो 0।"""
+    now = datetime.fromtimestamp(NOW, IST)
+    for hour, span in ((9, 15), (18, 9)):
+        if since < now.replace(hour=hour, minute=0, second=0, microsecond=0).timestamp() <= NOW:
+            return span
+    return 0
+
+
 def pass_new(items, before):
     """इसी बार पहली बार दिखी ख़बरें अगले job (टेलीग्राम) के लिए। पिछला डेटा न हो तो कुछ नहीं, ताकि एक साथ सैकड़ों अलर्ट न जाएँ।
     n = कितने स्रोतों में; old/was = यही ख़बर पहले किस शीर्षक से और कितने स्रोतों में आ चुकी थी।"""
@@ -656,12 +665,13 @@ def pass_new(items, before):
             row.update(old=had[0]["title"], was=len({i["src"] for i in had}))
         new.append(row)
     try:
-        days = coming_days(datetime.fromisoformat(before["generated"]).timestamp())
+        since = datetime.fromisoformat(before["generated"]).timestamp()
+        days, hours = coming_days(since), digest_hours(since)
     except (KeyError, ValueError):
-        days = []
+        days, hours = [], 0
     new = new[:200]
-    while new or days:
-        out = base64.b64encode(zlib.compress(json.dumps({"items": new, "days": days}, ensure_ascii=False).encode(), 9)).decode()
+    while new or days or hours:
+        out = base64.b64encode(zlib.compress(json.dumps({"items": new, "days": days, "digest": hours}, ensure_ascii=False).encode(), 9)).decode()
         if len(out) < 100000:  # env की सीमा 128 KB
             with open(path, "a", encoding="utf-8") as f:
                 f.write(f"new={out}\n")

@@ -15,7 +15,9 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  # secrets यहाँ नहीं दिए जाते, ताकि सार्वजनिक log में निजी शब्दों का कोई निशान न आए
+  count:
+    if: inputs.kaam == 'सूची परखें'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -23,12 +25,18 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      # पिछले 7 दिन की ख़बरों पर telegram-words.txt की गिनती इसी log में; कोई संदेश नहीं जाता
-      - name: सूची परखें
-        if: inputs.kaam == 'सूची परखें'
-        run: python scripts/telegram.py --count
+      - run: python scripts/telegram.py --count
+
+  check:
+    if: inputs.kaam != 'सूची परखें'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
       - name: जाँच
-        if: inputs.kaam != 'सूची परखें'
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}

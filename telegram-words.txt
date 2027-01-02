@@ -1,7 +1,8 @@
 # टेलीग्राम अलर्ट की सूची: द मूकनायक के लिए
 #
 # कैसे लिखें:
-#   [शीर्षक]                  नीचे के नियम इसी शीर्षक के साथ टेलीग्राम पर आते हैं
+#   [शीर्षक]                  नीचे के नियमों वाली ख़बर तुरंत आती है, इसी शीर्षक के साथ
+#   [~शीर्षक]                 तुरंत नहीं; सुबह 9 और शाम 6 बजे के सार में (3 स्रोतों में छप जाए तो तुरंत)
 #   क | ख | ग                 इनमें से कोई एक शब्द शीर्षक में हो
 #   क | ख + ग | घ             पहले समूह का एक और दूसरे समूह का एक, दोनों हों
 #   ... ! च | छ               इनमें से कोई शब्द हो तो अलर्ट नहीं
@@ -10,7 +11,7 @@
 # एक-वचन/बहुवचन (महिला, महिलाओं) और नुक्ता-चंद्रबिंदु के भेद अपने-आप मिल जाते हैं।
 # जो नियम ऊपर है, ख़बर उसी में गिनी जाती है। # से शुरू लाइन नहीं पढ़ी जाती।
 
-@दलित = दलित | महादलित | अनुसूचित जाति | एससी | वाल्मीकि समाज | जाटव | मुसहर | पासी समाज | dalit* | mahadalit* | scheduled caste* | sc community
+@दलित = दलित | महादलित | अनुसूचित जाति | एससी | एससी/एसटी | sc/st | sc-st | वाल्मीकि समाज | जाटव | मुसहर | पासी समाज | dalit* | mahadalit* | scheduled caste* | sc community
 @आदिवासी = आदिवासी | जनजाति | अनुसूचित जनजाति | मूलनिवासी | adivasi* | tribal* | tribe* | indigenous
 @ओबीसी = ओबीसी | पिछड़ा वर्ग | पिछड़े वर्ग | अति पिछड़* | अतिपिछड़* | पिछड़ों | obc* | backward class* | ebc
 @अल्पसंख्यक = मुस्लिम | मुसलमान | अल्पसंख्यक | ईसाई | सिख | बौद्ध | पसमांदा | मस्जिद | चर्च | पादरी | muslim* | minorit* | christian* | sikh* | buddhist* | mosque | church* | pastor*
@@ -19,77 +20,91 @@
 @वंचित = @दलित | @आदिवासी | @ओबीसी | @अल्पसंख्यक | @ट्रांस
 @हिंसा = हत्या | मौत | मारपीट | पिटाई | पीटा | पीट-पीटकर | हमला | फायरिंग | गोली | जिंदा जलाया | आग लगाई | शव | लाश | अत्याचार | उत्पीड़न | धमकी | बंधक | अपहरण | बेरहमी | killed | killing | murder* | dead | death* | dies | died | attack* | assault* | beat* | thrash* | shot | burn* | violence | atrocit* | lynch* | tortur* | abduct* | harass*
 @यौनहिंसा = दुष्कर्म | बलात्कार | रेप | गैंगरेप | यौन उत्पीड़न | यौन शोषण | छेड़छाड़ | दरिंदगी | rape* | gangrape* | gang-rape* | sexual assault* | sexual harass* | sexually assault* | molest*
-@अदालत = सुप्रीम कोर्ट | हाईकोर्ट | हाई कोर्ट | कोर्ट | अदालत | न्यायालय | फैसला | जनहित याचिका | याचिका | supreme court | high court | court* | hc | sc verdict | verdict* | judgment* | plea | pil
-@सरकारी = पुलिस | थाना | थानेदार | दरोगा | सिपाही | विधायक | सांसद | मंत्री | प्रधान | अफसर | अधिकारी | शिक्षक | प्रोफेसर | प्रिंसिपल | police* | cop | cops | mla* | minister* | officer* | teacher* | professor* | principal
+@बड़ीअदालत = सुप्रीम कोर्ट | हाईकोर्ट | हाई कोर्ट | supreme court | high court | hc
+@रसूखदार = पुलिसकर्मी | थानेदार | दरोगा | सिपाही | इंस्पेक्टर | विधायक | सांसद | मंत्री | महामंत्री | नेता | प्रधान | भाजपा | बीजेपी | कांग्रेस | सपा | अफसर | शिक्षक | टीचर | प्रोफेसर | प्रिंसिपल | डॉक्टर | पुजारी | मौलाना | बाबा | कोच | constable | inspector | cop | cops | mla | mp | minister | leader | bjp | officer | teacher | professor | principal | doctor | priest | godman | coach
 
 [🚨 जातीय अत्याचार और हिंसा]
 @दलित + @हिंसा | @यौनहिंसा
 @आदिवासी + @हिंसा | @यौनहिंसा
-जातिसूचक | जातिगत गाली | casteist slur* | casteist abuse* | casteist remark*
-जातीय हिंसा | जातीय संघर्ष | जातिगत हिंसा | caste violence | caste clash* | caste crime* | caste killing* | caste atrocit*
-एससी-एसटी एक्ट | एससी एसटी एक्ट | एससी/एसटी एक्ट | एससी एक्ट | अत्याचार निवारण | sc/st act | sc-st act | sc st act | atrocities act
-ऑनर किलिंग | झूठी शान | honour killing* | honor killing* | caste honour
-अंतरजातीय | अंतर्जातीय | इंटरकास्ट | inter-caste | intercaste + @हिंसा | विवाद | पंचायत | सुरक्षा | protection
+जातिसूचक | जातिगत गाली | casteist slur* | casteist abuse*
+जातीय हिंसा | जातीय संघर्ष | जातिगत हिंसा | जाति के ताने | caste violence | caste clash* | caste crime* | caste killing* | caste atrocit*
+एससी-एसटी एक्ट | एससी/एसटी एक्ट | एससी एक्ट | sc-st एक्ट | sc/st एक्ट | अत्याचार निवारण | sc/st act | sc-st act | atrocities act
+ऑनर किलिंग | झूठी शान | honour killing* | honor killing* ! पाकिस्तान | pakistan
+अंतरजातीय | अंतर्जातीय | इंटरकास्ट | inter-caste | intercaste
 
 [🚫 छुआछूत और भेदभाव]
-छुआछूत | अस्पृश्यता | untouchab* | सामाजिक बहिष्कार | हुक्का-पानी बंद | हुक्का पानी बंद | social boycott | सामाजिक बहिष्कार
-जातिगत भेदभाव | जातीय भेदभाव | जाति भेदभाव | जाति के आधार पर | जातिवाद | caste discrimination | caste bias | caste-based discrimination | casteism | casteist
-मंदिर प्रवेश | मंदिर में प्रवेश | मंदिर जाने | temple entry | दलित दूल्हा | दलित दूल्हे | dalit groom | घोड़ी चढ़* | घोड़ी पर | बारात रोकी
-@दलित | @आदिवासी + रोका | रोकने | भेदभाव | अपमान | प्रवेश | बारात | घोड़ी | मंदिर | श्मशान | अंतिम संस्कार | कुआं | नल | बर्तन | मिड-डे मील | discriminat* | denied | humiliat* | insult* | barred | temple | cremat* | boycott*
+छुआछूत | अस्पृश्यता | untouchab* | सामाजिक बहिष्कार | हुक्का-पानी बंद | social boycott ! vitiligo
+जातिगत भेदभाव | जातीय भेदभाव | जाति भेदभाव | जाति के आधार पर | caste discrimination | caste bias | caste-based discrimination
+मंदिर प्रवेश | मंदिर में प्रवेश | temple entry | दलित दूल्हा | dalit groom | घोड़ी चढ़* | बारात रोकी
+@दलित + रोका | रोकने | भेदभाव | अपमान | बारात | घोड़ी | मंदिर | श्मशान | अंतिम संस्कार | कुआं | मिड-डे मील | रास्ता | पानी | जमीन | कब्जा | discriminat* | denied | humiliat* | insult* | barred | temple | cremat* | boycott* | land | water
 
 [🧹 सफ़ाईकर्मी और सीवर]
 सीवर | सेप्टिक टैंक | सफाईकर्मी | सफाई कर्मचारी | स्वच्छकार | मैला ढोने | sewer* | septic tank* | manual scaveng* | sanitation worker*
 
+[⚖️ अदालत और क़ानून]
+@वंचित | आरक्षण | जाति | जातिगत | reservation* | quota* | caste + @बड़ीअदालत
+महिला | women* | दहेज | dowry | पॉक्सो | pocso | दुष्कर्म | rape | तीन तलाक | गुजारा भत्ता | मातृत्व | maternity + @बड़ीअदालत
+
 [🎓 शिक्षा, छात्र और नौकरी]
-@वंचित + छात्र | छात्रा | छात्रवृत्ति | स्कॉलरशिप | विश्वविद्यालय | यूनिवर्सिटी | कॉलेज | स्कूल | हॉस्टल | छात्रावास | आईआईटी | एम्स | जेएनयू | बीएचयू | आत्महत्या | फेलोशिप | student* | scholar* | universit* | college* | school* | hostel* | iit* | aiims | jnu | fellowship* | suicide*
-एनएफएस | नॉट फाउंड सूटेबल | not found suitable | none found suitable | बैकलॉग | बैकलॉग भर्ती | backlog vacanc* | रोस्टर | roster | लेटरल एंट्री | lateral entry | फर्जी जाति प्रमाण | जाति प्रमाण पत्र | caste certificate* | यूजीसी | ugc
+@वंचित | अंबेडकर + छात्र | छात्रा | छात्रवृत्ति | स्कॉलरशिप | विश्वविद्यालय | यूनिवर्सिटी | कॉलेज | स्कूल | हॉस्टल | छात्रावास | आईआईटी | एम्स | जेएनयू | बीएचयू | आत्महत्या | फेलोशिप | फीस | भर्ती | नौकरी | student* | scholar* | universit* | college* | school* | hostel* | iit* | aiims | jnu | fellowship* | suicide* | recruitment | jobs ! क्विज | quiz | भ्रमण | दीक्षांत | convocation
+नॉट फाउंड सूटेबल | not found suitable | none found suitable | बैकलॉग | backlog vacanc* | रोस्टर | roster | लेटरल एंट्री | lateral entry | जाति प्रमाण पत्र | caste certificate* | यूजीसी | ugc
 रोहित वेमुला | पायल तड़वी | दर्शन सोलंकी | rohith vemula | rohith act | payal tadvi
 
-[⚖️ अदालत और क़ानून]
-@वंचित | आरक्षण | जाति | reservation* | quota* | caste + @अदालत
-महिला | women* | दहेज | dowry | पॉक्सो | pocso | तीन तलाक | गुजारा भत्ता | मातृत्व | maternity + सुप्रीम कोर्ट | हाईकोर्ट | हाई कोर्ट | supreme court | high court
-
-[📊 आरक्षण और जाति जनगणना]
+[📊 जाति जनगणना और आरक्षण के बड़े मुद्दे]
 जाति जनगणना | जातिगत जनगणना | जातीय जनगणना | जाति सर्वे | जातिगत सर्वे | जाति सर्वेक्षण | जातीय गणना | जातिगत गणना | caste census | caste survey | caste enumeration | caste data | caste count
-आरक्षण | reservation* | quota* + खत्म | बढ़ा* | सीमा | लागू | मांग | आंदोलन | विधेयक | बिल | अध्यादेश | विरोध | रद्द | प्रमोशन | पदोन्नति | निजी क्षेत्र | सूची | भर्ती | ओबीसी | एससी | दलित | आदिवासी | मराठा | जाट | गुर्जर | मुस्लिम | end | hike* | cap | bill | demand* | protest* | scrap* | promotion* | private | obc | sc | st | muslim | maratha | jat
-उप-वर्गीकरण | उपवर्गीकरण | क्रीमी लेयर | sub-classif* | subclassif* | sub-categori* | creamy layer | ईडब्ल्यूएस | ews
-एससी का दर्जा | एसटी का दर्जा | जनजाति का दर्जा | st status | sc status | st list | sc list
+उप-वर्गीकरण | उपवर्गीकरण | क्रीमी लेयर | sub-classif* | subclassif* | sub-categori* | creamy layer
+एससी का दर्जा | एसटी का दर्जा | जनजाति का दर्जा | st status | sc status | st list | sc list | निजी क्षेत्र में आरक्षण | private sector reservation | पदोन्नति में आरक्षण | reservation in promotion* | quota in promotion*
 
 [🌳 आदिवासी, जल-जंगल-ज़मीन]
-वनाधिकार | वन अधिकार | forest rights | पेसा | pesa | सरना | sarna | पांचवीं अनुसूची | छठी अनुसूची | fifth schedule | sixth schedule | ग्राम सभा | gram sabha | हसदेव | hasdeo | जल जंगल जमीन | डिलिस्टिंग | delisting | pvtg*
-@आदिवासी + जमीन | जंगल | खनन | खदान | विस्थापन | बेदखल | बुलडोजर | कोयला | बांध | परियोजना | टाइगर रिजर्व | नक्सल | माओवादी | मुठभेड़ | धर्मांतरण | पलायन | कुपोषण | land | forest* | mining | mine* | evict* | displac* | dam | project* | tiger | naxal* | maoist* | encounter* | conversion* | malnutrition
+वनाधिकार | वन अधिकार | forest rights | पेसा | pesa | सरना | sarna | पांचवीं अनुसूची | छठी अनुसूची | fifth schedule | sixth schedule | हसदेव | hasdeo | जल जंगल जमीन | jal, jangal | डिलिस्टिंग | delisting | pvtg*
+@आदिवासी + विस्थापन | विस्थापित | बेदखल | बुलडोजर | अधिग्रहण | खनन | खदान | मुठभेड़ | माओवादी | नक्सल | धर्मांतरण | कुपोषण | गिरफ्तार | गिरफ्तारी | जेल | evict* | displac* | mining | acquisition | encounter* | maoist* | naxal* | conversion* | malnutrition | arrest* | jail* | tiger
 
 [🕌 अल्पसंख्यक और नफ़रत]
-मॉब लिंचिंग | भीड़ हिंसा | mob lynch* | lynching | हेट स्पीच | नफरती भाषण | hate speech | hate crime* | islamophob*
-@अल्पसंख्यक + @हिंसा | बुलडोजर | तोड़फोड़ | धर्मांतरण | गोरक्षक | गौ रक्षक | बहिष्कार | भेदभाव | वक्फ | bulldoz* | demolish* | demolition* | vandal* | conversion* | vigilante* | boycott* | discriminat* | evict*
-वक्फ | waqf + कानून | बिल | विरोध | संपत्ति | law | act | bill | protest* | property | properties | @अदालत
-महाबोधि | बोधगया | mahabodhi | bodh gaya
+मॉब लिंचिंग | भीड़ हिंसा | mob lynch* | lynching | हेट स्पीच | नफरती भाषण | hate speech | hate crime* | islamophob* | anti-muslim | anti-christian ! palghar | पालघर | wedding
+@अल्पसंख्यक + @हिंसा | बुलडोजर | तोड़फोड़ | धर्मांतरण | गोरक्षक | गौ रक्षक | बहिष्कार | भेदभाव | bulldoz* | demolish* | demolition* | vandal* | conversion* | vigilante* | boycott* | discriminat* | evict* ! पाकिस्तान | pakistan | बांग्लादेश | bangladesh | अमेरिका | trump
 
-[♀️ महिला हिंसा और अधिकार]
+[♀️ महिला हिंसा: गंभीर मामले]
 गैंगरेप | सामूहिक दुष्कर्म | सामूहिक बलात्कार | gangrape* | gang-rape* | gang rape*
-@यौनहिंसा + @सरकारी + गिरफ्तार | आरोप | आरोपी | निलंबित | मुकदमा | केस | accused | arrest* | suspend* | booked | held
-@यौनहिंसा + हत्या | मौत | आत्महत्या | जिंदा | प्रदर्शन | विरोध | एनकाउंटर | फांसी | उम्रकैद | बरी | murder* | killed | dies | death | suicide | protest* | acquit* | life term
-महिला आरक्षण | women's reservation | women's quota | women reservation | महिला आयोग | women's commission | ncw | मातृत्व अवकाश | maternity leave | पॉश एक्ट | posh act | बाल विवाह | child marriage* | भ्रूण हत्या | पीरियड लीव | menstrual leave
-आशा कार्यकर्ता | आंगनबाड़ी | asha worker* | anganwadi*
+@यौनहिंसा + @रसूखदार
+@यौनहिंसा + हत्या | मौत | आत्महत्या | जिंदा | प्रदर्शन | एनकाउंटर | फांसी | दोषमुक्त | murder* | killed | dies | death | suicide | protest* | acquit*
 
 [🏳️‍🌈 ट्रांसजेंडर और LGBTQ+]
-@ट्रांस
+@ट्रांस + हत्या | हमला | अधिकार | भेदभाव | विधेयक | कानून | पहली | नौकरी | आरक्षण | आत्महत्या | बोर्ड | नीति | murder* | attack* | right* | discriminat* | bill | law | act | first | job* | quota | reservation | suicide* | policy | board | marriage
 
 [✊ आंदोलन, प्रतिमा और संविधान]
-अंबेडकर | आंबेडकर | बाबासाहेब | ambedkar* | फुले | phule | पेरियार | periyar | बिरसा मुंडा | birsa munda | रविदास | ravidas | बुद्ध | buddha + प्रतिमा | मूर्ति | तोड़* | खंडित | क्षतिग्रस्त | अपमान | विवाद | पोस्टर | टिप्पणी | हंगामा | statue* | vandal* | desecrat* | damag* | insult* | remark* | row
-संविधान बचाओ | संविधान बदल* | संविधान | constitution + खतरा | हमला | विरोध | मार्च | दलित | आरक्षण | अंबेडकर | march | protest* | dalit* | ambedkar*
-@दलित | @आदिवासी | @ओबीसी + प्रदर्शन | धरना | आंदोलन | महापंचायत | भारत बंद | रैली | मार्च | ज्ञापन | घेराव | हड़ताल | protest* | rally | march | strike | bandh | dharna
+अंबेडकर | बाबासाहेब | ambedkar* | फुले | phule | पेरियार | periyar | बिरसा मुंडा | birsa munda | रविदास | ravidas | बुद्ध | buddha + तोड़* | तोड़ी | खंडित | क्षतिग्रस्त | अपमान | विवाद | टिप्पणी | हंगामा | गिरी | हटवाई | हटाई | तनाव | vandal* | desecrat* | damag* | insult* | remark* | row
+@दलित | @आदिवासी | @ओबीसी | आरक्षण + प्रदर्शन | धरना | धरने | आंदोलन | महापंचायत | भारत बंद | नाकेबंदी | घेराव | हड़ताल | पदयात्रा | protest* | strike | bandh | dharna
 भीमा कोरेगांव | bhima koregaon | एल्गार परिषद | elgar parishad | मनुस्मृति | manusmriti
 
-[🏛️ बहुजन राजनीति]
-मायावती | mayawati | आकाश आनंद | akash anand | बसपा | bsp
-चंद्रशेखर आजाद | चन्द्रशेखर आजाद | chandrashekhar azad | chandra shekhar aazad | भीम आर्मी | bhim army | आजाद समाज पार्टी | azad samaj party
-प्रकाश अंबेडकर | प्रकाश आंबेडकर | prakash ambedkar | वंचित बहुजन | vanchit bahujan | तिरुमावलवन | thirumavalavan | vck | जिग्नेश मेवाणी | jignesh mevani | बामसेफ | bamcef | वामन मेश्राम | पीडीए | pda
-@दलित | @आदिवासी | @ओबीसी + मुख्यमंत्री | मंत्री | सांसद | विधायक | उम्मीदवार | वोट | वोटर | बयान | कांग्रेस | भाजपा | सपा | राजद | chief minister | minister | mp | mla* | vote* | candidate* | remark* | congress | bjp | poll* | election*
-
-[🎨 ग्राफ़िक लायक: आँकड़े, रिपोर्ट, योजना]
+[🎨 ग्राफ़िक लायक: आँकड़े और उपलब्धि]
 एनसीआरबी | ncrb | nfhs | एनएफएचएस | सच्चर | मंडल आयोग | mandal commission
-@वंचित | महिला | जाति | caste | women* | आरक्षण + रिपोर्ट | आंकड़े | आंकड़ा | सर्वे | अध्ययन | प्रतिशत | फीसदी | % | बजट | गिरावट | बढ़े | दोगुना | report* | data | survey* | study | per cent | percent | budget | index | statistics | figures
-@वंचित + योजना | आयोग | बजट | फंड | छात्रवृत्ति | अधिसूचना | विधेयक | घोषणा | scheme* | commission | fund* | bill | notification* | panel
-@वंचित + पहली | पहला | पहले | इतिहास रचा | रिकॉर्ड | टॉपर | सम्मान | पुरस्कार | पद्म | ओलंपिक | first | history | topper* | award* | padma | honour* | record
-सावित्रीबाई फुले | फातिमा शेख | ज्योतिबा फुले | savitribai phule | fatima sheikh | jyotiba phule | कांशीराम | kanshi ram | kanshiram | कर्पूरी ठाकुर | karpoori thakur + जयंती | पुण्यतिथि | परिनिर्वाण | स्मृति | संग्रहालय | फिल्म | किताब | birth anniversary | jayanti | death anniversary | museum | film | book
+@वंचित | महिला | जाति | caste | women* | आरक्षण + रिपोर्ट | आंकड़े | आंकड़ा | सर्वे | अध्ययन | प्रतिशत | फीसदी | report | reports | data | survey* | study | per cent | percent | index | statistics | figures | records reveal
+@वंचित + इतिहास रचा | टॉपर | पुरस्कार | पद्म | ओलंपिक | पहली महिला | पहले दलित | पहली आदिवासी | topper* | award* | padma | puraskar | scripts history | first tribal | first dalit | first woman
+
+[~📊 आरक्षण पर राजनीति और बयान]
+आरक्षण | reservation* | quota* | ईडब्ल्यूएस | ews | जातिवाद | casteism | casteist ! ईडब्ल्यूएस कॉलोनी | रेलवे आरक्षण | reservation chart | tatkal
+
+[~🏛️ बहुजन राजनीति]
+मायावती | mayawati | आकाश आनंद | akash anand | बसपा | bsp | भीम आर्मी | bhim army | आजाद समाज पार्टी | azad samaj party | आसपा | चंद्रशेखर आजाद | chandrashekhar azad
+प्रकाश अंबेडकर | prakash ambedkar | वंचित बहुजन | vanchit bahujan | तिरुमावलवन | thirumavalavan | vck | जिग्नेश मेवाणी | jignesh mevani | बामसेफ | bamcef | वामन मेश्राम | पीडीए | pda | dalit-muslim
+
+[~🧾 दलित और आदिवासी: बाक़ी ख़बरें]
+@दलित | @आदिवासी
+
+[~🧾 ओबीसी: बाक़ी ख़बरें]
+@ओबीसी
+
+[~✊ नायक, संविधान और बौद्ध विरासत]
+संविधान | constitution | अंबेडकर | ambedkar* | फुले | phule | फातिमा शेख | fatima sheikh | कांशीराम | kanshi ram | kanshiram | कर्पूरी ठाकुर | karpoori thakur | रविदास | ravidas | बिरसा मुंडा | birsa munda | पेरियार | periyar | महाबोधि | mahabodhi | बोधगया ! अंबेडकर नगर | ambedkar nagar
+
+[~🏳️‍🌈 ट्रांसजेंडर: बाक़ी ख़बरें]
+@ट्रांस
+
+[~🕌 अल्पसंख्यक: अधिकार और वक़्फ़]
+वक्फ | waqf + कानून | बिल | संपत्ति | जमीन | विरोध | law | act | bill | property | properties | land
+@अल्पसंख्यक + आयोग | योजना | अधिकार | छात्रवृत्ति | आरक्षण | यूसीसी | commission | scheme* | rights | ucc ! पाकिस्तान | pakistan | bangladesh
+
+[~♀️ महिला: अधिकार, दहेज और यौन हिंसा]
+महिला आरक्षण | महिला आयोग | women's commission | ncw | मातृत्व अवकाश | maternity leave | पॉश एक्ट | posh act | बाल विवाह | child marriage* | भ्रूण हत्या | menstrual leave | आशा कार्यकर्ता | आंगनबाड़ी | asha worker* | anganwadi*
+दहेज + हत्या | मौत | dowry death* | dowry + death | killed | dead | dies
+@यौनहिंसा + नाबालिग | बच्ची | मासूम | minor | child

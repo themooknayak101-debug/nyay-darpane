@@ -28,7 +28,8 @@ TOKEN = os.environ.get("TELEGRAM_TOKEN", "").strip()
 CHAT = os.environ.get("TELEGRAM_CHAT", "").strip()
 WORDS = os.environ.get("TELEGRAM_WORDS", "")
 PER, MOST = 10, 30   # एक संदेश में, और एक बारी में ज़्यादा से ज़्यादा
-BIG = 4              # इतने स्रोतों में छपी ख़बर सूची के बाहर हो तब भी आती है
+BIG = 3              # इतने स्रोतों में छपी ख़बर सूची के बाहर हो तब भी आती है
+SHOW = 8             # सार में हर शीर्षक की इतनी ख़बरें
 MINE, WIDE = "📌 आपके शब्द", "🔥 कई अख़बारों में"
 
 
@@ -117,7 +118,7 @@ def match(R, title):
     return None
 
 
-def message(rows, more=0):
+def message(rows, more=0, link=True):
     """rows: (नियम, ख़बर)"""
     by = {}
     for name, it in rows:
@@ -127,6 +128,8 @@ def message(rows, more=0):
         out.append(f"<b>{html.escape(name)}</b>")
         out += [f'• <a href="{html.escape(i["url"])}">{html.escape(i["title"][:220])}</a> ({html.escape(i["src"])}{", " + str(i["n"]) + " स्रोत" if i.get("n", 1) > 1 else ""})' for i in its]
         out.append("")
+    if not link:
+        return "\n".join(out)
     out.append((f"और {more} ख़बरें: " if more else "") + f'<a href="{html.escape(SITE)}">न्याय दर्पण खोलें</a>')
     return "\n".join(out)
 
@@ -137,12 +140,15 @@ def send(text):
 
 
 def pick(R, new):
-    """नई ख़बरों में से भेजने लायक, सूची के क्रम में।"""
+    """नई ख़बरों में से तुरंत भेजने लायक, सूची के क्रम में। ~ वाले नियम सार में जाते हैं, पर कई स्रोतों में छपें तो तुरंत।"""
+    def now(title):
+        m = match(R, title)
+        return m if m and not m[1].startswith("~") else None
     hits = []
     for it in new:
-        m = match(R, it["title"])
+        m = now(it["title"])
         if it.get("old"):   # यही ख़बर दूसरे स्रोत से पहले आ चुकी है
-            seen = match(R, it["old"]) or it["was"] >= BIG
+            seen = now(it["old"]) or it["was"] >= BIG
             m = None if seen else m or ((len(R), WIDE) if it["n"] >= BIG else None)
         elif not m and it["n"] >= BIG:
             m = (len(R), WIDE)
@@ -155,7 +161,7 @@ def alert():
     """हर अपडेट के बाद: NEW में इसी बार पहली बार आई ख़बरें और आने वाली तिथियाँ (fetch_news.py से)।"""
     raw = os.environ.get("NEW")
     data = json.loads(zlib.decompress(base64.b64decode(raw))) if raw else {}
-    new, days = data.get("items", []), data.get("days", [])
+    new, days, hours = data.get("items", []), data.get("days", []), data.get("digest", 0)
     hits = pick(all_rules(), new)
     print(f"नई {len(new)} में से {len(hits)} भेजनी हैं; तिथियाँ {len(days)}")
     if days:
@@ -165,6 +171,38 @@ def alert():
         if i:
             time.sleep(1.2)
         send(message(rows[i:i + PER], len(hits) - MOST if i + PER >= len(rows) and len(hits) > MOST else 0))
+    if hours:
+        digest(all_rules(), hours)
+
+
+def digest(R, hours):
+    """सुबह-शाम का सार: ~ वाले नियमों की पिछले कुछ घंटों की ख़बरें, हर शीर्षक में सबसे ज़्यादा छपी पहले।"""
+    data = json.loads(fetch(SITE + "data/news.json", timeout=30, tries=3))["items"]
+    by, order = {}, []
+    for g in stories([i for i in data if i["ts"] >= time.time() - hours * 3600]):
+        a = next((i for i in g if "news.google." not in i["url"]), g[0])
+        n, m = len({i["src"] for i in g}), match(R, a["title"])
+        if m and m[1].startswith("~") and n < BIG:
+            by.setdefault(m[1][1:].strip(), []).append({**a, "n": n})
+    for name, *_x in R:
+        k = name[1:].strip()
+        if name.startswith("~") and k in by and k not in order:
+            order.append(k)
+    parts = []
+    for k in order:
+        L = sorted(by[k], key=lambda i: (-i["n"], -i["ts"]))
+        parts.append(message([(k + (f" ({len(L)} में से {SHOW})" if len(L) > SHOW else ""), i) for i in L[:SHOW]], link=False))
+    print(f"सार: {sum(map(len, by.values()))} ख़बरें")
+    if not parts:
+        return
+    out = [f"<b>🗞️ पिछले {hours} घंटे का सार</b>\n"]
+    for p in parts:
+        if len(re.sub("<[^>]+>", "", out[-1])) + len(re.sub("<[^>]+>", "", p)) > 3600 or out[-1].count("<a ") + p.count("<a ") > 30:
+            out.append("")
+        out[-1] += "\n" + p
+    for t in out:
+        time.sleep(1.2)
+        send(t.strip())
 
 
 def count():
@@ -180,7 +218,8 @@ def count():
         (got.setdefault(m[0], []) if m else rest).append(s)
     days = max(1, (max(i["ts"] for i in items) - min(i["ts"] for i in items)) / 86400)
     n = sum(map(len, got.values()))
-    print(f"{len(items)} ख़बरें, {n + len(rest)} अलग-अलग मामले, {days:.1f} दिन। सूची से {n}, यानी रोज़ लगभग {n / days:.0f}")
+    q = sum(len(v) for i, v in got.items() if not R[i][0].startswith("~"))
+    print(f"{len(items)} ख़बरें, {n + len(rest)} अलग-अलग मामले, {days:.1f} दिन। रोज़ औसतन: तुरंत {q / days:.0f}, सार में {(n - q) / days:.0f}, बाहर {len(rest) / days:.0f}")
     for i, (name, *_x) in enumerate(R):
         print(f"\n{len(got.get(i, [])):4}  {name} | {lines[i][:70]}")
         for s in got.get(i, [])[:6]:
@@ -204,7 +243,7 @@ def check():
         return
     R = all_rules()
     items = json.loads(fetch(SITE + "data/news.json", timeout=30, tries=3))["items"]
-    hits = [(m[1], it) for it in items for m in [match(R, it["title"])] if m]
+    hits = [(m[1].lstrip("~"), it) for it in items for m in [match(R, it["title"])] if m]
     head = f"न्याय दर्पण जुड़ गया। नियम: {len(R)}। पिछले 7 दिन में इनसे {len(hits)} ख़बरें मिलीं"
     send(head + (", सबसे नई:\n\n" + message(hits[:3]) if hits else "। नई ख़बर आते ही यहाँ संदेश मिलेगा।"))
     print("नमूना भेज दिया गया")
