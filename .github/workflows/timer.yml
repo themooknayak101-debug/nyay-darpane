@@ -1,0 +1,49 @@
+# GitHub का अपना शेड्यूल कई बारियाँ छोड़ देता है। यह workflow 15 मिनट रुककर "समाचार अपडेट" चलवाता है
+# और फिर ख़ुद को दोबारा बुलाता है। रुकने का काम "har-15-minute" environment का Wait timer करता है,
+# इसलिए इंतज़ार के दौरान कोई मशीन नहीं चलती और कोई token भी नहीं चाहिए।
+#
+# सेटअप (एक बार): Settings → Environments → New environment → नाम har-15-minute → Wait timer 15 → Save
+# बंद करना हो: Actions → "हर 15 मिनट" → ⋯ → Disable workflow
+name: हर 15 मिनट
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 * * * *"  # कड़ी कभी टूट जाए तो दोबारा शुरू करने के लिए
+  push:
+    branches: [main]
+    paths: [.github/workflows/timer.yml]
+
+permissions:
+  actions: write
+
+# एक समय पर एक ही कड़ी; शेड्यूल से आई फ़ालतू बारी अगली कड़ी आते ही रद्द हो जाती है
+concurrency:
+  group: timer
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: har-15-minute
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # Wait timer न हो तो यह workflow बिना रुके ख़ुद को बुलाता रहेगा, इसलिए पहले जाँच
+      - name: Wait timer की जाँच
+        id: guard
+        run: |
+          wait=$(gh api "repos/$GH_REPO/environments/har-15-minute" --jq '[.protection_rules[]? | select(.type=="wait_timer") | .wait_timer] | max // 0')
+          if [ "${wait:-0}" -lt 10 ]; then
+            echo "::error::har-15-minute environment में Wait timer कम से कम 10 मिनट रखें (अभी ${wait:-0})"
+            exit 1
+          fi
+
+      - name: समाचार अपडेट चलाएँ
+        run: gh workflow run update-news.yml --ref main
+
+      - name: अगली बारी लगाएँ
+        if: always() && steps.guard.outcome == 'success'
+        run: gh workflow run timer.yml --ref main
