@@ -6,6 +6,7 @@
 <title>न्याय दर्पण — सामाजिक न्याय समाचार डैशबोर्ड</title>
 <meta name="description" content="दलित, आदिवासी, ओबीसी, अल्पसंख्यक, ट्रांसजेंडर, महिलाएँ, जाति जनगणना, आरक्षण और बहुजन विचार (आंबेडकर, पेरियार, फुले, बुद्ध, ओशो) पर भारत के विश्वसनीय मीडिया से लाइव समाचार — समय-सीमा के अनुसार व्यवस्थित।">
 <meta name="theme-color" content="#304862">
+<meta name="app-version" content="dev">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -695,7 +696,7 @@ const isDeva = s => (s.match(/[ऀ-ॿ]/g) || []).length > s.replace(/\s/g, '').
 /* ---------- स्थिति ---------- */
 /* पते के # वाले हिस्से से दृश्य पढ़ता है; वहाँ कुछ न हो तो पाठक की अपनी सहेजी पसंद */
 function readView() {
-  const p = new URLSearchParams(location.hash.slice(1)), ids = (p.get('new') || '').split(',').filter(x => /^[\w-]+$/.test(x)); p.delete('new'); // सूचना से आए
+  const p = new URLSearchParams(location.hash.slice(1)), ids = (p.get('new') || '').split(',').filter(x => /^[\w-]+$/.test(x)); p.delete('new'); p.delete('up'); // सूचना से आए
   const shared = [...p.keys()].length > 0, pref = (h, k, d) => p.get(h) || (shared ? d : LS.get(k, d)), ok = (v, list) => list.includes(v) ? v : list[0];
   const v = {
     win: ok(+pref('w', 'win', 24), [24, 1, 6, 12, 72, 168]), topics: new Set(pref('t', 'topics', '').split(',').filter(x => TMAP[x])), kws: new Set((p.get('k') || '').split(',').filter(x => KMAP[x])),
@@ -704,6 +705,7 @@ function readView() {
   return {v, ids, linked: shared ? prefsOf(v) : {}};
 }
 const prefsOf = v => ({win: v.win, topics: [...v.topics].join(','), lang: v.lang, view: v.view});
+const upNow = /[#&]up=1/.test(location.hash); // “अपडेट करें” वाली सूचना से खुला
 const V0 = readView(), fromNote = V0.ids;
 let LINKED = V0.linked; // लिंक से आए मान: पाठक ख़ुद न बदले तो उसकी पसंद में नहीं सहेजे जाते
 const phone = matchMedia('(max-width:760px)'), PAGE = phone.matches ? 24 : 60;
@@ -791,7 +793,7 @@ async function loadLive() {
 }
 async function refresh(manual) {
   if (S.loading) return; S.loading = true;
-  const b = $('#bRefresh'); b.classList.add('spin'); setLive('wait', 'अपडेट हो रहा है…');
+  checkApp(); const b = $('#bRefresh'); b.classList.add('spin'); setLive('wait', 'अपडेट हो रहा है…');
   const had = new Set(S.items.keys()), first = !S.jsonAt, size0 = S.items.size, j = await loadJson();
   const came = () => [...S.items.values()].filter(it => !had.has(it.id) && !HID.has(it.id) && (!first || it.ts * 1000 > prevVisit));
   const done = () => { saveCache(); if (manual || S.items.size !== size0 || came().length) render(); renderHealth(); tickLive(); };
@@ -1140,7 +1142,7 @@ async function noteSet(on) {
     if (!canNote()) { isIOS && !standalone() ? appSheet('iPhone और iPad पर सूचना सिर्फ़ होम स्क्रीन पर जोड़े गए ऐप में मिलती है। पहले ऐप जोड़ें, फिर वहीं से खोलकर सूचना चालू करें।') : toast('यह ब्राउज़र सूचनाएँ नहीं दिखा सकता'); return; }
     if (await Notification.requestPermission() !== 'granted') { toast('ब्राउज़र ने सूचना की अनुमति नहीं दी'); if ($('#sheet').open) appSheet(); return; }
   }
-  LS.set('notify', on); $('#bNotify').setAttribute('aria-pressed', noteOn()); $('#ib').hidden = true; appSheet(); toast(on ? 'सूचनाएँ चालू' : 'सूचनाएँ बंद');
+  LS.set('notify', on); bgCheck(); $('#bNotify').setAttribute('aria-pressed', noteOn()); $('#ib').hidden = true; appSheet(); toast(on ? 'सूचनाएँ चालू' : 'सूचनाएँ बंद');
 }
 
 /* ---------- ऐप इंस्टॉल: ब्राउज़र अनुमति दे तो सीधा डायलॉग, नहीं तो उसी ब्राउज़र के सही क़दम ---------- */
@@ -1170,7 +1172,7 @@ async function install() {
   const a = ask; ask = null; a.prompt(); const c = await a.userChoice; if (c && c.outcome !== 'accepted') LS.set('ibAt', Date.now()); if ($('#sheet').open) $('#sheet').close();
 }
 const instBtn = () => { $('#bInstall').hidden = framed || standalone() || !!LS.get('inst', 0); };
-function bar(k) { const n = k === 'note', e = $('#ib'); e.dataset.kind = k; e.querySelector('b').textContent = n ? 'नई ख़बर की सूचना' : 'न्याय दर्पण ऐप'; e.querySelector('small').textContent = n ? 'नई ख़बर आते ही पता चले' : onPhone ? 'होम स्क्रीन से सीधे खुलेगा' : 'अपनी अलग विंडो में खुलेगा'; $('#ibGo').textContent = n ? 'चालू करें' : 'इंस्टॉल करें'; e.hidden = false; }
+function bar(k) { const n = k === 'note', u = k === 'up', e = $('#ib'); e.dataset.kind = k; e.querySelector('b').textContent = u ? 'नया संस्करण आया है' : n ? 'नई ख़बर की सूचना' : 'न्याय दर्पण ऐप'; e.querySelector('small').textContent = u ? 'एक क्लिक में अपडेट' : n ? 'नई ख़बर आते ही पता चले' : onPhone ? 'होम स्क्रीन से सीधे खुलेगा' : 'अपनी अलग विंडो में खुलेगा'; $('#ibGo').textContent = u ? 'अपडेट करें' : n ? 'चालू करें' : 'इंस्टॉल करें'; e.hidden = false; }
 const waited = k => Date.now() - LS.get(k, 0) > 3 * 864e5;
 function offerNote() { if (!framed && canNote() && Notification.permission === 'default' && $('#ib').hidden && !$('#sheet').open && waited('ibnAt') && !(isIOS && !standalone())) bar('note'); }
 async function offer() {
@@ -1181,8 +1183,32 @@ async function offer() {
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; LS.set('inst', 0); instBtn(); if ($('#sheet').open) appSheet(); else offer(); });
 addEventListener('appinstalled', () => { ask = null; LS.set('inst', 1); instBtn(); $('#ib').hidden = true; if ($('#sheet').open) $('#sheet').close(); toast('ऐप इंस्टॉल हो गया'); setTimeout(offerNote, 2500); });
 instBtn(); setTimeout(async () => { await offer(); offerNote(); }, 1500);
-$('#bInstall').onclick = install; $('#ibGo').onclick = () => $('#ib').dataset.kind === 'note' ? noteSet(true) : install();
-$('#ibX').onclick = () => { const n = $('#ib').dataset.kind === 'note'; LS.set(n ? 'ibnAt' : 'ibAt', Date.now()); $('#ib').hidden = true; if (!n) setTimeout(offerNote, 4000); };
+$('#bInstall').onclick = install; $('#ibGo').onclick = () => $('#ib').dataset.kind === 'up' ? applyUp() : $('#ib').dataset.kind === 'note' ? noteSet(true) : install();
+/* ---------- ऐप का अपडेट: GitHub Actions हर प्रकाशन पर कोड की छाप app-version और data/version.json में लिखता है ---------- */
+const APPV = document.querySelector('meta[name="app-version"]').content;
+let upV = '', upSkip = '';
+async function checkApp() {
+  if (APPV === 'dev' || !standalone()) return;
+  try {
+    const v = (await (await fetch('data/version.json?_=' + Date.now(), {cache: 'no-store'})).json()).v;
+    if (!v || v === APPV) return;
+    // CDN पर नया पेज पहुँच चुका हो तभी बताते हैं, वरना अपडेट दबाने पर पुराना ही खुलेगा
+    if (upV !== v) { if (!(await (await fetch('./', {cache: 'reload'})).text()).includes(`name="app-version" content="${v}"`)) return; upV = v; }
+  } catch (e) { return; }
+  if (upNow && LS.get('upTry', '') !== upV) { LS.set('upTry', upV); return applyUp(); }
+  if (upSkip !== upV) bar('up');
+  if (document.hidden && noteOn() && LS.get('upNoted', '') !== upV && await sysNote('न्याय दर्पण का नया संस्करण आया है', {tag: 'nd-up', body: 'अपडेट करने के लिए दबाएँ।', data: {up: 1}, actions: [{action: 'up', title: 'अपडेट करें'}]})) LS.set('upNoted', upV);
+}
+async function applyUp() {
+  $('#ibGo').disabled = true; $('#ibGo').textContent = 'हो रहा है…';
+  try { await Promise.all(['./', 'index.html', 'poster.js', 'manifest.webmanifest'].map(u => fetch(u, {cache: 'reload'}))); if (swReg) await swReg.update(); } catch (e) {}
+  LS.set('upDone', APPV); location.reload();
+}
+/* Android पर इंस्टॉल ऐप बंद हो तब भी ब्राउज़र दिन में एक-दो बार sw.js से जाँच करवा सकता है */
+async function bgCheck() {
+  try { if (!swReg || !swReg.periodicSync) return; if (noteOn() && standalone()) await swReg.periodicSync.register('nd-update', {minInterval: 12 * HOUR}); else await swReg.periodicSync.unregister('nd-update'); } catch (e) {}
+}
+$('#ibX').onclick = () => { if ($('#ib').dataset.kind === 'up') { upSkip = upV; $('#ib').hidden = true; return; } const n = $('#ib').dataset.kind === 'note'; LS.set(n ? 'ibnAt' : 'ibAt', Date.now()); $('#ib').hidden = true; if (!n) setTimeout(offerNote, 4000); };
 $('#shX').onclick = () => $('#sheet').close(); $('#sheet').onclick = e => { if (e.target === $('#sheet')) $('#sheet').close(); };
 $('#shB').onclick = async e => {
   const t = e.target.closest('[data-np]'); if (!t) return; const k = t.dataset.np, v = t.dataset.nv;
@@ -1323,6 +1349,7 @@ const cache = LS.get('cache', null);
 if (cache && cache.items) { addItems(cache.items, false); S.jsonAt = 0; }
 if (fromNote.length) { S.newIds = new Set(fromNote); S.tab = 'news'; setTimeout(() => $('#feed').scrollIntoView(), 400); }
 badge(0); render();
+const upDone = LS.get('upDone', ''); if (upDone) { LS.set('upDone', ''); if (upDone !== APPV) toast('ऐप अपडेट हो गया'); }
 refresh();
 setInterval(() => { if (Date.now() >= S.nextAt && (!document.hidden || noteOn())) refresh(); else tickLive(); }, 1000);
 const today = () => { $('#today').textContent = new Intl.DateTimeFormat('hi-IN', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata'}).format(Date.now()); }; today();
@@ -1333,8 +1360,8 @@ setInterval(() => { // हर मिनट केवल समय बदलत�
   renderDays(); today(); if (new Date().getMinutes() === 30 || new Date().getMinutes() === 0) renderDial();
 }, 60e3);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => { swReg = r; }).catch(() => {});
-  navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.fresh) showNew(e.data.fresh); });
+  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => { swReg = r; bgCheck(); }).catch(() => {});
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.fresh) showNew(e.data.fresh); if (e.data && e.data.up) applyUp(); });
 }
 window.__nd = S;
 }

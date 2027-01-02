@@ -52,6 +52,11 @@ jobs:
           PREV_URL: ${{ steps.pages.outputs.base_url }}/data/news.json
         run: python scripts/fetch_news.py
 
+      # कोड बदले तभी छाप बदलती है (ख़बरें बदलने से नहीं); इंस्टॉल ऐप इसी से जानता है कि नया संस्करण आया
+      - name: संस्करण की छाप
+        if: steps.fresh.outputs.go == 'true'
+        run: bash scripts/stamp.sh
+
       - uses: actions/upload-pages-artifact@v5
         if: steps.fresh.outputs.go == 'true'
         with:
