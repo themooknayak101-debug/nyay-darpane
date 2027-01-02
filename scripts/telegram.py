@@ -4,7 +4,9 @@
 ज़रूरी secrets (Settings → Secrets and variables → Actions), कोड या चैट में कभी न लिखें:
   TELEGRAM_TOKEN  @BotFather से मिला token
   TELEGRAM_CHAT   आपका चैट नंबर ("टेलीग्राम जाँच" workflow इसे bot से आपको भेज देता है)
-  TELEGRAM_WORDS  एक लाइन में एक नियम: "उन्नाव" या "रामपुरवा, अनिल" (कॉमा वाले में कम से कम दो शब्द मिलने चाहिए)
+  TELEGRAM_WORDS  (वैकल्पिक) निजी शब्द, एक लाइन में एक नियम: "उन्नाव" या "रामपुरवा, अनिल" (कॉमा वाले में कम से कम दो शब्द मिलने चाहिए)
+
+मुख्य सूची repo की telegram-words.txt में है; लिखने का तरीक़ा उसी फ़ाइल में।
 
 repo सार्वजनिक है, इसलिए log में शब्द, चैट नंबर या token कभी नहीं छापे जाते।
 """
@@ -14,16 +16,20 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import zlib
+from datetime import datetime
 
-from fetch_news import CFG, SITE, compile_words, fetch, norm
+from fetch_news import CFG, IST, ROOT, SITE, compile_words, fetch, norm, stories
 
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "").strip()
 CHAT = os.environ.get("TELEGRAM_CHAT", "").strip()
 WORDS = os.environ.get("TELEGRAM_WORDS", "")
-MOST = 10
+PER, MOST = 10, 30   # एक संदेश में, और एक बारी में ज़्यादा से ज़्यादा
+BIG = 4              # इतने स्रोतों में छपी ख़बर सूची के बाहर हो तब भी आती है
+MINE, WIDE = "📌 आपके शब्द", "🔥 कई अख़बारों में"
 
 
 class TgError(Exception):
@@ -54,20 +60,60 @@ def synonym(w):
 
 
 def rules(text):
+    """निजी शब्द (secret) → [(शीर्षक, [regex], कम से कम कितने, वर्जित)]"""
     out = []
     for line in text.splitlines():
         ws = [re.sub(r'[*"|]', "", w).strip() for w in re.split("[,،]", line)]
         ws = list(dict.fromkeys(w for w in ws if len(norm(w).strip()) > 1))[:8]
         if ws:
-            out.append((", ".join(ws), [synonym(w) for w in ws]))
+            out.append((MINE, [synonym(w) for w in ws], min(2, len(ws)), None))
     return out[:60]
 
 
+def listed(text):
+    """telegram-words.txt → वही रूप; ग़लत लाइन पर साफ़ त्रुटि, ताकि नियम चुपचाप बेकार न हो।"""
+    groups, out, head = {}, [], "अलर्ट"
+
+    def words(part, n):
+        ws = []
+        for w in (x.strip() for x in part.split("|")):
+            if w.startswith("@"):
+                if w not in groups:
+                    sys.exit(f"telegram-words.txt लाइन {n}: {w} नाम का समूह ऊपर नहीं लिखा")
+                ws += groups[w]
+            elif w:
+                ws.append(w)
+        if not ws:
+            sys.exit(f"telegram-words.txt लाइन {n}: ख़ाली समूह")
+        return list(dict.fromkeys(ws))
+
+    for n, line in enumerate(text.splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            head = line[1:-1].strip()
+        elif line.startswith("@") and "=" in line:
+            name, part = line.split("=", 1)
+            groups[name.strip()] = words(part, n)
+        else:
+            yes, _, no = line.partition("!")
+            rx = [compile_words(words(p, n)) for p in yes.split(" + ")]
+            out.append((head, rx, len(rx), compile_words(words(no, n)) if no.strip() else None))
+    return out
+
+
+def all_rules():
+    with open(os.path.join(ROOT, "telegram-words.txt"), encoding="utf-8") as f:
+        return rules(WORDS) + listed(f.read())
+
+
 def match(R, title):
+    """पहले मिले नियम का (क्रम, शीर्षक), नहीं तो None"""
     t = norm(title)
-    for name, rx in R:
-        if sum(bool(r.search(t)) for r in rx) >= min(2, len(rx)):
-            return name
+    for i, (name, rx, need, no) in enumerate(R):
+        if sum(bool(r.search(t)) for r in rx) >= need and not (no and no.search(t)):
+            return i, name
     return None
 
 
@@ -79,24 +125,69 @@ def message(rows, more=0):
     out = []
     for name, its in by.items():
         out.append(f"<b>{html.escape(name)}</b>")
-        out += [f'• <a href="{html.escape(i["url"])}">{html.escape(i["title"][:220])}</a> ({html.escape(i["src"])})' for i in its]
+        out += [f'• <a href="{html.escape(i["url"])}">{html.escape(i["title"][:220])}</a> ({html.escape(i["src"])}{", " + str(i["n"]) + " स्रोत" if i.get("n", 1) > 1 else ""})' for i in its]
         out.append("")
     out.append((f"और {more} ख़बरें: " if more else "") + f'<a href="{html.escape(SITE)}">न्याय दर्पण खोलें</a>')
     return "\n".join(out)
 
 
 def send(text):
-    call("sendMessage", chat_id=CHAT, text=text, parse_mode="HTML", link_preview_options={"is_disabled": True})
+    quiet = not 6 <= datetime.now(IST).hour < 23   # रात में बिना आवाज़
+    call("sendMessage", chat_id=CHAT, text=text, parse_mode="HTML", link_preview_options={"is_disabled": True}, disable_notification=quiet)
+
+
+def pick(R, new):
+    """नई ख़बरों में से भेजने लायक, सूची के क्रम में।"""
+    hits = []
+    for it in new:
+        m = match(R, it["title"])
+        if it.get("old"):   # यही ख़बर दूसरे स्रोत से पहले आ चुकी है
+            seen = match(R, it["old"]) or it["was"] >= BIG
+            m = None if seen else m or ((len(R), WIDE) if it["n"] >= BIG else None)
+        elif not m and it["n"] >= BIG:
+            m = (len(R), WIDE)
+        if m:
+            hits.append((*m, it))
+    return [(name, it) for _i, name, it in sorted(hits, key=lambda h: (h[0], -h[2]["n"]))]
 
 
 def alert():
-    """हर अपडेट के बाद: NEW में इसी बार पहली बार आई ख़बरें (fetch_news.py से)।"""
-    R = rules(WORDS)
-    new = json.loads(zlib.decompress(base64.b64decode(os.environ.get("NEW", "")))) if os.environ.get("NEW") else []
-    hits = [(m, it) for it in new for m in [match(R, it["title"])] if m]
-    print(f"नई {len(new)} में से {len(hits)} आपके नियमों से मिलीं")
-    if hits:
-        send(message(hits[:MOST], len(hits) - MOST if len(hits) > MOST else 0))
+    """हर अपडेट के बाद: NEW में इसी बार पहली बार आई ख़बरें और आने वाली तिथियाँ (fetch_news.py से)।"""
+    raw = os.environ.get("NEW")
+    data = json.loads(zlib.decompress(base64.b64decode(raw))) if raw else {}
+    new, days = data.get("items", []), data.get("days", [])
+    hits = pick(all_rules(), new)
+    print(f"नई {len(new)} में से {len(hits)} भेजनी हैं; तिथियाँ {len(days)}")
+    if days:
+        send("<b>📅 ग्राफ़िक की तैयारी</b>\n" + "\n".join(f"• {html.escape(d)}" for d in days))
+    rows = hits[:MOST]
+    for i in range(0, len(rows), PER):
+        if i:
+            time.sleep(1.2)
+        send(message(rows[i:i + PER], len(hits) - MOST if i + PER >= len(rows) and len(hits) > MOST else 0))
+
+
+def count():
+    """सूची की परख: पिछले 7 दिन की असली ख़बरों पर हर नियम की गिनती। कुछ भेजता नहीं; निजी शब्द नहीं पढ़ता।"""
+    with open(os.path.join(ROOT, "telegram-words.txt"), encoding="utf-8") as f:
+        text = f.read()
+    R = listed(text)
+    lines = [x.strip() for x in text.splitlines() if x.strip() and x.strip()[0] not in "#[" and not (x.strip()[0] == "@" and "=" in x)]
+    items = json.loads(fetch(SITE + "data/news.json", timeout=30, tries=3))["items"]
+    got, rest = {}, []
+    for s in stories(items):
+        m = match(R, s[0]["title"])
+        (got.setdefault(m[0], []) if m else rest).append(s)
+    days = max(1, (max(i["ts"] for i in items) - min(i["ts"] for i in items)) / 86400)
+    n = sum(map(len, got.values()))
+    print(f"{len(items)} ख़बरें, {n + len(rest)} अलग-अलग मामले, {days:.1f} दिन। सूची से {n}, यानी रोज़ लगभग {n / days:.0f}")
+    for i, (name, *_x) in enumerate(R):
+        print(f"\n{len(got.get(i, [])):4}  {name} | {lines[i][:70]}")
+        for s in got.get(i, [])[:6]:
+            print("        ·", s[0]["title"][:130])
+    print(f"\n==== सूची के बाहर {len(rest)} ====")
+    for s in sorted(rest, key=lambda s: -len({i['src'] for i in s}))[:170]:
+        print(len({i["src"] for i in s}), s[0]["title"][:130])
 
 
 def check():
@@ -111,12 +202,9 @@ def check():
             call("sendMessage", chat_id=i, text=f"आपका चैट नंबर: {i}\nइसे GitHub में TELEGRAM_CHAT नाम के secret में डालें।")
         print("चैट नंबर टेलीग्राम पर भेज दिया गया")
         return
-    R = rules(WORDS)
-    if not R:
-        send("न्याय दर्पण जुड़ गया, पर TELEGRAM_WORDS में अभी कोई शब्द नहीं है, इसलिए अलर्ट नहीं आएँगे।")
-        return
+    R = all_rules()
     items = json.loads(fetch(SITE + "data/news.json", timeout=30, tries=3))["items"]
-    hits = [(m, it) for it in items for m in [match(R, it["title"])] if m]
+    hits = [(m[1], it) for it in items for m in [match(R, it["title"])] if m]
     head = f"न्याय दर्पण जुड़ गया। नियम: {len(R)}। पिछले 7 दिन में इनसे {len(hits)} ख़बरें मिलीं"
     send(head + (", सबसे नई:\n\n" + message(hits[:3]) if hits else "। नई ख़बर आते ही यहाँ संदेश मिलेगा।"))
     print("नमूना भेज दिया गया")
@@ -124,7 +212,7 @@ def check():
 
 if __name__ == "__main__":
     try:
-        check() if "--check" in sys.argv else alert()
+        count() if "--count" in sys.argv else check() if "--check" in sys.argv else alert()
     except TgError as e:
         print(f"::error::{e}")
         sys.exit(1)

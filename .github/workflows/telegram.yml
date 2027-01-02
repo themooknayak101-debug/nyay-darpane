@@ -4,6 +4,12 @@ name: टेलीग्राम जाँच
 
 on:
   workflow_dispatch:
+    inputs:
+      kaam:
+        description: क्या करना है
+        type: choice
+        options: [नमूना संदेश भेजें, सूची परखें]
+        default: नमूना संदेश भेजें
 
 permissions:
   contents: read
@@ -17,7 +23,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      # पिछले 7 दिन की ख़बरों पर telegram-words.txt की गिनती इसी log में; कोई संदेश नहीं जाता
+      - name: सूची परखें
+        if: inputs.kaam == 'सूची परखें'
+        run: python scripts/telegram.py --count
       - name: जाँच
+        if: inputs.kaam != 'सूची परखें'
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
